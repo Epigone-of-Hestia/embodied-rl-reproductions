@@ -49,6 +49,28 @@ The paper record gives the 188-dimensional feature total but does not fully spec
 python -m unittest discover -s tests -v
 ```
 
+## Tonight's Server Sequence
+
+```text
+A CPU contract
+-> server environment/GPU check
+-> B official Go2 smoke (16 env, 1 iteration, seed 42, headless)
+-> preflight metadata
+-> stop C/D if the human schema remains unverified
+-> only run C/D after a verified adapter exists
+```
+
+Generate a preflight report on the server with:
+
+```bash
+python scripts/crossloco_preflight.py --config configs/crossloco/B_official_go2_smoke.yaml --output results/server_preflight.json
+python scripts/run_official_go2_smoke.py --isaac-root /root/autodl-tmp/IsaacLab --output results/go2_smoke_command.json --dry-run
+```
+
+The smoke wrapper only emits a command and metadata. It does not claim to run Isaac Lab locally. The actual command must be checked against the server's Isaac Lab checkout and existing GuidedRL launcher before execution.
+
+Do not start a CrossLoco PPO training job while `SCHEMA.md` remains unverified. The current `auxiliary_features` block is a shape-test placeholder, not an official LaFAN1 adapter.
+
 ## Later GPU Phase
 
 Do not start a server training job until this local phase passes. The intended Isaac Lab/Go2 comparison is:

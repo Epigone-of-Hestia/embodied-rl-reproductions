@@ -65,17 +65,21 @@ def build_human_feature(
     joint_velocity: Tensor,
     auxiliary_features: Tensor,
     spec: CrossLocoSpec = SPEC,
+    *,
+    future_offsets: tuple[int, int, int, int] = (1, 2, 10, 30),
 ) -> Tensor:
     """Build and validate a fixed-size human motion feature.
 
-    The paper reports a 188-dimensional feature containing current/future pose,
-    root velocity and joint velocity information. The exact preprocessing
-    concatenation is not fully specified in the local paper record, so the
-    remaining representation is kept as an explicit auxiliary block instead
-    of silently inventing a preprocessing rule.
+    The paper reports a 188-dimensional feature containing human pose, root
+    velocity and joint velocity information at future offsets 1/2/10/30. The
+    exact preprocessing concatenation is not fully specified, so the remaining
+    representation is kept as an explicit auxiliary block for shape-only tests.
+    It must not be used as a training adapter until the schema is verified.
 
     ``future_poses`` stores the paper's 1/2/10/30-frame samples in order.
     """
+    if tuple(future_offsets) != (1, 2, 10, 30):
+        raise ValueError("future_offsets must be the paper's [1, 2, 10, 30] frame offsets")
     if current_pose.ndim != 2 or current_pose.shape[-1] != spec.human_pose_dim:
         raise ValueError(f"current_pose must have shape [B, {spec.human_pose_dim}]")
     if future_poses.ndim != 3 or future_poses.shape[1:] != (4, spec.human_pose_dim):
@@ -115,8 +119,9 @@ def correspondence_reward(
         raise ValueError("human pose tensors must have matching shapes")
     if robot_pose.shape != reconstructed_robot_pose.shape:
         raise ValueError("robot pose tensors must have matching shapes")
-    human_error = (human_pose - reconstructed_human_pose).pow(2).mean(dim=-1)
-    robot_error = (robot_pose - reconstructed_robot_pose).pow(2).mean(dim=-1)
+    # Eq. 8 uses squared L2 norms; do not average over feature dimensions.
+    human_error = (human_pose - reconstructed_human_pose).pow(2).sum(dim=-1)
+    robot_error = (robot_pose - reconstructed_robot_pose).pow(2).sum(dim=-1)
     return torch.exp(-(human_error + robot_error).clamp_min(eps))
 
 

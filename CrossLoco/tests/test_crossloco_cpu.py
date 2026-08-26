@@ -46,6 +46,17 @@ class CrossLocoCpuTest(unittest.TestCase):
                 auxiliary_features=torch.randn(2, 47),
             )
 
+    def test_human_feature_rejects_unverified_offsets(self) -> None:
+        with self.assertRaisesRegex(ValueError, "future_offsets"):
+            build_human_feature(
+                current_pose=torch.randn(2, SPEC.human_pose_dim),
+                future_poses=torch.randn(2, 4, SPEC.human_pose_dim),
+                root_velocity=torch.randn(2, 3),
+                joint_velocity=torch.randn(2, SPEC.human_pose_dim),
+                auxiliary_features=torch.randn(2, 47),
+                future_offsets=(1, 2, 3, 4),
+            )
+
     def test_mapper_and_policy_shapes(self) -> None:
         batch = 3
         r2h = RobotToHumanMapper()
@@ -68,6 +79,18 @@ class CrossLocoCpuTest(unittest.TestCase):
         self.assertTrue(torch.all(perfect > poor))
         self.assertTrue(torch.all(perfect <= 1.0))
         self.assertTrue(torch.all(perfect > 0.99))
+
+    def test_correspondence_reward_uses_squared_l2_sum(self) -> None:
+        human_pose = torch.zeros(1, SPEC.human_pose_dim)
+        robot_pose = torch.zeros(1, SPEC.robot_pose_dim)
+        reconstructed_human = torch.zeros_like(human_pose)
+        reconstructed_robot = torch.zeros_like(robot_pose)
+        reconstructed_human[0, 0] = 1.0
+        reconstructed_robot[0, 0] = 2.0
+        reward = correspondence_reward(
+            human_pose, reconstructed_human, robot_pose, reconstructed_robot
+        )
+        self.assertTrue(torch.allclose(reward, torch.exp(torch.tensor([-5.0]))))
 
     def test_total_reward_matches_reported_weighting(self) -> None:
         correspondence = torch.tensor([0.5])
