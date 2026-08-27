@@ -8,7 +8,7 @@
 > **复现类型：** 核心机制模块复现与受控替代实验
 > **当前结论：** 核心模块闭环已验证；论文级端到端复现未完成
 > **GitHub 归档：** <https://github.com/Epigone-of-Hestia/embodied-rl-reproductions>
-> **归档 commit：** `38332b14d000b921d3df523c05723dbebedc145f`
+> **归档 commit：** `0acc81cab36d377f8ed5ff91f08d291222fa0bfe`
 
 ## 1. 摘要
 

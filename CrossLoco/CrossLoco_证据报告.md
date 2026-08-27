@@ -3,7 +3,7 @@
 > **对象：** CrossLoco: Human Motion Driven Control of Legged Robots via Guided Unsupervised Reinforcement Learning
 > **复现目录：** `D:\ChatGPT工作区\论文下载与阅读\复现记录\CrossLoco`
 > **GitHub：** <https://github.com/Epigone-of-Hestia/embodied-rl-reproductions>
-> **当前归档 commit：** `38332b14d000b921d3df523c05723dbebedc145f`
+> **当前归档 commit：** `0acc81cab36d377f8ed5ff91f08d291222fa0bfe`
 > **报告日期：** 2026-08-27
 > **报告目的：** 明确每个结论由什么证据支持、证据强度如何、哪些结论不能推出
 
@@ -37,7 +37,7 @@
 
 | 主张 | 证据位置 | 等级 | 结果与边界 |
 |---|---|---|---|
-| 当前本地 Git HEAD 与 GitHub main 一致 | Git `rev-parse HEAD`、`rev-parse origin/main`、GitHub API | A | 均为 `38332b14d000b921d3df523c05723dbebedc145f` |
+| 当前本地 Git HEAD 与 GitHub main 一致 | Git `rev-parse HEAD`、`rev-parse origin/main`、GitHub API | A | 均为 `0acc81cab36d377f8ed5ff91f08d291222fa0bfe` |
 | CrossLoco 复现目录已提交 | `git status -- CrossLoco`、Git commit tree | A/B | `CrossLoco/` 变更已提交；父仓库同级 `GuidedRL/` 仍未跟踪，但未进入本次 CrossLoco 提交 |
 | GitHub 仓库为私有 | GitHub API `repo view` | A | `Epigone-of-Hestia/embodied-rl-reproductions` 为 private |
 | 模块结果文件哈希与 manifest 一致 | `results/module_study_manifest.json` 与本地 `sha256sum` | A | metrics/summary 文件哈希一致 |
