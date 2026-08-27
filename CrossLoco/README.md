@@ -26,15 +26,15 @@ human feature construction
 | Human pose | 23 dimensions | Implemented |
 | Robot pose | 17 dimensions | Implemented |
 | Robot state | 47 dimensions | Implemented |
-| Human feature | 188 dimensions | Implemented with explicit 47-dimensional auxiliary block |
-| Human future frames | 1 / 2 / 10 / 30 | Implemented as four ordered samples |
+| Human feature | 188 dimensions | Author-issue block schema: 4 future blocks × 47 dimensions; experiment assumptions documented |
+| Human future frames | 1 / 2 / 10 / 30 | Implemented as strict future windows; tail frames are rejected, never padded |
 | Robot action | 12 dimensions for Aliengo | Interface only; Go2 remapping deferred |
 | Network | 3 hidden layers, width 512 | Implemented |
 | Policy/critic activation | ELU | Policy implemented; critic deferred until PPO stage |
 | Mapper activation | ReLU | Implemented |
 | Reward weights | `[1.0, 1.0, 0.0001, 5.0]` | Implemented |
 
-The paper record gives the 188-dimensional feature total but does not fully specify every concatenated field in the local PDF notes. The final 47-dimensional block is explicit `auxiliary_features`, rather than silently inventing an incompatible LaFAN1 preprocessing rule. It must be replaced after official code or preprocessing details are verified.
+A public author response provides the block-level `4 × 47 = 188` structure: each future block contains root height 1, root orientation 4, root velocity 6, joint position 18 and joint velocity 18. The local adapter implements that block layout and documents its experiment-defined joint ordering, coordinates and normalization in `docs/crossloco/SCHEMA.md`. Those unresolved conventions mean this is an auditable module-level implementation, not an index-level paper-equivalent LaFAN1 adapter.
 
 ## Files
 
@@ -83,6 +83,19 @@ D. R2H + H2R cycle consistency
 ```
 
 Use identical robot task, PPO configuration, training steps, seeds, action clips and perturbation protocol. Record task success, momentary success, root tracking, diversity, joint-limit violations, torque peaks, recovery rate, inference latency, memory and failure categories.
+
+## Completed Module Study
+
+The current module study used deterministic synthetic motion, a fixed seed and 120 optimization steps to verify the author-issue block schema and cycle-training loop.
+
+| Variant | Input | Initial loss | Final loss | Final correspondence reward | Interpretation |
+|---|---|---:|---:|---:|---|
+| Full future | Four future 47-dimensional blocks | 0.222538 | 0.00002315 | 0.999574 | Module loop converged |
+| No future | Current 47-dimensional block repeated to preserve input width | 0.221935 | 0.00002403 | 0.999574 | Active-change control also converged |
+
+Both variants passed finite-value checks and checkpoint save/load verification. The full-future loss was slightly lower in this synthetic study, but this is not evidence that future human motion improves Go2 locomotion. It only proves that both paths are executable under fixed toy conditions.
+
+See `results/module_study_manifest.json` for hashes, dimensions, fixed conditions and evidence boundaries.
 
 ## GitHub Archive Rule
 

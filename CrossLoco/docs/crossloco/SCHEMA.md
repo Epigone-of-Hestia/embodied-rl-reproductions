@@ -16,10 +16,23 @@ verification. It is a preflight guard, not an invented LaFAN1 preprocessing spec
 | `coordinate_frame` | Not specified in paper record | n/a | unverified |
 | `LaFAN1_adapter` | Dataset named in paper | n/a | unverified; do not use for training |
 
-A useful but unverified arithmetic clue is `188 = 4 * 47`. It may indicate four
-47-dimensional temporal blocks, but the paper does not provide enough detail to
-make that implementation claim. The CPU module therefore keeps its auxiliary
-block explicit and does not call it an official feature layout.
+## Author issue clarification and experiment schema
+
+A public author response on the CrossLoco repository clarifies the block-level
+arithmetic as four future offsets, each with 47 fields:
+
+```text
+47 = root height 1 + root orientation 4 + root velocity 6
+   + joint position 18 + joint velocity 18
+188 = 4 * 47 at offsets [1, 2, 10, 30]
+```
+
+The reproduction implements this **block-level author-issue schema**. It is not
+an index-level paper-equivalent schema: the author did not provide joint names,
+joint ordering, axis selection, coordinate frames, velocity reference frames,
+normalization, exact LaFAN1 clips, or a complete `human_dataset.py` release.
+The local adapter uses an explicit experiment-defined joint ordering and does
+not call synthetic or future experimental data an official CrossLoco feature.
 
 ## Runtime rules
 

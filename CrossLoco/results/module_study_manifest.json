@@ -1,0 +1,71 @@
+{
+  "study": "CrossLoco author-issue-schema synthetic module validation",
+  "status": "completed_module_level_not_paper_equivalent",
+  "git_revision_before_archive": "ae5ae1258e8f30552b50d20aba6743e12f43a53d",
+  "schema_version": "crossloco-author-issue-block-v1-experiment",
+  "schema_status": "experiment_assumption",
+  "data_source": "deterministic_synthetic_motion_not_LaFAN1",
+  "fixed_conditions": {
+    "seed": 42,
+    "steps": 120,
+    "sequence_frames": 96,
+    "future_offsets": [1, 2, 10, 30],
+    "human_feature_dim": 188,
+    "human_pose_dim": 23,
+    "robot_pose_dim": 17,
+    "robot_state_dim": 47,
+    "policy_input_dim": 235,
+    "action_dim": 12
+  },
+  "runs": [
+    {
+      "name": "full_future",
+      "use_future_feature": true,
+      "initial_loss": 0.22253821790218353,
+      "final_loss": 0.000023154141672421247,
+      "final_correspondence_reward": 0.9995741248130798,
+      "elapsed_s": 62.75494230000186,
+      "files": {
+        "results/module_full_future/metrics.csv": {
+          "sha256": "b73dfdee089713604813d4fed5e2d916ee4ac35f845121004b582e1bb8392f60"
+        },
+        "results/module_full_future/summary.json": {
+          "sha256": "96c60f5ff85f9e39c143360e104122c71ab6a0d310f63b609bb8d27f247d6e75"
+        }
+      }
+    },
+    {
+      "name": "no_future_active_change",
+      "use_future_feature": false,
+      "initial_loss": 0.22193515300750732,
+      "final_loss": 0.000024028615371207707,
+      "final_correspondence_reward": 0.9995741248130798,
+      "elapsed_s": 70.5439258000115,
+      "files": {
+        "results/module_no_future/metrics.csv": {
+          "sha256": "b3fbca40335da3d8586e1d22e91b5bb067d8f74d0b398a13839c8f6ea0a250b5"
+        },
+        "results/module_no_future/summary.json": {
+          "sha256": "b519fe3bd571da77f8d144818e88da8d740dbcb5d4ef2af06e3c3298c42b7e14"
+        }
+      }
+    }
+  ],
+  "verified": [
+    "4x47 feature construction",
+    "future offset alignment and tail rejection",
+    "quaternion continuity and finite-difference velocity interfaces",
+    "R2H/H2R cycle optimization",
+    "policy proxy input [47+188] and 12-dimensional action output",
+    "checkpoint save/load",
+    "full-future versus no-future fixed-budget module comparison"
+  ],
+  "not_verified": [
+    "LaFAN1 preprocessing equivalence",
+    "paper joint order and coordinate conventions",
+    "Aliengo/Isaac Gym experiment equivalence",
+    "Go2 CrossLoco PPO training",
+    "paper table reproduction",
+    "sim-to-real or real-robot performance"
+  ]
+}
