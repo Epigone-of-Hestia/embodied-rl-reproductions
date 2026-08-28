@@ -1,0 +1,63 @@
+test_estimator_outputs_velocity_and_latent (test_him_cpu.HIMCpuTest.test_estimator_outputs_velocity_and_latent) ...
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.4 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\__main__.py", line 18, in <module>
+    main(module=None)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\main.py", line 105, in __init__
+    self.runTests()
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\main.py", line 281, in runTests
+    self.result = testRunner.run(self.test)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\runner.py", line 240, in run
+    test(result)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\suite.py", line 122, in run
+    test(result)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\suite.py", line 122, in run
+    test(result)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\suite.py", line 122, in run
+    test(result)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\case.py", line 690, in __call__
+    return self.run(*args, **kwds)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\unittest\case.py", line 589, in _callTestMethod
+    if method() is not None:
+  File "D:\ChatGPT工作区\论文下载与阅读\复现记录\HIM\tests\test_him_cpu.py", line 28, in test_estimator_outputs_velocity_and_latent
+    estimator = HIMEstimator()
+  File "D:\ChatGPT工作区\论文下载与阅读\复现记录\HIM\src\him_cpu.py", line 58, in __init__
+    self.encoder = MLP(spec.actor_obs_dim, (128, 64), spec.velocity_dim + spec.latent_dim)
+  File "D:\ChatGPT工作区\论文下载与阅读\复现记录\HIM\src\him_cpu.py", line 42, in __init__
+    layers.extend([nn.Linear(previous, width), nn.ELU()])
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\linear.py", line 103, in __init__
+    self.reset_parameters()
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\linear.py", line 109, in reset_parameters
+    init.kaiming_uniform_(self.weight, a=math.sqrt(5))
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\init.py", line 459, in kaiming_uniform_
+    return tensor.uniform_(-bound, bound, generator=generator)
+C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\init.py:459: UserWarning: Failed to initialize NumPy: _ARRAY_API not found (Triggered internally at ..\torch\csrc\utils\tensor_numpy.cpp:84.)
+  return tensor.uniform_(-bound, bound, generator=generator)
+ok
+test_hio_loss_is_finite (test_him_cpu.HIMCpuTest.test_hio_loss_is_finite) ... ok
+test_history_split (test_him_cpu.HIMCpuTest.test_history_split) ... ok
+test_spec_dimensions_match_public_code_contract (test_him_cpu.HIMCpuTest.test_spec_dimensions_match_public_code_contract) ... ok
+test_successor_target_matches_code_slices (test_him_cpu.HIMCpuTest.test_successor_target_matches_code_slices) ... ok
+test_wrong_dimensions_are_rejected (test_him_cpu.HIMCpuTest.test_wrong_dimensions_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.085s
+
+OK

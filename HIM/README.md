@@ -28,6 +28,8 @@
 
 ## 本机 CPU 阶段
 
+当前状态：CPU contract 已完成，测试 `6/6` 通过；原始输出保存在 `results/cpu_contract_test.log`。这一步只验证 HIMEstimator 的数学接口，不等于官方 HIMLoco 训练。
+
 运行：
 
 ```bash
@@ -47,7 +49,7 @@ python -m unittest discover -s tests -v
 
 ## 官方服务器阶段
 
-服务器上使用 HIMLoco 固定 commit 和其依赖环境，不修改 `/root/autodl-tmp/IsaacLab`。第一条命令建议：
+服务器上使用 HIMLoco 固定 commit 和其依赖环境，不修改 `/root/autodl-tmp/IsaacLab`。当前原服务器检查结果：RTX 4090 可用，但根盘仅剩约 2.2 GB，未发现 Isaac Gym Preview 4 或 Python 3.7 环境；当前只有 Python 3.12/Isaac Lab。因此不要直接在现有环境中安装旧版依赖。第一条命令建议：
 
 ```bash
 cd legged_gym/legged_gym/scripts
