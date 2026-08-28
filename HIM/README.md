@@ -28,7 +28,7 @@
 
 ## 本机 CPU 阶段
 
-当前状态：CPU contract 已完成，测试 `6/6` 通过；原始输出保存在 `results/cpu_contract_test.log`。这一步只验证 HIMEstimator 的数学接口，不等于官方 HIMLoco 训练。
+当前状态：CPU contract 已完成，测试 `6/6` 通过，最近一次执行退出码为 0；原始输出保存在 `results/cpu_contract_test.log`。这一步只验证 HIMEstimator 的数学接口，不等于官方 HIMLoco 训练。
 
 运行：
 
