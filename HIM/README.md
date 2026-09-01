@@ -84,7 +84,8 @@ python train.py --task aliengo --headless --num_envs 8 --max_iterations 1 --seed
 
 - 1024 env × 10 iteration：约 80 秒，退出码 0；
 - 4096 env × 3 iteration：约 59 秒，退出码 0；
-- 4096 env × 200 iteration baseline 已在服务器后台运行，PID `20477`，SSH 断开后仍由 PID 1 托管；最近检查已完成约 24 iteration / 9,830,400 timesteps，`model_20.pt` 已保存，日志 `/root/autodl-tmp/projects/HIMLoco/repro_logs/baseline_4096env_200it_seed42_20260901.out`，本机已同步当前日志。
+- 4096 env × 200 iteration、seed 42 已完成：`model_200.pt` 已保存，81,920,000 timesteps，训练总耗时约 71.8 分钟；最后一轮 mean reward `6.66`、estimation loss `0.0640`、swap loss `0.0934`。完整日志已同步为 `results/baseline_4096env_200it_seed42_20260901.out`。
+- 已从 `model_200.pt` 导出最终 `policy.pt`，验证 TorchScript `[1,270] -> [1,12]` 且输出有限；日志 `results/export_policy_model200_seed42_20260901.log`。
 
 ## 最小消融
 

@@ -9,8 +9,8 @@
 - checkpoint/export：加载 `model_1.pt` 并导出 `policy.pt`；TorchScript 输入 `[1,270]` 输出 `[1,12]`，输出 finite；日志 `export_policy_seed42_20260901.log`。
 - 1024 env / 10 iteration / seed 42：退出码 0，约 80 秒；日志 `aliengo_1024env_10iter_seed42_20260901.log`。
 - 4096 env / 3 iteration / seed 42：退出码 0，约 59 秒；日志 `aliengo_4096env_3iter_seed42_20260901.log`。
-- 后台任务：4096 env / 200 iteration baseline 已启动，PID `20477`，远程日志 `/root/autodl-tmp/projects/HIMLoco/repro_logs/baseline_4096env_200it_seed42_20260901.out`。
-- 当前进度：SSH 断开后进程仍由 PID 1 托管；最近检查约 24/200 iteration、9,830,400 timesteps，`model_20.pt` 已保存，剩余估算约 2 小时；当前日志已同步为 `baseline_4096env_200it_seed42_20260901.out`。
+- 4096 env / 200 iteration baseline：已完成，seed 42，`model_200.pt` 已保存；总计 81,920,000 timesteps，训练总耗时 4,309.25 秒（约 71.8 分钟）。最后一轮 mean reward `6.66`、estimation loss `0.0640`、swap loss `0.0934`、mean episode length `608.32`；完整日志 `baseline_4096env_200it_seed42_20260901.out`。
+- 最终 export：已加载 `model_200.pt`，导出 `policy.pt`；TorchScript 输入 `[1,270]`、输出 `[1,12]`、输出有限；日志 `export_policy_model200_seed42_20260901.log`。
 
 当前可称为：HIMLoco 官方 Aliengo 最小训练链路、HIMEstimator/HIMPPO 更新链路、checkpoint 加载和 TorchScript 导出均已验证。
 
