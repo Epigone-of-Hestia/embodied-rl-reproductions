@@ -49,25 +49,42 @@ python -m unittest discover -s tests -v
 
 ## 官方服务器阶段
 
-服务器上使用 HIMLoco 固定 commit 和其依赖环境，不修改 `/root/autodl-tmp/IsaacLab`。当前原服务器检查结果：RTX 4090 可用，但根盘仅剩约 2.2 GB，未发现 Isaac Gym Preview 4 或 Python 3.7 环境；当前只有 Python 3.12/Isaac Lab。因此不要直接在现有环境中安装旧版依赖。第一条命令建议：
+服务器上使用 HIMLoco 固定 commit 和其依赖环境，不修改 `/root/autodl-tmp/IsaacLab`。
+
+2026-09-01 已在新 SeetaCloud/AutoDL Ubuntu 20.04.4 容器完成官方链路：
+
+- 服务器：RTX 3090 24GB，驱动 595.71.05；
+- 仓库：`/root/autodl-tmp/projects/HIMLoco`，commit `ef289acaa62795009363b7b819c9186690630441`；
+- conda env：`/root/autodl-tmp/conda/envs/him`，Python 3.7.16；
+- 安装：PyTorch 1.10.0+cu113、Isaac Gym Preview 4、`rsl_rl` editable、`legged_gym` editable；
+- 运行前需要设置 `LD_LIBRARY_PATH=/root/autodl-tmp/conda/envs/him/lib:/root/autodl-tmp/isaacgym/isaacgym/python/isaacgym/_bindings/linux-x86_64:$LD_LIBRARY_PATH`；
+- `setuptools==59.5.0` 用于避免 PyTorch 1.10 的 `distutils.version` 导入问题。
+
+已通过的第一条 smoke：
 
 ```bash
 cd legged_gym/legged_gym/scripts
 python train.py --task aliengo --headless --num_envs 8 --max_iterations 1 --seed 42
 ```
 
-这是建议命令，实际运行前必须检查服务器的 Python、Isaac Gym、仓库 commit 和当前入口。至少记录：
+已记录：
 
-- actor observation `[8,270]`；
+- actor policy 输入为 history 当前帧 45 + velocity 3 + latent 16 = 64；
+- history observation `[8,270]`；
 - critic observation `[8,238]`；
 - HIM velocity `[8,3]`；
 - latent `[8,16]`；
 - action `[8,12]`；
-- `step()` 七元组；
 - estimator update 和 PPO update；
 - checkpoint、退出码、显存和耗时。
 
-随后用 `play.py` 加载 checkpoint 并导出 `policy.pt`。JIT 文件只代表 TorchScript policy，不包含 Unitree SDK、传感器采集、归一化统计、安全限幅或完整部署控制循环。
+8 env smoke 已生成 `model_0.pt`、`model_1.pt`；已加载 `model_1.pt` 导出 `policy.pt`，并验证 TorchScript 输入 `[1,270]` 输出 `[1,12]` 且输出有限。JIT 文件只代表 TorchScript policy，不包含 Unitree SDK、传感器采集、归一化统计、安全限幅或完整部署控制循环。
+
+训练校准：
+
+- 1024 env × 10 iteration：约 80 秒，退出码 0；
+- 4096 env × 3 iteration：约 59 秒，退出码 0；
+- 4096 env × 200 iteration baseline 已在服务器后台运行，PID `20477`，日志 `/root/autodl-tmp/projects/HIMLoco/repro_logs/baseline_4096env_200it_seed42_20260901.out`。
 
 ## 最小消融
 

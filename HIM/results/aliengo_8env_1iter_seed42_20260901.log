@@ -1,0 +1,74 @@
+Importing module 'gym_37' (/root/autodl-tmp/isaacgym/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_37.so)
+Setting GYM_USD_PLUG_INFO_PATH to /root/autodl-tmp/isaacgym/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.10.0+cu113
+Device count 1
+/root/autodl-tmp/isaacgym/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Using /root/.cache/torch_extensions/py37_cu113 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py37_cu113/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+/root/autodl-tmp/conda/envs/him/lib/python3.7/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading extension module gymtorch...
+Setting seed: 42
+Actor MLP: Sequential(
+  (0): Linear(in_features=64, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: Sequential(
+  (0): Linear(in_features=238, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Estimator: Sequential(
+  (0): Linear(in_features=270, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=64, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=64, out_features=19, bias=True)
+)
+################################################################################
+                        [1m Learning iteration 0/1 [0m                        
+
+                       Computation: 308 steps/s (collection: 2.168s, learning 0.424s)
+               Value function loss: 0.8809
+                    Surrogate loss: 0.0068
+                   Estimation loss: 0.9831
+                         Swap loss: 0.1081
+             Mean action noise std: 1.00
+                       Mean reward: -4.39
+               Mean episode length: 57.60
+      Mean episode rew_action_rate: -0.0335
+       Mean episode rew_ang_vel_xy: -0.2076
+      Mean episode rew_base_height: -0.0021
+          Mean episode rew_dof_acc: -0.0804
+   Mean episode rew_foot_clearance: -0.0003
+      Mean episode rew_joint_power: -0.0033
+        Mean episode rew_lin_vel_z: -0.1695
+      Mean episode rew_orientation: -0.0099
+       Mean episode rew_smoothness: -0.0983
+ Mean episode rew_tracking_ang_vel: 0.0125
+ Mean episode rew_tracking_lin_vel: 0.0254
+        Mean episode terrain_level: 2.2313
+        Mean episode max_command_x: 1.0000
+--------------------------------------------------------------------------------
+                   Total timesteps: 800
+                    Iteration time: 2.59s
+                        Total time: 2.59s
+                               ETA: 2.6s
+

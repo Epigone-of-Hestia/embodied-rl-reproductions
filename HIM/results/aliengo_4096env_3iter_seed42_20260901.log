@@ -1,0 +1,134 @@
+Importing module 'gym_37' (/root/autodl-tmp/isaacgym/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_37.so)
+Setting GYM_USD_PLUG_INFO_PATH to /root/autodl-tmp/isaacgym/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.10.0+cu113
+Device count 1
+/root/autodl-tmp/isaacgym/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Using /root/.cache/torch_extensions/py37_cu113 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py37_cu113/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+/root/autodl-tmp/conda/envs/him/lib/python3.7/site-packages/torch/functional.py:445: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading extension module gymtorch...
+Setting seed: 42
+Actor MLP: Sequential(
+  (0): Linear(in_features=64, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: Sequential(
+  (0): Linear(in_features=238, out_features=512, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=512, out_features=256, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=256, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Estimator: Sequential(
+  (0): Linear(in_features=270, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=64, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=64, out_features=19, bias=True)
+)
+################################################################################
+                        [1m Learning iteration 0/3 [0m                        
+
+                       Computation: 25424 steps/s (collection: 15.503s, learning 0.607s)
+               Value function loss: 0.7607
+                    Surrogate loss: 0.0032
+                   Estimation loss: 0.6878
+                         Swap loss: 0.1060
+             Mean action noise std: 0.99
+                       Mean reward: -4.53
+               Mean episode length: 62.51
+      Mean episode rew_action_rate: -0.0618
+       Mean episode rew_ang_vel_xy: -0.3376
+      Mean episode rew_base_height: -0.0036
+          Mean episode rew_dof_acc: -0.1778
+   Mean episode rew_foot_clearance: -0.0005
+      Mean episode rew_joint_power: -0.0061
+        Mean episode rew_lin_vel_z: -0.3433
+      Mean episode rew_orientation: -0.0164
+       Mean episode rew_smoothness: -0.1843
+ Mean episode rew_tracking_ang_vel: 0.0309
+ Mean episode rew_tracking_lin_vel: 0.0441
+        Mean episode terrain_level: 2.1837
+        Mean episode max_command_x: 1.0000
+--------------------------------------------------------------------------------
+                   Total timesteps: 409600
+                    Iteration time: 16.11s
+                        Total time: 16.11s
+                               ETA: 48.3s
+
+################################################################################
+                        [1m Learning iteration 1/3 [0m                        
+
+                       Computation: 20925 steps/s (collection: 18.975s, learning 0.600s)
+               Value function loss: 0.3759
+                    Surrogate loss: -0.0020
+                   Estimation loss: 0.4541
+                         Swap loss: 0.1034
+             Mean action noise std: 0.99
+                       Mean reward: -4.76
+               Mean episode length: 72.52
+      Mean episode rew_action_rate: -0.2246
+       Mean episode rew_ang_vel_xy: -1.1255
+      Mean episode rew_base_height: -0.0115
+          Mean episode rew_dof_acc: -0.6318
+   Mean episode rew_foot_clearance: -0.0017
+      Mean episode rew_joint_power: -0.0215
+        Mean episode rew_lin_vel_z: -1.0513
+      Mean episode rew_orientation: -0.0595
+       Mean episode rew_smoothness: -0.6705
+ Mean episode rew_tracking_ang_vel: 0.1165
+ Mean episode rew_tracking_lin_vel: 0.1653
+        Mean episode terrain_level: 1.2303
+        Mean episode max_command_x: 1.0000
+--------------------------------------------------------------------------------
+                   Total timesteps: 819200
+                    Iteration time: 19.57s
+                        Total time: 35.69s
+                               ETA: 35.7s
+
+################################################################################
+                        [1m Learning iteration 2/3 [0m                        
+
+                       Computation: 17300 steps/s (collection: 23.066s, learning 0.609s)
+               Value function loss: 0.4509
+                    Surrogate loss: 0.0032
+                   Estimation loss: 0.3549
+                         Swap loss: 0.1017
+             Mean action noise std: 0.98
+                       Mean reward: -4.68
+               Mean episode length: 74.94
+      Mean episode rew_action_rate: -0.2315
+       Mean episode rew_ang_vel_xy: -1.1550
+      Mean episode rew_base_height: -0.0117
+          Mean episode rew_dof_acc: -0.6471
+   Mean episode rew_foot_clearance: -0.0018
+      Mean episode rew_joint_power: -0.0223
+        Mean episode rew_lin_vel_z: -1.0567
+      Mean episode rew_orientation: -0.0616
+       Mean episode rew_smoothness: -0.6897
+ Mean episode rew_tracking_ang_vel: 0.1227
+ Mean episode rew_tracking_lin_vel: 0.1727
+        Mean episode terrain_level: 0.5747
+        Mean episode max_command_x: 1.0000
+--------------------------------------------------------------------------------
+                   Total timesteps: 1228800
+                    Iteration time: 23.68s
+                        Total time: 59.36s
+                               ETA: 19.8s
+
