@@ -10,6 +10,7 @@
 - 1024 env / 10 iteration / seed 42：退出码 0，约 80 秒；日志 `aliengo_1024env_10iter_seed42_20260901.log`。
 - 4096 env / 3 iteration / seed 42：退出码 0，约 59 秒；日志 `aliengo_4096env_3iter_seed42_20260901.log`。
 - 后台任务：4096 env / 200 iteration baseline 已启动，PID `20477`，远程日志 `/root/autodl-tmp/projects/HIMLoco/repro_logs/baseline_4096env_200it_seed42_20260901.out`。
+- 当前进度：SSH 断开后进程仍由 PID 1 托管；最近检查约 24/200 iteration、9,830,400 timesteps，`model_20.pt` 已保存，剩余估算约 2 小时；当前日志已同步为 `baseline_4096env_200it_seed42_20260901.out`。
 
 当前可称为：HIMLoco 官方 Aliengo 最小训练链路、HIMEstimator/HIMPPO 更新链路、checkpoint 加载和 TorchScript 导出均已验证。
 

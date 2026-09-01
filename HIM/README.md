@@ -84,7 +84,7 @@ python train.py --task aliengo --headless --num_envs 8 --max_iterations 1 --seed
 
 - 1024 env × 10 iteration：约 80 秒，退出码 0；
 - 4096 env × 3 iteration：约 59 秒，退出码 0；
-- 4096 env × 200 iteration baseline 已在服务器后台运行，PID `20477`，日志 `/root/autodl-tmp/projects/HIMLoco/repro_logs/baseline_4096env_200it_seed42_20260901.out`。
+- 4096 env × 200 iteration baseline 已在服务器后台运行，PID `20477`，SSH 断开后仍由 PID 1 托管；最近检查已完成约 24 iteration / 9,830,400 timesteps，`model_20.pt` 已保存，日志 `/root/autodl-tmp/projects/HIMLoco/repro_logs/baseline_4096env_200it_seed42_20260901.out`，本机已同步当前日志。
 
 ## 最小消融
 
