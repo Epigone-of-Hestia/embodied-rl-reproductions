@@ -138,3 +138,56 @@
 - 最终归档 commit 为 `82ca5bbd16d60d8487814aaac2f13bbbfaa30141`，本机与 GitHub `main` 一致；远程 tree 已核对包含全部 PADE 文件和 manifest。
 - 已确认服务器无 PADE 运行任务并删除 `/root/autodl-tmp/pade_repro`。
 - 已删除本机临时目录 `D:\ChatGPT工作区\论文下载与阅读\PADE复现`；正式归档保留在当前目录和 GitHub。
+
+## 2026-09-20 服务器镜像与 Qwen2.5-7B 实验
+
+### User request
+- 询问 Hugging Face 不可达时是否可以使用镜像站拉取模型，并继续验证更大模型上的 PADE 机制效果。
+
+### Actions taken
+- 只读检查服务器 DNS、`hf-mirror.com`、ModelScope、磁盘和运行任务。
+- 验证 `hf-mirror.com` 可访问，使用 `HF_ENDPOINT=https://hf-mirror.com` 查询 Qwen2.5-7B-Instruct 仓库元数据。
+- 通过镜像下载四个 safetensors 分片及 tokenizer/config，约 15 GB。
+- 新增在线 hook 脚本：捕获选定层 `q_proj/k_proj`，应用实际 RoPE，使用 causal valid mask 和逐 query row 阈值；采样层 0/15/27、长度 128/256/512、Q head 0/7/14/21/27、keep 0.75/0.5/0.25。
+- 运行 64 token 单头 smoke 与完整采样实验，回传 CSV；核对 `use_sliding_window=false`。
+
+### File changes
+- Added: `run_qwen7b_mirror_experiment.py`
+- Added: `results_qwen2.5_7b_activations.csv`
+- Modified: `REPRODUCTION_REPORT.md`, `CURRENT_STATUS.md`, `manifest.json`
+
+### Results and evidence
+- 镜像下载成功；服务器 RTX 3090、PyTorch 2.5.1+cu124、Transformers 4.51.3。
+- 7B 27 个配置 `false_prunes=0`。
+- 层 0 工作节省约 0.00%~0.18%；层 15 keep=0.25 约 7.77%~8.27%；层 27 keep=0.25 约 8.34%~8.36%。
+- 结果是 post-RoPE/causal 的机制工作量代理，使用 5 个采样 Q head，不是完整模型端到端加速、ASIC 或能效结果。
+
+### Decisions and rationale
+- 镜像站可用，因此 7B 激活实验具备可审计输入；不再将 7B 标记为网络阻塞。
+- 保留采样头、层和序列长度限制，避免把部分观测过度外推为全模型结论。
+
+### Incomplete work and risks
+- 服务器仍保留约 15 GB 模型和缓存，尚未按交接要求清理。
+- GitHub 尚未归档本次新增脚本和结果；清理前必须完成 commit/push/远程 tree 核对。
+
+### Next steps
+- 暂存新增 PADE 文件并推送；核对远程 commit/tree/manifest；确认无运行任务后删除服务器模型、缓存和脚本。
+
+## 2026-09-20 - 7B 实验状态核对
+
+### User request
+- 核对服务器上使用 Qwen2.5-7B 进行的 PADE 复现实验当前进度。
+
+### Actions taken
+- 复核 `CURRENT_STATUS.md`、`REPRODUCTION_REPORT.md`、`WORK_LOG.md` 和 `results_qwen2.5_7b_activations.csv`。
+
+### Results and evidence
+- 7B 镜像下载、RTX 3090 实验和结果 CSV 均已记录；共 27 个配置，覆盖 3 层、3 种序列长度、3 档 keep fraction，采样 5 个 Q head。
+- 27 个配置的 `false_prunes` 均为 0；第 15/27 层 keep=0.25 时提前终止率约 7.77%-8.36%，第 0 层最高约 0.24%。
+- 结果仍属于 post-RoPE/causal 机制工作量代理，不是端到端延迟、吞吐、能效或 ASIC 结果。
+
+### Incomplete work and risks
+- 当前状态文件仍将 GitHub 同步、远程 tree 核对以及服务器模型/缓存/临时文件清理列为待办；本次仅做状态核对，未执行这些外部操作。
+
+### Next steps
+- 按交接文档完成新增文件的 Git 归档与远程核对，确认无运行任务后清理服务器临时资源，再更新状态日志。

@@ -7,8 +7,10 @@
     "test_pade.py",
     "run_experiment.py",
     "run_qwen_activation_experiment.py",
+    "run_qwen7b_mirror_experiment.py",
     "results_mechanism.csv",
     "results_qwen3_0.6b_activations.csv",
+    "results_qwen2.5_7b_activations.csv",
     "README.md",
     "REPRODUCTION_REPORT.md",
     "CURRENT_STATUS.md",
@@ -17,7 +19,7 @@
   "verification": {
     "local_test": "python test_pade.py -> 4 mechanism tests passed",
     "server_test": "RTX 3090 / PyTorch 2.5.1+cu124 -> 4 mechanism tests passed",
-    "qwen7b_activation": "not run: no HF weights and Hugging Face network unavailable"
+    "qwen7b_activation": "completed via hf-mirror.com: post-RoPE, causal mask, 3 layers, 5 sampled Q heads, 128/256/512 tokens, false_prunes=0"
   },
   "claims_boundary": "No ASIC, cycle-accurate, area, power, energy-efficiency, or 7.43x speedup claim"
 }

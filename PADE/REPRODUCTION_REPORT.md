@@ -37,10 +37,24 @@
 - `results_mechanism.csv`：实验结果。
 - `run_qwen_activation_experiment.py`：本地 Qwen 激活采集与机制实验。
 - `results_qwen3_0.6b_activations.csv`：36 个 Qwen 层/长度/keep 配置结果。
+- `run_qwen7b_mirror_experiment.py`：服务器 Qwen2.5-7B post-RoPE/causal 采样实验脚本。
+- `results_qwen2.5_7b_activations.csv`：7B 3 层 × 3 长度 × 3 keep 配置、5 个采样 Q head 的结果。
 
 ## 结果边界
 
-Qwen 实验仍是 pre-RoPE、无 causal mask 的机制代理，没有模拟 softmax/V、ISTA、BS-OOE、存储访问或真实端侧时延/能耗。当前结果不是作者官方代码结果，也不是论文级完整复现，不能复现或声称 `7.43x` 加速、`31.1x` 能效、4.53 mm2 面积和 591 mW 功耗。
+Qwen3-0.6B 实验仍是 pre-RoPE、无 causal mask 的机制代理；新增 Qwen2.5-7B 实验使用 post-RoPE `q_proj/k_proj`、causal valid mask 和逐 query row 阈值，但只采样 5 个 Q head，仍没有模拟 softmax/V、ISTA、BS-OOE、存储访问或真实端侧时延/能耗。当前结果不是作者官方代码结果，也不是论文级完整复现，不能复现或声称 `7.43x` 加速、`31.1x` 能效、4.53 mm2 面积和 591 mW 功耗。
+
+## Qwen2.5-7B 镜像实验
+
+通过 `HF_ENDPOINT=https://hf-mirror.com` 从镜像下载 Qwen2.5-7B-Instruct HF safetensors，服务器 RTX 3090 在线 hook 选定层的 `q_proj/k_proj`，应用模型实际 RoPE，并只统计 causal 下三层和五个采样 Q head。模型配置 `use_sliding_window=false`，因此本实验的下三角 valid mask 与模型注意力可见性一致。
+
+| 层 | keep | 128 token 工作节省 | 512 token 工作节省 |
+|---:|---:|---:|---:|
+| 0 | 0.75/0.50/0.25 | 0.00%/0.01%/0.09% | 0.00%/0.03%/0.18% |
+| 15 | 0.75/0.50/0.25 | 1.12%/3.48%/7.77% | 1.18%/3.70%/8.27% |
+| 27 | 0.75/0.50/0.25 | 1.18%/3.64%/8.34% | 1.01%/3.67%/8.36% |
+
+27 个配置的 `false_prunes` 全为 0。7B 的中后层提前终止比本机 0.6B 的首/末层结果更稳定，但仍是机制工作量代理，不等于端到端 attention 加速。
 
 ## 交接与归档状态
 
@@ -48,6 +62,6 @@ Qwen 实验仍是 pre-RoPE、无 causal mask 的机制代理，没有模拟 soft
 
 ## 服务器复核与本阶段终点
 
-2026-09-20 复核了 AutoDL 服务器：RTX 3090 24 GB 空闲，Miniconda 环境中的 PyTorch 2.5.1+cu124、Transformers 4.51.3 可用；上传最新 `pade_reference.py` 和 `test_pade.py` 后，服务器测试输出为 `4 mechanism tests passed`。服务器没有 Qwen 7B 权重，`/root/autodl-tmp/huggingface` 为空，访问 `huggingface.co:443` 超时/不可达，因此没有伪造 7B 激活结果。
+2026-09-20 复核了 AutoDL 服务器：RTX 3090 24 GB，Miniconda 环境中的 PyTorch 2.5.1+cu124、Transformers 4.51.3 可用；镜像下载完成 Qwen2.5-7B-Instruct 后，7B 采样实验完成且 `false_prunes=0`。
 
-本阶段终点定为“机制级复现完成”：已覆盖 dense 对照、INT8 bit-serial、BUI-GF 保守剪枝、正确性、剪枝率、bit-plane 工作量和 Qwen3-0.6B 真实激活代理实验。BS-OOE/ISTA 的周期级扩展暂不作为完成条件，因为当前没有足够的硬件时序/存储参数支撑可审计的周期模型。后续若继续，须先获得可读取中间 Q/K 的 7B HF 权重或明确的硬件参数。
+本阶段终点仍为“机制级复现完成”：现在额外包含 Qwen2.5-7B 的 post-RoPE/causal 机制代理。BS-OOE/ISTA 的周期级扩展暂不作为完成条件，因为当前没有足够的硬件时序/存储参数支撑可审计的周期模型。

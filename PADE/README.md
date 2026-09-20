@@ -16,4 +16,6 @@ python run_experiment.py
 
 真实激活实验使用本机已有 `Qwen3-0.6B`，采集第 1/14/28 层的 pre-RoPE `q_norm/k_norm` 输出。它没有模拟 RoPE、causal mask、softmax、V 阶段或硬件执行时间，因此仍属于机制代理实验。
 
+服务器镜像实验脚本 `run_qwen7b_mirror_experiment.py` 使用 Qwen2.5-7B-Instruct HF 权重，在线采集选定层 `q_proj/k_proj`，应用实际 RoPE、causal mask 和逐 row threshold。默认只采样 3 层和 5 个 Q head，结果写入 `results_qwen2.5_7b_activations.csv`；它仍是机制工作量代理，不是端到端加速测试。
+
 实际交接文档为 `D:\ChatGPT工作区\论文下载与阅读\项目管理\paper_study\工作日志_交接.md`。

@@ -13,17 +13,17 @@ Updated: 2026-09-20
 - 固定 seed 实验已生成 `results_mechanism.csv`，keep fraction 0.75/0.5/0.25 的观测剪枝率约 24.93%/49.93%/74.93%。
 - 修正 BUI 残差界和 pair-plane 计数后，toy 工作节省为 2.27%/5.97%/12.38%。
 - 完成本地 Qwen3-0.6B 真实 pre-RoPE Q/K 激活实验，36 个配置均无误剪。
-- 服务器 RTX 3090 上用最新代码完成 `4 mechanism tests passed` smoke；7B HF 权重下载因服务器无模型且外网不可达而阻塞。
+- 服务器 RTX 3090 上用镜像下载 Qwen2.5-7B HF 权重并完成 post-RoPE/causal 采样实验，27 个配置均无误剪。
 
 ## Current conclusions
 - 当前是本组 toy/机制级结果，不是论文级完整复现。
 - 未实现 BS-OOE、ISTA、周期/RTL/ASIC 仿真，不能宣称论文硬件数字。
-- Qwen 中间层最高观测工作节省 7.89%，首层接近 0，末层低于 1%；长度增长无一致收益。
-- 本机 7B Qwen 仅有 GGUF，现有环境不能直接提取中间 Q/K，未用于激活实验。
+- Qwen3-0.6B 中间层最高观测工作节省 7.89%，首层接近 0，末层低于 1%。
+- Qwen2.5-7B post-RoPE/causal 采样中，第 15/27 层 keep=0.25 的工作节省约 7.8%/8.3%，第 0 层低于 0.2%；仍不是端到端加速。
 - 实际交接文档为 `项目管理\paper_study\工作日志_交接.md`。
 
 ## Pending
-- 已完成 GitHub 归档、远程 commit/tree/manifest 核对及本机/服务器临时目录清理。
+- 将新增 7B 脚本和结果同步 GitHub，核对远程 tree 后删除服务器模型、缓存和临时实验文件。
 
 ## Key files
 - `pade_reference.py`
