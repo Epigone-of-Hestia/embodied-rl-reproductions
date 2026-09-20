@@ -8,9 +8,13 @@
     "run_experiment.py",
     "run_qwen_activation_experiment.py",
     "run_qwen7b_mirror_experiment.py",
+    "pade_cycle_model.py",
+    "test_cycle_model.py",
+    "run_cycle_model.py",
     "results_mechanism.csv",
     "results_qwen3_0.6b_activations.csv",
     "results_qwen2.5_7b_activations.csv",
+    "results_cycle_model.csv",
     "README.md",
     "REPRODUCTION_REPORT.md",
     "CURRENT_STATUS.md",
@@ -21,5 +25,5 @@
     "server_test": "RTX 3090 / PyTorch 2.5.1+cu124 -> 4 mechanism tests passed",
     "qwen7b_activation": "completed via hf-mirror.com: post-RoPE, causal mask, 3 layers, 5 sampled Q heads, 128/256/512 tokens, false_prunes=0"
   },
-  "claims_boundary": "No ASIC, cycle-accurate, area, power, energy-efficiency, or 7.43x speedup claim"
+  "claims_boundary": "Simplified paper-informed cycle model only; no RTL, ASIC, area, power, energy-efficiency, or 7.43x speedup claim"
 }

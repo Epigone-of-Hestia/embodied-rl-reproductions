@@ -226,3 +226,44 @@
 
 ### Next steps
 - None for the current PADE mechanism-level reproduction phase. Future work would require a separately scoped cycle model with auditable hardware parameters.
+
+## 2026-09-20 - 论文参数驱动简化周期模型
+
+### User request
+- 按已确定的复现边界增加一个小阶段，进一步实现 dense/BUI-GF/BS-OOE/ISTA 的参数化周期、访问量和敏感性分析。
+
+### Actions taken
+- 读取项目工作日志技能、当前状态、工作日志、复现报告和 README，确认已有机制级与 7B 实验归档不被改写。
+- 从论文可核对的公开结构参数建立 `pade_cycle_model.py`：QK lanes、bit-plane、scoreboard、BUI 模块、V-PU、SRAM、HBM、tRC 和时钟。
+- 显式实现 dense、BUI-GF、BS-OOE、ISTA 四种近似模式，输出 QK/V/softmax/内存/总周期、PE 利用率、SRAM 流量和 HBM bytes。
+- 运行 QK lane、KV SRAM 和 HBM 带宽敏感性扫描。
+- 新增 `test_cycle_model.py`，并运行新测试和原机制测试。
+
+### File changes
+- Added: `pade_cycle_model.py`
+- Added: `test_cycle_model.py`
+- Added: `run_cycle_model.py`
+- Added: `results_cycle_model.csv`
+- Modified: `README.md`
+- Modified: `REPRODUCTION_REPORT.md`
+- Modified: `CURRENT_STATUS.md`
+- Modified: `manifest.json`
+
+### Results and evidence
+- `python test_cycle_model.py` -> `3 cycle-model tests passed`.
+- `python test_pade.py` -> `4 mechanism tests passed`.
+- 示例场景 512x512、dim=128、keep=0.25：dense/BUI-GF/BS-OOE/ISTA 分别为 559,184/161,653/131,072/73,832 modeled cycles。
+- HBM 1/2/4 Gbps 下 dense 为 561,232/559,184/558,160 cycles；QK lanes 64/128/256 下 BUI-GF 为 191,682/161,653/146,639 cycles。
+- 以上是本地观察到的模型输出；论文结构参数属于论文来源；未公开调度、banking、softmax 和 ISTA 细节属于显式建模假设。
+
+### Decisions and rationale
+- 将扩展命名为“paper-informed simplified cycle model”，不使用“cycle-accurate”或“ASIC reproduction”。
+- BUI-GF 默认 pair-plane saving 使用已完成 Qwen2.5-7B 第 27 层、512 token、keep=0.25 的 8.36% 观测值，避免把单个场景外推为普遍硬件收益。
+- 保留所有已有机制/7B 结果和边界，不修改历史归档内容。
+
+### Incomplete work and risks
+- 模型没有 RTL、真实 memory trace、bank conflict、精确 softmax pipeline 或工艺综合，因此不能验证论文 7.43x、31.1x、面积和功耗。
+- 当前没有新增服务器资源或模型下载，也没有额外清理动作。
+
+### Next steps
+- 完成本地 Git diff 检查并归档新增文件；对外展示时同时提供报告中的假设和边界。

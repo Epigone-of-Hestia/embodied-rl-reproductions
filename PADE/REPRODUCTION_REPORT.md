@@ -64,4 +64,23 @@ Qwen3-0.6B 实验仍是 pre-RoPE、无 causal mask 的机制代理；新增 Qwen
 
 2026-09-20 复核了 AutoDL 服务器：RTX 3090 24 GB，Miniconda 环境中的 PyTorch 2.5.1+cu124、Transformers 4.51.3 可用；镜像下载完成 Qwen2.5-7B-Instruct 后，7B 采样实验完成且 `false_prunes=0`。
 
-本阶段终点仍为“机制级复现完成”：现在额外包含 Qwen2.5-7B 的 post-RoPE/causal 机制代理。BS-OOE/ISTA 的周期级扩展暂不作为完成条件，因为当前没有足够的硬件时序/存储参数支撑可审计的周期模型。
+此前阶段终点是“机制级复现完成”：现在额外加入了一个论文参数驱动的简化周期模型扩展，但它仍不构成周期精确、RTL 或 ASIC 复现。
+
+## 论文参数驱动的简化周期模型扩展
+
+为增加一个可审计的小阶段，新增 `pade_cycle_model.py`、`test_cycle_model.py`、`run_cycle_model.py` 和 `results_cycle_model.csv`。该模型采用论文公开的 128 条 QK bit-wise PE lanes、64-dim/lane、8 个 K bit-plane、32-entry scoreboard、8 个 BUI-GF 模块、8x16 V-PU、320 KB KV SRAM、32 KB Q SRAM、16x64-bit HBM2 pseudo-channels、2 Gbps/channel、50 ns tRC 和 800 MHz 等参数。
+
+由于论文没有公开完整 RTL、banking、调度 trace、softmax 时序或 ISTA 实现细节，模型明确采用以下近似：QK 工作按 pair-plane 数除以 lane 数计周期；BUI-GF 使用 Qwen2.5-7B 第 27 层、512 token、keep=0.25 观测到的 8.36% pair-plane 工作节省作为示例输入；BS-OOE 以 `max(QK, V+softmax)` 表示阶段重叠并去除中间 score 流量；ISTA 以 active tile 比例和 tile-local softmax/update 工作表示。SRAM/HBM 流量是容量和流式访问的模型估计，不是实测 trace。
+
+在 512x512、head/value dim=128、keep=0.25、ISTA active tile=0.50 的示例场景中：
+
+| 模式 | 总周期 | QK 周期 | HBM bytes | SRAM stream bytes | PE 利用率 |
+|---|---:|---:|---:|---:|---:|
+| dense | 559,184 | 32,768 | 524,288 | 34,209,792 | 1.000 |
+| BUI-GF | 161,653 | 30,029 | 131,072 | 8,650,752 | 1.000 |
+| BS-OOE | 131,072 | 30,029 | 0 | 8,519,680 | 1.000 |
+| ISTA | 73,832 | 16,384 | 16,384 | 4,341,760 | 1.000 |
+
+这些数字只表示本模型内的相对趋势，不是论文 ASIC 结果。敏感性扫描显示：dense 在 HBM 1/2/4 Gbps 时为 561,232/559,184/558,160 cycles；BUI-GF 在 QK lanes 64/128/256 时为 191,682/161,653/146,639 cycles；KV SRAM 64 KB/320 KB/1 MB 时 dense 为 559,888/559,184/559,144 cycles。结果支持“阶段融合和 QK 并行度值得进一步研究”的方向，但不能反推出 `7.43x`、`31.1x`、面积或功耗。
+
+扩展测试：`python test_cycle_model.py` 输出 `3 cycle-model tests passed`；原机制测试 `python test_pade.py` 输出 `4 mechanism tests passed`。
