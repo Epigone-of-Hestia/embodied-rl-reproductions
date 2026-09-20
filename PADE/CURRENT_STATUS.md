@@ -23,7 +23,7 @@ Updated: 2026-09-20
 - 实际交接文档为 `项目管理\paper_study\工作日志_交接.md`。
 
 ## Pending
-- 将新增 7B 脚本和结果同步 GitHub，核对远程 tree 后删除服务器模型、缓存和临时实验文件。
+- 无。当前机制级复现、7B 实验、GitHub 归档、远程核对和服务器临时资源清理均已完成。
 
 ## Key files
 - `pade_reference.py`
@@ -33,4 +33,5 @@ Updated: 2026-09-20
 - `WORK_LOG.md`
 
 ## Handoff notes
-- 需要恢复时从 GitHub 或本目录归档获取；不要将本机临时目录删除状态提交到其他项目。
+- 7B 模型和服务器临时文件已按交接要求删除；需要恢复时从 GitHub commit `3aa82da` 或本目录归档获取。
+- 不要将 CrossLoco 删除状态或 GuidedRL 未跟踪目录提交到本项目。
