@@ -1,0 +1,23 @@
+{
+  "project": "PADE",
+  "scope": "mechanism-level reproduction",
+  "updated": "2026-09-20",
+  "files": [
+    "pade_reference.py",
+    "test_pade.py",
+    "run_experiment.py",
+    "run_qwen_activation_experiment.py",
+    "results_mechanism.csv",
+    "results_qwen3_0.6b_activations.csv",
+    "README.md",
+    "REPRODUCTION_REPORT.md",
+    "CURRENT_STATUS.md",
+    "WORK_LOG.md"
+  ],
+  "verification": {
+    "local_test": "python test_pade.py -> 4 mechanism tests passed",
+    "server_test": "RTX 3090 / PyTorch 2.5.1+cu124 -> 4 mechanism tests passed",
+    "qwen7b_activation": "not run: no HF weights and Hugging Face network unavailable"
+  },
+  "claims_boundary": "No ASIC, cycle-accurate, area, power, energy-efficiency, or 7.43x speedup claim"
+}

@@ -1,0 +1,19 @@
+# PADE 机制级复现
+
+该目录实现论文 PADE 的可运行机制级参考模型：INT8 Q/K 点积、二补码 bit-plane/bit-serial 累加，以及 BUI-GF 保守剪枝和 dense 对照统计。
+
+## 运行
+
+```powershell
+python test_pade.py
+python run_experiment.py
+.\.venv\Scripts\python.exe run_qwen_activation_experiment.py
+```
+
+`bui_gf_pruned_attention` 只在未处理 bit 平面的保守上界仍低于阈值时提前终止，因此不会剪掉真实分数达到阈值的 pair（在本模型的阈值定义下）。统计包括总 pair、完成/剪枝 pair、处理 bit-plane 数和剪枝率。
+
+这是算法/机制级复现，不包含 BS-OOE、ISTA 的周期精确硬件建模，也不能用于宣称论文中的 ASIC 面积、功耗、7.43x 加速或 31.1x 能效数字。
+
+真实激活实验使用本机已有 `Qwen3-0.6B`，采集第 1/14/28 层的 pre-RoPE `q_norm/k_norm` 输出。它没有模拟 RoPE、causal mask、softmax、V 阶段或硬件执行时间，因此仍属于机制代理实验。
+
+实际交接文档为 `D:\ChatGPT工作区\论文下载与阅读\项目管理\paper_study\工作日志_交接.md`。

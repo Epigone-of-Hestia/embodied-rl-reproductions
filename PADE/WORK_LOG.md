@@ -1,0 +1,130 @@
+# 工作日志
+
+## 2026-09-20 服务器复核与机制级终点
+
+### User request
+- 继续 PADE 算法复现，评估是否能用服务器上的更大模型得到有价值结果，并按交接要求完成归档前检查。
+
+### Actions taken
+- 读取项目工作日志技能、长期工作准则和实际交接文档。
+- 重新 SSH 登录 AutoDL；核对 GPU、临时目录、Python 环境、模型缓存、外网状态和运行任务。
+- 服务器环境核验：RTX 3090 24 GB；Miniconda Python 环境可用；PyTorch 2.5.1+cu124、Transformers 4.51.3 已安装；无 Qwen 7B 权重；访问 Hugging Face 超时。
+- 上传最新 `pade_reference.py`、`test_pade.py` 并运行服务器 smoke test。
+- 建立 `复现记录\PADE` 归档副本，更新复现报告和当前状态。
+
+### File changes
+- Added: `D:\ChatGPT工作区\论文下载与阅读\复现记录\PADE\` 下的代码、测试、结果、报告和日志副本。
+- Modified: `PADE复现\REPRODUCTION_REPORT.md`
+- Modified: `PADE复现\CURRENT_STATUS.md`
+- Modified: `PADE复现\WORK_LOG.md`
+
+### Results and evidence
+- 服务器测试输出：`4 mechanism tests passed`，退出码 0。
+- 服务器 `/root/autodl-tmp/huggingface` 为空；`huggingface.co:443` 连接超时；未运行 7B 实验。
+- 本阶段仍只有本机 Qwen3-0.6B pre-RoPE、无 causal mask 的机制代理结果；不能称为端侧加速或 ASIC 结果。
+
+### Decisions and rationale
+- 将“机制级复现完成”作为当前终点：dense、INT8 bit-serial、BUI-GF、正确性、剪枝率、bit-plane 工作量和真实 Qwen3-0.6B 激活代理均已覆盖。
+- 不因服务器有 3090 就把普通生成吞吐或无法获得的 7B 结果写入报告；BS-OOE/ISTA 周期模型暂不强行实现，因为缺少可审计的硬件参数。
+
+### Incomplete work and risks
+- GitHub commit/push、远程 commit/tree/manifest 核对和清理尚未执行。
+- 7B HF 激活实验仍受模型权重和网络阻塞；7B GGUF 不暴露当前实验所需的中间 Q/K。
+
+### Next steps
+- 仅暂存 PADE 目录，避免提交 CrossLoco 删除状态或其他无关目录；commit/push 后核对远程 tree，再清理服务器 `/root/autodl-tmp/pade_repro` 和本机临时复现目录。
+
+## 2026-09-19
+
+- 检查 `PADE复现` 目录，确认此前为空。
+- 按用户要求查找交接文档；指定路径 `D:\ChatGPT工作区\论文下载与阅读\项目管理\paper\_study\工作日志\_交接.md` 当前不存在，已记录，未自行推断其要求。
+- 新增机制级参考实现、pytest 测试和 README。
+
+## 2026-09-19 23:40 - 机制级测试与报告
+
+### User request
+- 确认是否可以开始 PADE 复现并按交接要求推进。
+
+### Actions taken
+- 读取实际交接文档 `项目管理\paper_study\工作日志_交接.md`。
+- 修正 bit-serial 实现缩进错误。
+- 运行 `python test_pade.py`。
+- 创建机制级复现报告并更新状态。
+
+### File changes
+- Modified: `pade_reference.py`
+- Added: `REPRODUCTION_REPORT.md`
+- Modified: `CURRENT_STATUS.md`
+- Modified: `WORK_LOG.md`
+
+### Results and evidence
+- 本机测试命令退出码为 0；结果属于机制级 toy 验证。
+- 交接要求来自本机实际文件，非旧日志推断。
+
+### Decisions and rationale
+- 暂不宣称 ASIC 加速、能效、面积或功耗结果，因为尚无周期/RTL/综合证据。
+
+### Incomplete work and risks
+- 尚未实现 BS-OOE、ISTA、简化周期模型，也未进行 GitHub 归档和本机清理。
+
+### Next steps
+- 增加固定 seed 的实验结果表；稳定后执行 Git commit/push 和远程 tree 核对。
+
+## 2026-09-19 23:55 - 固定 seed 机制实验
+
+### Actions taken
+- 修正二补码符号位贡献，重新运行正确性测试。
+- 新增 `run_experiment.py` 并生成 `results_mechanism.csv`。
+
+### Results and evidence
+- `python test_pade.py` 通过。
+- 观测剪枝率：keep 0.75/0.5/0.25 -> 24.93%/49.93%/74.93%。
+- 当前保守界在该 toy 数据上使所有 pair 处理完整 8 个 K bit-plane，提前终止率为 0；已作为负结果记录。
+
+### Incomplete work and risks
+- 尚未实现 BS-OOE/ISTA 简化周期模型，尚未 GitHub 归档或清理本机目录。
+
+## 2026-09-20 00:05 - 验证报告复核
+
+### Actions taken
+- 复核 `REPRODUCTION_REPORT.md`、`results_mechanism.csv` 和 `python test_pade.py`。
+- 清理 `CURRENT_STATUS.md` 中已完成但仍列在 Pending 的固定 seed 实验事项。
+
+### Results and evidence
+- 验证报告已存在；测试输出为 `3 mechanism tests passed`。
+- 报告明确限定为机制级验证，不宣称 ASIC/周期级结果。
+
+### Incomplete work and risks
+- BS-OOE/ISTA 周期模型、GitHub 归档和本机临时目录清理仍未执行。
+
+## 2026-09-20 00:40 - Qwen 真实激活机制实验
+
+### User request
+- 核实现有结论，并使用本机较大 Qwen 模型测试更有价值的真实模型结果。
+
+### Actions taken
+- 定位本机 Qwen 模型：Qwen3-0.6B HF 权重及 Qwen2.5-7B Q4_K_M GGUF。
+- 审计并修正 BUI 残差界重复乘 head dimension、pair-plane 工作量固定计数两项错误。
+- 建立隔离 `.venv`，复用系统 PyTorch，安装兼容的 Transformers 4.51.3 和 NumPy 1.26.4。
+- 采集 Qwen3-0.6B 第 1/14/28 层 pre-RoPE q_norm/k_norm 激活，测试 32/64/128/256 token 和三档 keep fraction。
+
+### File changes
+- Added: `run_qwen_activation_experiment.py`
+- Added: `results_qwen3_0.6b_activations.csv`
+- Modified: `pade_reference.py`, `test_pade.py`, `run_experiment.py`, `README.md`, `REPRODUCTION_REPORT.md`, `CURRENT_STATUS.md`
+
+### Results and evidence
+- 3 项机制测试通过；toy keep 0.75/0.5/0.25 的 pair-plane 工作节省为 2.27%/5.97%/12.38%。
+- Qwen 36 个配置均 false_prunes=0；中间层 keep=0.25 时节省 6.68%（32 token）到 7.89%（256 token）。
+- 首层接近 0，末层约 0.10%-0.92%；序列增长没有跨层一致收益。
+
+### Decisions and rationale
+- 未用 7B GGUF 的生成吞吐替代 PADE 验证，因为当前运行器不暴露中间 Q/K。
+- 将 Qwen 结果标为 pre-RoPE、无 causal mask 的机制代理，不报告端侧加速或能耗。
+
+### Incomplete work and risks
+- 尚未加入 RoPE/causal row-wise threshold，未实现 BS-OOE/ISTA/周期模型。
+- GitHub 归档、远程 tree 核对和本机临时目录清理未执行。
+
+### Next steps
+- 若继续提高论文贴合度，加入 RoPE 后 Q/K 与 causal row-wise pruning；之后再决定是否值得做周期模型。
