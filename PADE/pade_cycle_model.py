@@ -37,7 +37,9 @@ class PadeHardware:
 
     @property
     def hbm_bytes_per_cycle(self) -> float:
-        return self.hbm_channels * self.hbm_channel_bits / 8 * self.hbm_rate_gbps
+        # hbm_rate_gbps is per-channel gigabits/s; convert to bytes/cycle.
+        return (self.hbm_channels * self.hbm_channel_bits / 8
+                * self.hbm_rate_gbps * 1e9 / self.clock_hz)
 
     @property
     def hbm_t_rc_cycles(self) -> int:

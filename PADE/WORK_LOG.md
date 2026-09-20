@@ -267,3 +267,23 @@
 
 ### Next steps
 - 完成本地 Git diff 检查并归档新增文件；对外展示时同时提供报告中的假设和边界。
+
+## 2026-09-20 - 周期模型单位更正
+
+### Actions taken
+- 复核 HBM 带宽单位，发现 `hbm_rate_gbps` 首版公式遗漏 Gbps 到 bytes/cycle 的 `1e9 / clock` 换算。
+- 修正 `PadeHardware.hbm_bytes_per_cycle`，重新生成 `results_cycle_model.csv` 并重跑两组测试。
+
+### Results and evidence
+- 修正后默认 HBM 吞吐为 320 bytes/cycle、tRC 为 40 cycles。
+- `python test_cycle_model.py` 仍输出 `3 cycle-model tests passed`；`python test_pade.py` 仍输出 `4 mechanism tests passed`。
+- 修正后的基准总周期为 dense/BUI-GF/BS-OOE/ISTA = 558,775/161,551/131,072/73,820。
+
+### Decisions and rationale
+- 报告表格和敏感性数字同步更新；旧数字不再作为结果使用。
+
+### Incomplete work and risks
+- 模型仍是简化近似，不具备 RTL、真实 trace 或 ASIC 证据。
+
+### Next steps
+- 将单位修正后的文件提交并推送，核对远程 commit/tree。

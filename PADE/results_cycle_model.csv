@@ -1,32 +1,32 @@
 assumptions,hbm_bytes,head_dim,keep_fraction,kv_tokens,memory_cycles,mode,pe_utilization,q_tokens,qk_cycles,qk_pair_planes,selected_pairs,sensitivity,softmax_cycles,sram_access_bytes,sram_bytes,total_cycles,v_cycles
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,2128,dense,1.0,512,32768,4194304,262144,,262144,34209792,196608,559184,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,552,bui_gf,0.9999932357054847,512,30029,3843660,65536,,65536,8650752,196608,161653,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1719,dense,1.0,512,32768,4194304,262144,,262144,34209792,196608,558775,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,450,bui_gf,0.9999932357054847,512,30029,3843660,65536,,65536,8650752,196608,161551,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,30029,3843660,65536,,65536,8519680,196608,131072,65536
-ISTA is modeled as active tile filtering plus tile-local softmax/update work.,16384,128,0.25,512,104,ista,1.0,512,16384,2097152,32768,,40960,4341760,196608,73832,32768
-"Dense 8 K planes; sequential QK, softmax, and V stages.",622592,128,0.25,512,2832,dense,1.0,512,32768,4194304,262144,kv_sram_bytes=65536,262144,34209792,196608,559888,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,229376,128,0.25,512,1056,bui_gf,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=65536,65536,8650752,196608,162157,65536
-BS-OOE overlaps QK and V stage work and removes materialized score traffic.,98304,128,0.25,512,464,bs_ooe,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=65536,65536,8519680,196608,131536,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,2128,dense,1.0,512,32768,4194304,262144,kv_sram_bytes=327680,262144,34209792,196608,559184,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,552,bui_gf,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=327680,65536,8650752,196608,161653,65536
+ISTA is modeled as active tile filtering plus tile-local softmax/update work.,16384,128,0.25,512,92,ista,1.0,512,16384,2097152,32768,,40960,4341760,196608,73820,32768
+"Dense 8 K planes; sequential QK, softmax, and V stages.",622592,128,0.25,512,2346,dense,1.0,512,32768,4194304,262144,kv_sram_bytes=65536,262144,34209792,196608,559402,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,229376,128,0.25,512,877,bui_gf,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=65536,65536,8650752,196608,161978,65536
+BS-OOE overlaps QK and V stage work and removes materialized score traffic.,98304,128,0.25,512,388,bs_ooe,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=65536,65536,8519680,196608,131460,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1719,dense,1.0,512,32768,4194304,262144,kv_sram_bytes=327680,262144,34209792,196608,558775,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,450,bui_gf,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=327680,65536,8650752,196608,161551,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=327680,65536,8519680,196608,131072,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,2088,dense,1.0,512,32768,4194304,262144,kv_sram_bytes=1048576,262144,34209792,196608,559144,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,552,bui_gf,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=1048576,65536,8650752,196608,161653,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1679,dense,1.0,512,32768,4194304,262144,kv_sram_bytes=1048576,262144,34209792,196608,558735,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,450,bui_gf,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=1048576,65536,8650752,196608,161551,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,30029,3843660,65536,kv_sram_bytes=1048576,65536,8519680,196608,131072,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,2128,dense,1.0,512,65536,4194304,262144,qk_lanes=64,262144,34209792,196608,591952,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,552,bui_gf,0.9999932357054847,512,60058,3843660,65536,qk_lanes=64,65536,8650752,196608,191682,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1719,dense,1.0,512,65536,4194304,262144,qk_lanes=64,262144,34209792,196608,591543,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,450,bui_gf,0.9999932357054847,512,60058,3843660,65536,qk_lanes=64,65536,8650752,196608,191580,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,60058,3843660,65536,qk_lanes=64,65536,8519680,196608,131072,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,2128,dense,1.0,512,32768,4194304,262144,qk_lanes=128,262144,34209792,196608,559184,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,552,bui_gf,0.9999932357054847,512,30029,3843660,65536,qk_lanes=128,65536,8650752,196608,161653,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1719,dense,1.0,512,32768,4194304,262144,qk_lanes=128,262144,34209792,196608,558775,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,450,bui_gf,0.9999932357054847,512,30029,3843660,65536,qk_lanes=128,65536,8650752,196608,161551,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,30029,3843660,65536,qk_lanes=128,65536,8519680,196608,131072,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,2128,dense,1.0,512,16384,4194304,262144,qk_lanes=256,262144,34209792,196608,542800,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,552,bui_gf,0.9999765859140859,512,15015,3843660,65536,qk_lanes=256,65536,8650752,196608,146639,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1719,dense,1.0,512,16384,4194304,262144,qk_lanes=256,262144,34209792,196608,542391,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,450,bui_gf,0.9999765859140859,512,15015,3843660,65536,qk_lanes=256,65536,8650752,196608,146537,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999765859140859,512,15015,3843660,65536,qk_lanes=256,65536,8519680,196608,131072,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,4176,dense,1.0,512,32768,4194304,262144,hbm_rate_gbps=1.0,262144,34209792,196608,561232,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,1064,bui_gf,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=1.0,65536,8650752,196608,162165,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,3357,dense,1.0,512,32768,4194304,262144,hbm_rate_gbps=1.0,262144,34209792,196608,560413,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,860,bui_gf,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=1.0,65536,8650752,196608,161961,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=1.0,65536,8519680,196608,131072,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,2128,dense,1.0,512,32768,4194304,262144,hbm_rate_gbps=2.0,262144,34209792,196608,559184,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,552,bui_gf,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=2.0,65536,8650752,196608,161653,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1719,dense,1.0,512,32768,4194304,262144,hbm_rate_gbps=2.0,262144,34209792,196608,558775,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,450,bui_gf,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=2.0,65536,8650752,196608,161551,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=2.0,65536,8519680,196608,131072,65536
-"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,1104,dense,1.0,512,32768,4194304,262144,hbm_rate_gbps=4.0,262144,34209792,196608,558160,262144
-BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,296,bui_gf,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=4.0,65536,8650752,196608,161397,65536
+"Dense 8 K planes; sequential QK, softmax, and V stages.",524288,128,0.25,512,900,dense,1.0,512,32768,4194304,262144,hbm_rate_gbps=4.0,262144,34209792,196608,557956,262144
+BUI-GF QK work uses the measured pair-plane saving; V/softmax use kept pairs.,131072,128,0.25,512,245,bui_gf,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=4.0,65536,8650752,196608,161346,65536
 BS-OOE overlaps QK and V stage work and removes materialized score traffic.,0,128,0.25,512,0,bs_ooe,0.9999932357054847,512,30029,3843660,65536,hbm_rate_gbps=4.0,65536,8519680,196608,131072,65536
