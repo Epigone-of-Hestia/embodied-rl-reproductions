@@ -34,6 +34,11 @@
 ### Next steps
 - 仅暂存 PADE 目录，避免提交 CrossLoco 删除状态或其他无关目录；commit/push 后核对远程 tree，再清理服务器 `/root/autodl-tmp/pade_repro` 和本机临时复现目录。
 
+### Archive verification
+- 本地 commit：`20b4170257541d996b390e6a461b507df1dac94d`。
+- GitHub `main` 远程 commit 与本地一致；远程 tree 已核对包含 PADE 代码、测试、CSV、报告、日志和 `manifest.json`。
+- 按交接要求，归档核对完成后执行服务器与本机临时目录清理；不提交清理产生的删除状态。
+
 ## 2026-09-19
 
 - 检查 `PADE复现` 目录，确认此前为空。

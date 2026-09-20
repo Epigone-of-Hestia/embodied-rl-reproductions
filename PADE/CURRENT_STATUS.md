@@ -23,8 +23,7 @@ Updated: 2026-09-20
 - 实际交接文档为 `项目管理\paper_study\工作日志_交接.md`。
 
 ## Pending
-- 将 PADE 结果同步到 GitHub，核对远程 commit/tree/manifest。
-- 远程核对成功后，按交接要求清理本机和服务器临时复现目录；不要提交本机删除状态。
+- 已完成 GitHub 归档与远程 commit/tree/manifest 核对；执行本机和服务器临时目录清理。
 
 ## Key files
 - `pade_reference.py`
