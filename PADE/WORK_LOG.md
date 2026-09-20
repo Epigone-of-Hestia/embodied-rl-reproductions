@@ -133,3 +133,8 @@
 
 ### Next steps
 - 若继续提高论文贴合度，加入 RoPE 后 Q/K 与 causal row-wise pruning；之后再决定是否值得做周期模型。
+
+### 2026-09-20 archive verification and cleanup
+- 最终归档 commit 为 `82ca5bbd16d60d8487814aaac2f13bbbfaa30141`，本机与 GitHub `main` 一致；远程 tree 已核对包含全部 PADE 文件和 manifest。
+- 已确认服务器无 PADE 运行任务并删除 `/root/autodl-tmp/pade_repro`。
+- 已删除本机临时目录 `D:\ChatGPT工作区\论文下载与阅读\PADE复现`；正式归档保留在当前目录和 GitHub。

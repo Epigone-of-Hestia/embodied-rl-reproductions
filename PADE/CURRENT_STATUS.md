@@ -23,7 +23,7 @@ Updated: 2026-09-20
 - 实际交接文档为 `项目管理\paper_study\工作日志_交接.md`。
 
 ## Pending
-- 已完成 GitHub 归档与远程 commit/tree/manifest 核对；执行本机和服务器临时目录清理。
+- 已完成 GitHub 归档、远程 commit/tree/manifest 核对及本机/服务器临时目录清理。
 
 ## Key files
 - `pade_reference.py`
@@ -33,4 +33,4 @@ Updated: 2026-09-20
 - `WORK_LOG.md`
 
 ## Handoff notes
-- 先完成结果归档和远程核对，再删除本机临时复现目录。
+- 需要恢复时从 GitHub 或本目录归档获取；不要将本机临时目录删除状态提交到其他项目。
