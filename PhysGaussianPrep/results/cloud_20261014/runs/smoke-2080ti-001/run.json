@@ -1,0 +1,61 @@
+{
+  "status": "PROCESS_EXITED_ZERO_REVIEW_OUTPUTS",
+  "mode": "smoke",
+  "source": {
+    "repository": "https://github.com/XPandora/PhysGaussian.git",
+    "commit": "8339ed6aa2cd5d50e1001a254a3d95aea678a956",
+    "submodules": {
+      "gaussian-splatting": "d9fad7b3450bf4bd29316315032d57157e23a515",
+      "gaussian-splatting/submodules/diff-gaussian-rasterization": "59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d",
+      "gaussian-splatting/submodules/diff-gaussian-rasterization/third_party/glm": "5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+      "gaussian-splatting/submodules/simple-knn": "44f764299fa305faf6ec5ebd99939e0508331503"
+    },
+    "excluded_optional_submodule": "gaussian-splatting/SIBR_viewers",
+    "model": {
+      "source": "official download_sample_model.sh at pinned commit",
+      "google_drive_id": "1zic8PNxUsYESyrVZ8Ywy-FxpmQ01PGpe",
+      "archive_name": "ficus_whitebg-trained.zip",
+      "directory": "ficus_whitebg-trained",
+      "expected_sha256": null,
+      "status": "NOT_DOWNLOADED; first observed hash is provenance, not publisher verification"
+    }
+  },
+  "seed": 42,
+  "command": [
+    "/root/autodl-tmp/conda-envs/physgaussian/bin/python",
+    "/root/autodl-tmp/PhysGaussianPrep/scripts/gpu_entry.py",
+    "--mode",
+    "smoke",
+    "--source",
+    "/root/autodl-tmp/PhysGaussianPrep/runtime/PhysGaussian",
+    "--model",
+    "/root/autodl-tmp/PhysGaussianPrep/runtime/assets/ficus_whitebg-trained",
+    "--config",
+    "/root/autodl-tmp/PhysGaussianPrep/runtime/runs/smoke-2080ti-001/config.json",
+    "--output",
+    "/root/autodl-tmp/PhysGaussianPrep/runtime/runs/smoke-2080ti-001",
+    "--taichi-gb",
+    "4.0"
+  ],
+  "config_sha256": "6148589467b0ddaf5934f20c482b5af004e486a84965f26dcb6ffd972af43303",
+  "asset_manifest": {
+    "archive_sha256": "18b46f94f03eb915b6839d9c9a7cc0d8695fcd2707240e452c82dcf1c958e557",
+    "publisher_hash_verified": false,
+    "source_google_drive_id": "1zic8PNxUsYESyrVZ8Ywy-FxpmQ01PGpe",
+    "transport": "Official Google Drive -> local temporary download -> SCP; transfer SHA256 verified",
+    "files": {
+      "ficus_whitebg-trained/cameras.json": "e50e6fc777a436d148f396f8dbd5586ceec2b2240968c9f6fab2b16a46e6d838",
+      "ficus_whitebg-trained/cfg_args": "19e90df85af8ac61d83925186f1084ce6386c73c2e424758cb468ead3cae3f60",
+      "ficus_whitebg-trained/chkpnt30000.pth": "56a3589d175cc234164f6f90be4680bc411a3d9f7058e1378ccfea568c0f2f2f",
+      "ficus_whitebg-trained/chkpnt7000.pth": "be87464b854c39bbe181b8b04c7dddf3ba12cb5c905ed4130d7408c4e2b03954",
+      "ficus_whitebg-trained/input.ply": "f9a2601f8b96bb7381e8b9086c70d97790c4d93026932e332838e0e9e256c971",
+      "ficus_whitebg-trained/point_cloud/iteration_30000/point_cloud.ply": "a757dd2e92f578e87b53e873670c6333d024a5dd496399797438a7d0f13fd242",
+      "ficus_whitebg-trained/point_cloud/iteration_60000/point_cloud.ply": "20fe2cb4709936029b32daaee3c28f2eb0e3d6962da06793e919049fb9595a8e",
+      "ficus_whitebg-trained/point_cloud/iteration_7000/point_cloud.ply": "781121206b6acc2b05f53f0e3a2cad0cb92fa949350d0d342172cb3215c1c278"
+    }
+  },
+  "taichi_memory_gb_override": 4.0,
+  "scope": "Functional smoke or synchronized diagnostic; no end-to-end benchmark claim",
+  "cold_process_wall_seconds": 48.0830391976051,
+  "exit_code": 0
+}

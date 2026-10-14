@@ -44,7 +44,7 @@ def main():
     fixed_complete = False
     class FixedRenderComplete(Exception):
         pass
-    if args.mode != 'smoke':
+    if args.mode in ('smoke', 'diagnostic', 'fixed-render'):
         from mpm_solver_warp.mpm_solver_warp import MPM_Simulator_WARP
         from diff_gaussian_rasterization import GaussianRasterizer
         original_mpm = MPM_Simulator_WARP.p2g2p
@@ -54,6 +54,16 @@ def main():
             observations['phases'].setdefault('mpm_substep_evolving_state_ms', []).append(elapsed)
             return value
         def render(self, *a, **kw):
+            for name, tensor in kw.items():
+                if isinstance(tensor, torch.Tensor) and not bool(torch.isfinite(tensor).all().item()):
+                    raise RuntimeError('Nonfinite rasterizer input: ' + name)
+            if args.mode == 'smoke':
+                value = original_render(self, *a, **kw)
+                if not bool(torch.isfinite(value[0]).all().item()):
+                    raise RuntimeError('Nonfinite rendered image')
+                observations['finite_render_frames'] = observations.get('finite_render_frames', 0) + 1
+                observations['render_shape'] = list(value[0].shape)
+                return value
             if args.mode == 'fixed-render':
                 # Capture the first frame's fixed inputs, exclude preceding simulation from timing.
                 with torch.no_grad():
@@ -73,7 +83,19 @@ def main():
     sys.argv = ['gs_simulation.py', '--model_path', str(args.model), '--output_path', str(args.output / 'images'),
                 '--config', str(args.config), '--render_img', '--white_bg']
     try:
-        runpy.run_path(str(args.source / 'gs_simulation.py'), run_name='__main__')
+        context = runpy.run_path(str(args.source / 'gs_simulation.py'), run_name='__main__')
+        solver = context['mpm_solver']
+        state = {}
+        for name in ['particle_x', 'particle_v', 'particle_F', 'particle_cov', 'particle_mass']:
+            tensor = wp.to_torch(getattr(solver.mpm_state, name))
+            finite = bool(torch.isfinite(tensor).all().item())
+            state[name] = {'finite': finite, 'shape': list(tensor.shape),
+                           'min': float(tensor.min().item()), 'max': float(tensor.max().item())}
+            if not finite:
+                raise RuntimeError('Nonfinite final MPM state: ' + name)
+        observations['final_state'] = state
+        observations['particles'] = solver.n_particles
+        observations['grid'] = solver.mpm_model.n_grid
         observations['status'] = 'SCRIPT_COMPLETED_REVIEW_IMAGES'
     except FixedRenderComplete:
         fixed_complete = True

@@ -1,6 +1,6 @@
 # PhysGaussian：MPM + 3DGS 云 GPU 复现准备包
 
-阶段：**本机准备已验证；GPU 环境、官方示例、性能和算法改动均未验证。** 本包不是论文复现完成证明。归档后本机临时目录删除，正式论文/算法分析不动。
+阶段更新（2026-10-14）：**RTX 2080 Ti 独立环境和官方三帧 GPU 功能验收已通过**，并运行了固定输入渲染计时和同步 MPM 诊断。详细版本、命令、数值和证据边界见 [云端阶段记录](results/cloud_20261014/README.md)。正式无 I/O 端到端基线、主动改动和论文级完整复现仍未完成。
 
 ## 已准备什么
 
@@ -47,7 +47,7 @@ python scripts/run_cloud.py --mode fixed-render --frames 1 --run-id render-001
 - `cold_process_wall_seconds` 包含启动、导入、可能的 JIT、I/O 和退出，不能冒充 GPU 帧时延。Torch 峰值统计不覆盖所有 Warp/Taichi 分配。
 - `config/experiment_template.json` 的 A/B/C 正式指标保持 null。后续 GPU 阶段要预热到稳定、重复相同初态的轨迹，单独建立无写图的组合基线，记录中位数/P95、粒子/网格/分辨率和整个进程显存，再通过 Nsight（需平台权限）细分 kernel。
 
-当前包装器只做过 Python 静态语法检查和 CPU 工具测试；GPU hook 与旧库 API 必须上机验收，失败保留日志并修复，不能把该入口已编写说成已跑通。
+2026-10-14 已在 RTX 2080 Ti 上运行 smoke、diagnostic 和 fixed-render 三种入口；添加渲染输入/输出和最终 MPM 状态的有限性检查。诊断计时不代替上述正式端到端实验。
 
 ## 本机验证与证据
 
@@ -64,7 +64,7 @@ python scripts/make_manifest.py --verify
 
 顺序：恢复并验 manifest → 环境预检 → 编译扩展 → 官方三帧 smoke → 检查画面/状态/内存 → 完整功能基线 → 计时与 Nsight → 选择一个热点主动改动 → 同输入同精度比较误差、速度和存储 → 归档。
 
-不能用 CPU PIC toy、随机图或短时启动替代论文级复现。尚无物理精度、图像 PSNR、GPU 耗时、硬件面积或加速比。后续每个失败记录命令、版本、run-id、完整错误、原因假设与修复，未知指标保持 null。
+不能用 CPU PIC toy、随机图或短时启动替代论文级复现。已有本阶段 GPU 诊断耗时，但尚无论文物理精度、图像 PSNR、正式端到端性能、硬件面积或加速比。后续每个失败记录命令、版本、run-id、完整错误、原因假设与修复，未知指标保持 null。
 
 本机已知失败：Git HTTPS 的 Schannel 报不可信根证书，OpenSSL 报自签名证书链；未关闭 TLS。GitHub CLI 使用现有认证可访问，必要时通过 Git Data API 发布与本机一致的 Git 对象并核验远程。此为传输替代，不省略 commit/tree/manifest 核验。
 
