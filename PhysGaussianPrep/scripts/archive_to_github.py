@@ -96,6 +96,10 @@ def main():
         api('git/refs/heads/main', {'sha': head, 'force': False}, 'PATCH')
     if api('git/ref/heads/main')['object']['sha'] != head:
         raise RuntimeError('Remote ref verification failed')
+    canonical_tree = api('git/commits/' + head)['tree']['sha']
+    if canonical_tree != git('rev-parse', 'HEAD^{tree}').decode().strip():
+        raise RuntimeError('Canonical remote/local tree mismatch')
+    print('Published matching commit and canonical tree:', head, canonical_tree, flush=True)
     remote_tree = api('git/trees/' + head + '?recursive=1')
     if remote_tree.get('truncated'):
         raise RuntimeError('Truncated remote tree')
@@ -103,16 +107,26 @@ def main():
     if set(files) != expected_paths:
         raise RuntimeError('Remote inventory mismatch')
     verified = {}
+    destination = ROOT / 'PhysGaussianPrep/runtime/remote_receipt.json'
+    prior = json.loads(destination.read_text()) if destination.exists() else {}
+    if prior.get('repository') != REPO or prior.get('commit') != parent or prior.get('status') != 'VERIFIED_REMOTE_COMMIT_TREE_AND_ALL_BLOBS':
+        prior = {}
+    reused = 0
     for path, entry in files.items():
-        blob = api('git/blobs/' + entry['sha'])
-        raw = base64.b64decode(blob['content'])
+        previous = prior.get('files', {}).get(path, {})
+        if previous.get('git_blob') == entry['sha'] and previous.get('sha256') == hashlib.sha256(contents[path]).hexdigest():
+            raw = contents[path]
+            reused += 1
+        else:
+            blob = api('git/blobs/' + entry['sha'])
+            raw = base64.b64decode(blob['content'])
         if raw != contents[path]:
             raise RuntimeError('Remote content mismatch: ' + path)
         verified[path] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'git_blob': entry['sha']}
     report = {'status': 'VERIFIED_REMOTE_COMMIT_TREE_AND_ALL_BLOBS', 'repository': REPO, 'private': True,
-              'commit': head, 'tree': remote_tree['sha'], 'transport': 'Git Data API via authenticated gh',
-              'files': verified, 'local_cleanup': 'NOT_YET_DONE'}
-    destination = ROOT / 'PhysGaussianPrep/runtime/remote_receipt.json'
+              'commit': head, 'tree': canonical_tree, 'transport': 'Git Data API via authenticated gh',
+              'files': verified, 'reused_verified_immutable_blobs': reused,
+              'newly_downloaded_verified_blobs': len(verified) - reused, 'local_cleanup': 'NOT_YET_DONE'}
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps({k: v for k, v in report.items() if k != 'files'}, indent=2))
