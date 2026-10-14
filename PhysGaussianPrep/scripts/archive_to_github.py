@@ -73,7 +73,7 @@ def main():
                 raise RuntimeError('Archive deletion is not permitted')
             entry = {'path': path, 'mode': modes[path], 'type': 'blob'}
             raw = contents[path]
-            if Path(path).suffix.lower() == '.png':
+            if Path(path).suffix.lower() == '.png' or len(raw) > 1024 * 1024:
                 result = api('git/blobs', {'content': base64.b64encode(raw).decode(), 'encoding': 'base64'})
                 if result['sha'] != hashes[path]:
                     raise RuntimeError('Binary blob mismatch')

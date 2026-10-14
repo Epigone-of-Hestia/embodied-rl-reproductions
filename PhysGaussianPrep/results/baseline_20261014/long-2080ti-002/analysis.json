@@ -1,0 +1,267 @@
+{
+  "status": "PASS_DECLARED_ENGINEERING_GATES",
+  "suite": "long-2080ti-002",
+  "quality_gates": {
+    "x_max_abs": 0.001,
+    "x_rmse": 0.0001,
+    "v_max_abs": 0.01,
+    "v_rmse": 0.001,
+    "F_max_abs": 0.01,
+    "F_rmse": 0.001,
+    "image_psnr_db_min": 40,
+    "image_mae_max": 0.005,
+    "scope": "Engineering gates for diagnostic removal; not paper-level physics accuracy. Compare with original-run nondeterminism envelope."
+  },
+  "timing_scope": "Full-device completed frame-body latency. Excludes setup and warmup. Twenty evolving measured frame indices per fresh process; pooled frames are correlated, not 100 independent identical-input trials.",
+  "performance": {
+    "combined/original": {
+      "process_trials": 1,
+      "trial_means_ms": [
+        480.50503467287245
+      ],
+      "median_trial_mean_ms": 480.50503467287245,
+      "trial_mean_range_ms": [
+        480.50503467287245,
+        480.50503467287245
+      ],
+      "pooled_descriptive": {
+        "samples": 120,
+        "median_ms": 478.72898867353797,
+        "p95_ms": 495.79255282878876,
+        "p95_method": "nearest_rank"
+      }
+    },
+    "combined/diagnostics-off": {
+      "process_trials": 1,
+      "trial_means_ms": [
+        353.42035310653347
+      ],
+      "median_trial_mean_ms": 353.42035310653347,
+      "trial_mean_range_ms": [
+        353.42035310653347,
+        353.42035310653347
+      ],
+      "pooled_descriptive": {
+        "samples": 120,
+        "median_ms": 353.72734046541154,
+        "p95_ms": 361.84112122282386,
+        "p95_method": "nearest_rank"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_original_00",
+      "category": "original_long_repeat_redundant_fence_difference",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 2.7894973754882812e-05,
+          "rmse": 1.965978709951456e-06,
+          "mae": 1.298500121102709e-06,
+          "relative_l2": 1.8439623364543127e-06,
+          "max_abs_over_reference_peak": 1.8595659010288167e-05,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 4.869024269282818e-05,
+          "rmse": 4.7147626268733925e-06,
+          "mae": 3.1811705752342235e-06,
+          "relative_l2": 0.00032192886886955424,
+          "max_abs_over_reference_peak": 0.001135560770005153,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 0.00021457672119140625,
+          "rmse": 7.80554679420534e-06,
+          "mae": 4.654154177657202e-06,
+          "relative_l2": 1.3519601210719005e-05,
+          "max_abs_over_reference_peak": 0.00021370192641601568,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 0.00021451711654663086,
+          "rmse": 7.805433681360428e-06,
+          "mae": 4.654048875981781e-06,
+          "relative_l2": 1.3519405301045777e-05,
+          "max_abs_over_reference_peak": 0.00021364253940544332
+        },
+        "particle_C": {
+          "max_abs": 0.0033076145919039845,
+          "rmse": 0.00015361538942771987,
+          "mae": 9.120953339673379e-05,
+          "relative_l2": 0.0057547957537967065,
+          "max_abs_over_reference_peak": 0.049542481465113905
+        },
+        "particle_cov": {
+          "max_abs": 2.421438694000244e-08,
+          "rmse": 1.8129883159811464e-10,
+          "mae": 6.343812051102943e-11,
+          "relative_l2": 7.265680573360991e-06,
+          "max_abs_over_reference_peak": 5.754409759124834e-06
+        },
+        "particle_R": {
+          "max_abs": 0.000120584387332201,
+          "rmse": 7.182265630946151e-06,
+          "mae": 3.6390871155097486e-06,
+          "relative_l2": 1.2440049411660396e-05,
+          "max_abs_over_reference_peak": 0.00012058427233407751
+        },
+        "particle_stress": {
+          "max_abs": 919.0279541015625,
+          "rmse": 16.133840858613393,
+          "mae": 6.814544831824769,
+          "relative_l2": 0.04569665680123924,
+          "max_abs_over_reference_peak": 0.05617022314763114
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0,
+          "relative_l2": 0.0,
+          "max_abs_over_reference_peak": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0,
+          "relative_l2": 0.0,
+          "max_abs_over_reference_peak": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0,
+          "relative_l2": 0.0,
+          "max_abs_over_reference_peak": 0.0
+        },
+        "image": {
+          "max_abs": 0.024031102657318115,
+          "rmse": 0.00010352000308326262,
+          "mae": 1.198918159401122e-05,
+          "relative_l2": 0.0001084202293440188,
+          "max_abs_over_reference_peak": 0.02364850835057615,
+          "psnr_db": 79.69951447480504,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_diagnostics-off_00",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 3.325939178466797e-05,
+          "rmse": 2.004621098383859e-06,
+          "mae": 1.289091866466195e-06,
+          "relative_l2": 1.8802070039125172e-06,
+          "max_abs_over_reference_peak": 2.21717190901998e-05,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.7025660276412964e-05,
+          "rmse": 4.9203980189408196e-06,
+          "mae": 3.3169113553430837e-06,
+          "relative_l2": 0.00033597376511611504,
+          "max_abs_over_reference_peak": 0.0008637491545226293,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 0.00020384788513183594,
+          "rmse": 6.971996307662723e-06,
+          "mae": 4.182283267909252e-06,
+          "relative_l2": 1.2075849607765596e-05,
+          "max_abs_over_reference_peak": 0.00020301707112376597,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 0.00020390748977661133,
+          "rmse": 6.971680315367133e-06,
+          "mae": 4.181867176818506e-06,
+          "relative_l2": 1.2075302286829232e-05,
+          "max_abs_over_reference_peak": 0.00020307640873054033
+        },
+        "particle_C": {
+          "max_abs": 0.0019695728551596403,
+          "rmse": 0.00013660348150721366,
+          "mae": 8.601990472677645e-05,
+          "relative_l2": 0.005117512597247746,
+          "max_abs_over_reference_peak": 0.029543776185926518
+        },
+        "particle_cov": {
+          "max_abs": 4.190951585769653e-08,
+          "rmse": 1.704899074497694e-10,
+          "mae": 5.833846334116391e-11,
+          "relative_l2": 6.8325046650791126e-06,
+          "max_abs_over_reference_peak": 9.959535513822397e-06
+        },
+        "particle_R": {
+          "max_abs": 9.416812099516392e-05,
+          "rmse": 6.271062239817416e-06,
+          "mae": 3.161777316808346e-06,
+          "relative_l2": 1.086179878816602e-05,
+          "max_abs_over_reference_peak": 9.416805364092328e-05
+        },
+        "particle_stress": {
+          "max_abs": 877.7860412597656,
+          "rmse": 16.04721545279583,
+          "mae": 6.7611695904618,
+          "relative_l2": 0.04545883152897978,
+          "max_abs_over_reference_peak": 0.05367795399482481
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0,
+          "relative_l2": 0.0,
+          "max_abs_over_reference_peak": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0,
+          "relative_l2": 0.0,
+          "max_abs_over_reference_peak": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0,
+          "relative_l2": 0.0,
+          "max_abs_over_reference_peak": 0.0
+        },
+        "image": {
+          "max_abs": 0.023899853229522705,
+          "rmse": 0.00010039662760741323,
+          "mae": 1.2090837202655772e-05,
+          "relative_l2": 0.0001051489710726194,
+          "max_abs_over_reference_peak": 0.023513379368710625,
+          "psnr_db": 79.96561750399721,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    }
+  ],
+  "initial_state_identical": true,
+  "original_repeat_reference": {
+    "suite": "long-2080ti-001",
+    "scope": "Earlier original had verify_cuda=True and synchronous export timers, so export fence was already guaranteed. Later explicit additional fence is redundant for original. Used only for long-run nondeterminism context, not pooled timing."
+  },
+  "paired_speedups": {
+    "combined": {
+      "ratios": [
+        1.3595850676093664
+      ],
+      "median": 1.3595850676093664,
+      "range": [
+        1.3595850676093664,
+        1.3595850676093664
+      ]
+    }
+  }
+}

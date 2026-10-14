@@ -1,0 +1,141 @@
+{
+  "status": "PASS_DECLARED_ENGINEERING_GATES",
+  "suite": "long-2080ti-001",
+  "quality_gates": {
+    "x_max_abs": 0.001,
+    "x_rmse": 0.0001,
+    "v_max_abs": 0.01,
+    "v_rmse": 0.001,
+    "F_max_abs": 0.01,
+    "F_rmse": 0.001,
+    "image_psnr_db_min": 40,
+    "image_mae_max": 0.005,
+    "scope": "Engineering gates for diagnostic removal; not paper-level physics accuracy. Compare with original-run nondeterminism envelope."
+  },
+  "timing_scope": "Full-device completed frame-body latency. Excludes setup and warmup. Twenty evolving measured frame indices per fresh process; pooled frames are correlated, not 100 independent identical-input trials.",
+  "performance": {
+    "combined/original": {
+      "process_trials": 1,
+      "trial_means_ms": [
+        481.704652941941
+      ],
+      "median_trial_mean_ms": 481.704652941941,
+      "trial_mean_range_ms": [
+        481.704652941941,
+        481.704652941941
+      ],
+      "pooled_descriptive": {
+        "samples": 120,
+        "median_ms": 479.9281524028629,
+        "p95_ms": 498.70623322203755,
+        "p95_method": "nearest_rank"
+      }
+    },
+    "combined/diagnostics-off": {
+      "process_trials": 1,
+      "trial_means_ms": [
+        354.00393140735105
+      ],
+      "median_trial_mean_ms": 354.00393140735105,
+      "trial_mean_range_ms": [
+        354.00393140735105,
+        354.00393140735105
+      ],
+      "pooled_descriptive": {
+        "samples": 120,
+        "median_ms": 354.4032664503902,
+        "p95_ms": 361.9861640036106,
+        "p95_method": "nearest_rank"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_diagnostics-off_00",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 3.1113624572753906e-05,
+          "rmse": 1.974254923292683e-06,
+          "mae": 1.3230681782333193e-06,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.462843596935272e-05,
+          "rmse": 4.6669733987840025e-06,
+          "mae": 3.297404698657726e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 0.00020170211791992188,
+          "rmse": 7.0148951889120235e-06,
+          "mae": 4.211621642669548e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 0.00020170211791992188,
+          "rmse": 7.014970372970229e-06,
+          "mae": 4.211619230494515e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0027650289121083915,
+          "rmse": 0.00015004516075203773,
+          "mae": 8.967664959609785e-05
+        },
+        "particle_cov": {
+          "max_abs": 4.6566128730773926e-08,
+          "rmse": 1.6706430776850802e-10,
+          "mae": 5.820008715327217e-11
+        },
+        "particle_R": {
+          "max_abs": 8.621718734502792e-05,
+          "rmse": 6.320864853449077e-06,
+          "mae": 3.195309965490108e-06
+        },
+        "particle_stress": {
+          "max_abs": 886.6150817871094,
+          "rmse": 16.00602436809746,
+          "mae": 6.768632506500379
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.025831609964370728,
+          "rmse": 0.00010281446033127063,
+          "mae": 1.1673853283476394e-05,
+          "psnr_db": 79.75891599466921,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    }
+  ],
+  "initial_state_identical": true,
+  "paired_speedups": {
+    "combined": {
+      "ratios": [
+        1.3607324953339153
+      ],
+      "median": 1.3607324953339153,
+      "range": [
+        1.3607324953339153,
+        1.3607324953339153
+      ]
+    }
+  }
+}

@@ -1,0 +1,1865 @@
+{
+  "status": "PASS_DECLARED_ENGINEERING_GATES",
+  "suite": "baseline-2080ti-001",
+  "quality_gates": {
+    "x_max_abs": 0.001,
+    "x_rmse": 0.0001,
+    "v_max_abs": 0.01,
+    "v_rmse": 0.001,
+    "F_max_abs": 0.01,
+    "F_rmse": 0.001,
+    "image_psnr_db_min": 40,
+    "image_mae_max": 0.005,
+    "scope": "Engineering gates for diagnostic removal; not paper-level physics accuracy. Compare with original-run nondeterminism envelope."
+  },
+  "timing_scope": "Full-device completed frame-body latency. Excludes setup and warmup. Twenty evolving measured frame indices per fresh process; pooled frames are correlated, not 100 independent identical-input trials.",
+  "performance": {
+    "mpm/original": {
+      "process_trials": 5,
+      "trial_means_ms": [
+        472.93241936713457,
+        478.7641858216375,
+        474.98206042218953,
+        473.0317626846954,
+        473.4677048167214
+      ],
+      "median_trial_mean_ms": 473.4677048167214,
+      "trial_mean_range_ms": [
+        472.93241936713457,
+        478.7641858216375
+      ],
+      "pooled_descriptive": {
+        "samples": 100,
+        "median_ms": 475.0074774492532,
+        "p95_ms": 486.2013328820467,
+        "p95_method": "nearest_rank"
+      }
+    },
+    "mpm/diagnostics-off": {
+      "process_trials": 5,
+      "trial_means_ms": [
+        339.3852631095797,
+        342.3210645793006,
+        342.1859334455803,
+        341.90731910057366,
+        341.9696866767481
+      ],
+      "median_trial_mean_ms": 341.9696866767481,
+      "trial_mean_range_ms": [
+        339.3852631095797,
+        342.3210645793006
+      ],
+      "pooled_descriptive": {
+        "samples": 100,
+        "median_ms": 341.9953661505133,
+        "p95_ms": 350.9130449965596,
+        "p95_method": "nearest_rank"
+      }
+    },
+    "combined/original": {
+      "process_trials": 5,
+      "trial_means_ms": [
+        482.4217032408342,
+        489.09278323408216,
+        483.170975651592,
+        495.5346768256277,
+        489.50890437699854
+      ],
+      "median_trial_mean_ms": 489.09278323408216,
+      "trial_mean_range_ms": [
+        482.4217032408342,
+        495.5346768256277
+      ],
+      "pooled_descriptive": {
+        "samples": 100,
+        "median_ms": 488.07153292000294,
+        "p95_ms": 501.83707708492875,
+        "p95_method": "nearest_rank"
+      }
+    },
+    "combined/diagnostics-off": {
+      "process_trials": 5,
+      "trial_means_ms": [
+        352.20716174226254,
+        352.92664421722293,
+        353.31486384384334,
+        354.14160129148513,
+        355.0150552066043
+      ],
+      "median_trial_mean_ms": 353.31486384384334,
+      "trial_mean_range_ms": [
+        352.20716174226254,
+        355.0150552066043
+      ],
+      "pooled_descriptive": {
+        "samples": 100,
+        "median_ms": 353.9446226786822,
+        "p95_ms": 365.2297127991915,
+        "p95_method": "nearest_rank"
+      }
+    },
+    "with-io/original": {
+      "process_trials": 5,
+      "trial_means_ms": [
+        504.99312360771,
+        522.2563883056864,
+        507.2516448562965,
+        508.4499170072377,
+        512.5122679164633
+      ],
+      "median_trial_mean_ms": 508.4499170072377,
+      "trial_mean_range_ms": [
+        504.99312360771,
+        522.2563883056864
+      ],
+      "pooled_descriptive": {
+        "samples": 100,
+        "median_ms": 510.2274308446795,
+        "p95_ms": 531.2328590080142,
+        "p95_method": "nearest_rank"
+      }
+    },
+    "fixed-render/original": {
+      "process_trials": 5,
+      "trial_means_ms": [
+        1.2956115417182446,
+        1.2853198125958443,
+        1.28945202101022,
+        1.3061826443299651,
+        1.3130564941093326
+      ],
+      "median_trial_mean_ms": 1.2956115417182446,
+      "trial_mean_range_ms": [
+        1.2853198125958443,
+        1.3130564941093326
+      ],
+      "pooled_descriptive": {
+        "samples": 500,
+        "median_ms": 1.277911476790905,
+        "p95_ms": 1.3778428547084332,
+        "p95_method": "nearest_rank"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "reference": "mpm_original_00",
+      "candidate": "mpm_original_01",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.887580871582031e-06,
+          "rmse": 4.960154285666043e-07,
+          "mae": 3.484741728775544e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.1743431463837624e-05,
+          "rmse": 3.921399495248453e-06,
+          "mae": 2.6047189843068204e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.426894545555115e-05,
+          "rmse": 2.5748983318480076e-06,
+          "mae": 1.6221841357420505e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.426894545555115e-05,
+          "rmse": 2.574762030683099e-06,
+          "mae": 1.6220359662975838e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0017571380594745278,
+          "rmse": 0.00013160332604444125,
+          "mae": 7.887876005509391e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 87.17644500732422,
+          "rmse": 7.247341557248089,
+          "mae": 3.3673497500205416
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_00",
+      "candidate": "mpm_original_02",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.5299530029296875e-06,
+          "rmse": 4.618591336424058e-07,
+          "mae": 3.2045764228620213e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.4378299713134766e-05,
+          "rmse": 3.5421932461467633e-06,
+          "mae": 2.3407898179980423e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.30023467540741e-05,
+          "rmse": 2.5334485942211447e-06,
+          "mae": 1.6460850119958845e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.2998621463775635e-05,
+          "rmse": 2.5335469393766638e-06,
+          "mae": 1.646167196743709e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0013197967782616615,
+          "rmse": 0.00012384193796526876,
+          "mae": 7.572277281016604e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 80.195068359375,
+          "rmse": 7.251000366275047,
+          "mae": 3.3662249738797896
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_00",
+      "candidate": "mpm_original_03",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 8.106231689453125e-06,
+          "rmse": 5.204828524102078e-07,
+          "mae": 3.622746681104762e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.062700852751732e-05,
+          "rmse": 3.864866612242731e-06,
+          "mae": 2.5870960796309257e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 4.011392593383789e-05,
+          "rmse": 2.7162767267825053e-06,
+          "mae": 1.7244918409551557e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 4.0143728256225586e-05,
+          "rmse": 2.716716363221974e-06,
+          "mae": 1.7246472605839863e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0018766422872431576,
+          "rmse": 0.00013336230973535804,
+          "mae": 8.104290645773685e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 85.84400939941406,
+          "rmse": 7.237247986529247,
+          "mae": 3.3596347388829217
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_00",
+      "candidate": "mpm_original_04",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 7.271766662597656e-06,
+          "rmse": 5.374607564262977e-07,
+          "mae": 3.736082123363029e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.1381845474243164e-05,
+          "rmse": 3.942089541581191e-06,
+          "mae": 2.589578759146673e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.4656375646591187e-05,
+          "rmse": 2.7816189012316013e-06,
+          "mae": 1.8211997874749619e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.466010093688965e-05,
+          "rmse": 2.781643598105245e-06,
+          "mae": 1.8211412220773204e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0019962895894423127,
+          "rmse": 0.00013154996220583854,
+          "mae": 7.761488192900393e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 150.26513671875,
+          "rmse": 7.296258631119638,
+          "mae": 3.3820594371103363
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_00",
+      "candidate": "mpm_diagnostics-off_00",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 5.4836273193359375e-06,
+          "rmse": 6.988566829518739e-07,
+          "mae": 4.823963392411784e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.6203768104314804e-05,
+          "rmse": 3.646217290571152e-06,
+          "mae": 2.4577776222284875e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.8854777812957764e-05,
+          "rmse": 2.678227959240222e-06,
+          "mae": 1.7926900040203952e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.8854777812957764e-05,
+          "rmse": 2.6784309743079185e-06,
+          "mae": 1.792730376017559e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0016314448293996975,
+          "rmse": 0.00012575583378590828,
+          "mae": 7.705206164384227e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 82.77670288085938,
+          "rmse": 7.217676677626001,
+          "mae": 3.355873041959346
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_01",
+      "candidate": "mpm_diagnostics-off_01",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.0531158447265625e-06,
+          "rmse": 4.5235373367285707e-07,
+          "mae": 3.161705606736186e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.6420224457979202e-05,
+          "rmse": 3.888001843705674e-06,
+          "mae": 2.5849938272698075e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 2.987310290336609e-05,
+          "rmse": 2.3058316229814687e-06,
+          "mae": 1.5197961174009907e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 2.9869377613067627e-05,
+          "rmse": 2.3059340145745634e-06,
+          "mae": 1.519930437097912e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0015527312643826008,
+          "rmse": 0.00012937403401993747,
+          "mae": 7.863809729726302e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 84.65608215332031,
+          "rmse": 7.289354567665392,
+          "mae": 3.383171891585745
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_02",
+      "candidate": "mpm_diagnostics-off_02",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 5.4836273193359375e-06,
+          "rmse": 4.684488093246915e-07,
+          "mae": 3.27547766724227e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 4.115654155611992e-05,
+          "rmse": 4.186527478576448e-06,
+          "mae": 2.7230312349596875e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.042552947998047e-05,
+          "rmse": 2.3443837678806305e-06,
+          "mae": 1.546263698078457e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.042552947998047e-05,
+          "rmse": 2.34437235371579e-06,
+          "mae": 1.5463528198675064e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0016600043745711446,
+          "rmse": 0.00012325937151474087,
+          "mae": 7.608518518242129e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 215.98324584960938,
+          "rmse": 7.25264518161176,
+          "mae": 3.3655572474079394
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_03",
+      "candidate": "mpm_diagnostics-off_03",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 6.4373016357421875e-06,
+          "rmse": 4.992408031872942e-07,
+          "mae": 3.521298373317565e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.7584843337535858e-05,
+          "rmse": 3.927590997937133e-06,
+          "mae": 2.603156032731548e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.0957162380218506e-05,
+          "rmse": 2.4979643239594252e-06,
+          "mae": 1.616050966502012e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.094971179962158e-05,
+          "rmse": 2.4980463408895913e-06,
+          "mae": 1.6161655167520434e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0018395233200863004,
+          "rmse": 0.00013571689456493602,
+          "mae": 8.25057694933642e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 89.42990493774414,
+          "rmse": 7.250206522568024,
+          "mae": 3.3665748389631918
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_04",
+      "candidate": "mpm_diagnostics-off_04",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 3.4570693969726562e-06,
+          "rmse": 5.297851240903991e-07,
+          "mae": 3.6487468924137556e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.085285425186157e-05,
+          "rmse": 3.79894150491772e-06,
+          "mae": 2.5085939436572838e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.337860107421875e-05,
+          "rmse": 2.531143822054594e-06,
+          "mae": 1.6994094909689044e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.337860107421875e-05,
+          "rmse": 2.530990759197876e-06,
+          "mae": 1.69921153261351e-06
+        },
+        "particle_C": {
+          "max_abs": 0.001887313585029915,
+          "rmse": 0.00012438187018450075,
+          "mae": 7.45877387044334e-05
+        },
+        "particle_cov": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_R": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_stress": {
+          "max_abs": 145.071044921875,
+          "rmse": 7.235518525789296,
+          "mae": 3.3636800441490466
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_original_01",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.410743713378906e-06,
+          "rmse": 4.935821764287858e-07,
+          "mae": 3.491700983553082e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.4507171474397182e-05,
+          "rmse": 4.001465278592427e-06,
+          "mae": 2.657236733584816e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.0187110900878906e-05,
+          "rmse": 2.275771592218284e-06,
+          "mae": 1.5044429877085322e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.0187110900878906e-05,
+          "rmse": 2.27606367251615e-06,
+          "mae": 1.504663944674113e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0016596613568253815,
+          "rmse": 0.0001274373329592602,
+          "mae": 7.86492843964597e-05
+        },
+        "particle_cov": {
+          "max_abs": 2.1886080503463745e-08,
+          "rmse": 5.837034576679109e-11,
+          "mae": 2.0203151782285752e-11
+        },
+        "particle_R": {
+          "max_abs": 3.7472695112228394e-05,
+          "rmse": 1.8604773491623065e-06,
+          "mae": 1.0383072503569934e-06
+        },
+        "particle_stress": {
+          "max_abs": 215.04681396484375,
+          "rmse": 7.251745817999092,
+          "mae": 3.362034649102026
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.040646232664585114,
+          "rmse": 8.892423166140006e-05,
+          "mae": 3.3564506491529754e-06,
+          "psnr_db": 81.01959757185253,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_original_02",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.0531158447265625e-06,
+          "rmse": 4.515290107604623e-07,
+          "mae": 3.1640137769428153e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.625584602355957e-05,
+          "rmse": 3.925571344473562e-06,
+          "mae": 2.544466474667759e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.02467155456543e-05,
+          "rmse": 2.584586781808084e-06,
+          "mae": 1.6316682285103644e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.02467155456543e-05,
+          "rmse": 2.584931878778299e-06,
+          "mae": 1.6318553302006216e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0021412087662611157,
+          "rmse": 0.00013226755756092404,
+          "mae": 7.887205989409767e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.3969838619232178e-08,
+          "rmse": 5.92782656647122e-11,
+          "mae": 2.1717932914915924e-11
+        },
+        "particle_R": {
+          "max_abs": 2.6512891054153442e-05,
+          "rmse": 2.2210190834898293e-06,
+          "mae": 1.163317407108987e-06
+        },
+        "particle_stress": {
+          "max_abs": 215.30224609375,
+          "rmse": 7.292066444366595,
+          "mae": 3.383327420026595
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.04064805805683136,
+          "rmse": 8.995617425015278e-05,
+          "mae": 3.1235553052586813e-06,
+          "psnr_db": 80.91938045943206,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_original_03",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 6.258487701416016e-06,
+          "rmse": 5.073293925907583e-07,
+          "mae": 3.5690519017319844e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.3078173398971558e-05,
+          "rmse": 3.947305286410917e-06,
+          "mae": 2.6711589438044117e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.0127506256103516e-05,
+          "rmse": 2.356984585314856e-06,
+          "mae": 1.5882679012605175e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.0127506256103516e-05,
+          "rmse": 2.3567760383458594e-06,
+          "mae": 1.5881344218522233e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0027676266618072987,
+          "rmse": 0.00013219315868383228,
+          "mae": 7.912716920394205e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.5133991837501526e-08,
+          "rmse": 5.6396915615132084e-11,
+          "mae": 2.090925470011726e-11
+        },
+        "particle_R": {
+          "max_abs": 2.760067582130432e-05,
+          "rmse": 1.9564940644970926e-06,
+          "mae": 1.1120795458939833e-06
+        },
+        "particle_stress": {
+          "max_abs": 214.706298828125,
+          "rmse": 7.244040896670089,
+          "mae": 3.3651118965915527
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.04060976952314377,
+          "rmse": 8.754914281787615e-05,
+          "mae": 3.2987950786870596e-06,
+          "psnr_db": 81.15496203359557,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_original_04",
+      "category": "original_repeat_nondeterminism",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 7.331371307373047e-06,
+          "rmse": 4.4353858893972067e-07,
+          "mae": 3.1179615541147167e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.063958138227463e-05,
+          "rmse": 3.8660394640141555e-06,
+          "mae": 2.6049127341288948e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.030632019042969e-05,
+          "rmse": 2.3681687375921332e-06,
+          "mae": 1.5214727616441945e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.030632019042969e-05,
+          "rmse": 2.368267650746885e-06,
+          "mae": 1.5215048520751337e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0019110620196443051,
+          "rmse": 0.0001379099986844285,
+          "mae": 8.219306238502666e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.6996636986732483e-08,
+          "rmse": 5.6873403895935884e-11,
+          "mae": 2.0503235681294397e-11
+        },
+        "particle_R": {
+          "max_abs": 3.0547380447387695e-05,
+          "rmse": 1.9732603442719725e-06,
+          "mae": 1.0408531035321619e-06
+        },
+        "particle_stress": {
+          "max_abs": 215.5576171875,
+          "rmse": 7.223483571704033,
+          "mae": 3.3491798408158684
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.04062087833881378,
+          "rmse": 9.44936009574735e-05,
+          "mae": 3.009894879263205e-06,
+          "psnr_db": 80.49195201245071,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "combined_diagnostics-off_00",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.887580871582031e-06,
+          "rmse": 4.226813080670887e-07,
+          "mae": 2.9384871333515955e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.8015871066600084e-05,
+          "rmse": 4.247816516145582e-06,
+          "mae": 2.920337053448173e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.02467155456543e-05,
+          "rmse": 2.135406812855952e-06,
+          "mae": 1.3931477659918233e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.02467155456543e-05,
+          "rmse": 2.1356841779428407e-06,
+          "mae": 1.3933345464213678e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0017172888037748635,
+          "rmse": 0.00013378749763313236,
+          "mae": 8.095000733138885e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.234002411365509e-08,
+          "rmse": 5.2585958460707014e-11,
+          "mae": 1.9309165864312073e-11
+        },
+        "particle_R": {
+          "max_abs": 2.9008835554122925e-05,
+          "rmse": 1.6860243634780864e-06,
+          "mae": 9.102085460681991e-07
+        },
+        "particle_stress": {
+          "max_abs": 215.21710205078125,
+          "rmse": 7.246667634819985,
+          "mae": 3.359980673658915
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.04063387215137482,
+          "rmse": 8.754127414360168e-05,
+          "mae": 2.755698544206098e-06,
+          "psnr_db": 81.15574273236342,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "with-io_original_00",
+      "category": "io_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 5.125999450683594e-06,
+          "rmse": 4.223283010355853e-07,
+          "mae": 2.9382809846828647e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.3450935259461403e-05,
+          "rmse": 3.641433346714579e-06,
+          "mae": 2.4447443628802738e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.054473876953125e-05,
+          "rmse": 2.231987068034979e-06,
+          "mae": 1.4589203176897682e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.054473876953125e-05,
+          "rmse": 2.232353332279309e-06,
+          "mae": 1.459214505855916e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0017625990440137684,
+          "rmse": 0.00012041902713245972,
+          "mae": 7.447051415659608e-05
+        },
+        "particle_cov": {
+          "max_abs": 3.026798367500305e-08,
+          "rmse": 6.74083248067948e-11,
+          "mae": 2.0132342963112305e-11
+        },
+        "particle_R": {
+          "max_abs": 4.699826240539551e-05,
+          "rmse": 1.8034822381243596e-06,
+          "mae": 9.737733213524832e-07
+        },
+        "particle_stress": {
+          "max_abs": 216.57916259765625,
+          "rmse": 7.2665087246622875,
+          "mae": 3.372272505885728
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.04062002897262573,
+          "rmse": 8.671239223199105e-05,
+          "mae": 2.743792148733822e-06,
+          "psnr_db": 81.23837664485026,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "with-io_original_01",
+      "category": "io_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 3.814697265625e-06,
+          "rmse": 4.4790764683426877e-07,
+          "mae": 3.133733085411192e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.154575824737549e-05,
+          "rmse": 3.814216986964375e-06,
+          "mae": 2.560336476536406e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.0187110900878906e-05,
+          "rmse": 2.240720502390644e-06,
+          "mae": 1.4520461138561175e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.0187110900878906e-05,
+          "rmse": 2.240880686581473e-06,
+          "mae": 1.452161382654125e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0021644247462973,
+          "rmse": 0.00013255878920714624,
+          "mae": 7.948868843148454e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.1874362826347351e-08,
+          "rmse": 5.534856411997847e-11,
+          "mae": 2.0068484696086427e-11
+        },
+        "particle_R": {
+          "max_abs": 3.0215829610824585e-05,
+          "rmse": 1.8144979962178182e-06,
+          "mae": 9.83177679523129e-07
+        },
+        "particle_stress": {
+          "max_abs": 215.04681396484375,
+          "rmse": 7.245698920709977,
+          "mae": 3.356610714746516
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.040642544627189636,
+          "rmse": 8.89670455347284e-05,
+          "mae": 3.0551317147910596e-06,
+          "psnr_db": 81.01541662951797,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_01",
+      "candidate": "combined_diagnostics-off_01",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.76837158203125e-06,
+          "rmse": 4.541085885508196e-07,
+          "mae": 3.1837032910837595e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.8953421860933304e-05,
+          "rmse": 3.7268316946597476e-06,
+          "mae": 2.481955171197039e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 4.1991472244262695e-05,
+          "rmse": 2.467186847444313e-06,
+          "mae": 1.554471433040009e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 4.197657108306885e-05,
+          "rmse": 2.4675223810798365e-06,
+          "mae": 1.554657199256738e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0017500353860668838,
+          "rmse": 0.00013132791455863597,
+          "mae": 7.836702982649295e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.7462298274040222e-08,
+          "rmse": 5.870073255498897e-11,
+          "mae": 2.115924726697137e-11
+        },
+        "particle_R": {
+          "max_abs": 4.1700899600982666e-05,
+          "rmse": 2.087493831014485e-06,
+          "mae": 1.0798959916700225e-06
+        },
+        "particle_stress": {
+          "max_abs": 76.7935791015625,
+          "rmse": 7.260824496305496,
+          "mae": 3.372294967459808
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.01681116223335266,
+          "rmse": 6.201931256223253e-05,
+          "mae": 3.0415061735160026e-06,
+          "psnr_db": 84.14946103804083,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_02",
+      "candidate": "combined_diagnostics-off_02",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.291534423828125e-06,
+          "rmse": 4.6104097081842767e-07,
+          "mae": 3.241859220298953e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.3603439331054688e-05,
+          "rmse": 3.714997799385221e-06,
+          "mae": 2.456835799627838e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.746151924133301e-05,
+          "rmse": 2.6967139178755842e-06,
+          "mae": 1.701889218430297e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.7476420402526855e-05,
+          "rmse": 2.6974973145408515e-06,
+          "mae": 1.7022558151480553e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0020143942965660244,
+          "rmse": 0.00012387344879372306,
+          "mae": 7.453360829479814e-05
+        },
+        "particle_cov": {
+          "max_abs": 2.3748725652694702e-08,
+          "rmse": 6.597596043994659e-11,
+          "mae": 2.2388666581297546e-11
+        },
+        "particle_R": {
+          "max_abs": 3.744661808013916e-05,
+          "rmse": 2.356178383180131e-06,
+          "mae": 1.240202235627033e-06
+        },
+        "particle_stress": {
+          "max_abs": 84.45574951171875,
+          "rmse": 7.211868331486239,
+          "mae": 3.3497458411972723
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.01680368185043335,
+          "rmse": 5.484784794807724e-05,
+          "mae": 2.724691749123546e-06,
+          "psnr_db": 85.2168081612787,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "with-io_original_02",
+      "category": "io_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.649162292480469e-06,
+          "rmse": 4.58726357566729e-07,
+          "mae": 3.208911335598305e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.8178095817565918e-05,
+          "rmse": 3.803266216358947e-06,
+          "mae": 2.5024023658475064e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.036592483520508e-05,
+          "rmse": 2.2990612190356556e-06,
+          "mae": 1.499057006825064e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.036592483520508e-05,
+          "rmse": 2.299110012886012e-06,
+          "mae": 1.4990447708104593e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0016598405636614189,
+          "rmse": 0.0001211820252144918,
+          "mae": 7.529775164350177e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.0360963642597198e-08,
+          "rmse": 5.476555014131505e-11,
+          "mae": 2.034060545476043e-11
+        },
+        "particle_R": {
+          "max_abs": 2.841651439666748e-05,
+          "rmse": 1.8841981838701652e-06,
+          "mae": 1.019187342145699e-06
+        },
+        "particle_stress": {
+          "max_abs": 215.81298828125,
+          "rmse": 7.2657817378605,
+          "mae": 3.3664376637832265
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.040648289024829865,
+          "rmse": 9.429008456174357e-05,
+          "mae": 3.1878978329283805e-06,
+          "psnr_db": 80.51067949552515,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "with-io_original_03",
+      "category": "io_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 5.245208740234375e-06,
+          "rmse": 4.891580521972291e-07,
+          "mae": 3.4187509920100007e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.495672717690468e-05,
+          "rmse": 3.8373800150581496e-06,
+          "mae": 2.578633832481044e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.0187110900878906e-05,
+          "rmse": 2.493397677845241e-06,
+          "mae": 1.5903190953776134e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.0187110900878906e-05,
+          "rmse": 2.4936350633379297e-06,
+          "mae": 1.5905833417470224e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0018585392972454429,
+          "rmse": 0.00013057888520352464,
+          "mae": 7.72154187861186e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.0710209608078003e-08,
+          "rmse": 5.887086806221076e-11,
+          "mae": 2.17946774178949e-11
+        },
+        "particle_R": {
+          "max_abs": 4.8451125621795654e-05,
+          "rmse": 2.1154139260398936e-06,
+          "mae": 1.1313009590483296e-06
+        },
+        "particle_stress": {
+          "max_abs": 215.04681396484375,
+          "rmse": 7.277048834434058,
+          "mae": 3.3770490011756547
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.0406498908996582,
+          "rmse": 8.03847129915477e-05,
+          "mae": 3.292217188572977e-06,
+          "psnr_db": 81.89653069036957,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_03",
+      "candidate": "combined_diagnostics-off_03",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 6.973743438720703e-06,
+          "rmse": 5.200870071657186e-07,
+          "mae": 3.7119951570020294e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.300607204437256e-05,
+          "rmse": 3.9662445089256955e-06,
+          "mae": 2.6015270279938855e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.30805778503418e-05,
+          "rmse": 2.477323694965616e-06,
+          "mae": 1.6392095454101337e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.30805778503418e-05,
+          "rmse": 2.4771469959211368e-06,
+          "mae": 1.639057413384126e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0018733292818069458,
+          "rmse": 0.00013395171681030118,
+          "mae": 8.109723925737292e-05
+        },
+        "particle_cov": {
+          "max_abs": 2.60770320892334e-08,
+          "rmse": 6.597442751577817e-11,
+          "mae": 2.201663554249771e-11
+        },
+        "particle_R": {
+          "max_abs": 2.4337321519851685e-05,
+          "rmse": 2.097590822947881e-06,
+          "mae": 1.1678885263975616e-06
+        },
+        "particle_stress": {
+          "max_abs": 141.674560546875,
+          "rmse": 7.241026769089693,
+          "mae": 3.3667532504217412
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.016728848218917847,
+          "rmse": 6.345521801121829e-05,
+          "mae": 3.518754207955984e-06,
+          "psnr_db": 83.95065318917857,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_04",
+      "candidate": "combined_diagnostics-off_04",
+      "category": "diagnostic_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.410743713378906e-06,
+          "rmse": 4.6210783888377797e-07,
+          "mae": 3.245893017002259e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 3.0099996365606785e-05,
+          "rmse": 3.873449127457807e-06,
+          "mae": 2.61598976145468e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.9886683225631714e-05,
+          "rmse": 2.4263499162657987e-06,
+          "mae": 1.5118666988193392e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.989413380622864e-05,
+          "rmse": 2.4265899037149205e-06,
+          "mae": 1.5120353724396947e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0015341258840635419,
+          "rmse": 0.00013527940556215014,
+          "mae": 8.105796269345149e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.3969838619232178e-08,
+          "rmse": 5.665740195064522e-11,
+          "mae": 2.050884325549614e-11
+        },
+        "particle_R": {
+          "max_abs": 3.9536505937576294e-05,
+          "rmse": 2.041612513446469e-06,
+          "mae": 1.0329222202322848e-06
+        },
+        "particle_stress": {
+          "max_abs": 78.9589958190918,
+          "rmse": 7.234305718282425,
+          "mae": 3.3553560306833097
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.014655888080596924,
+          "rmse": 5.2190175456732964e-05,
+          "mae": 2.8236014259164222e-06,
+          "psnr_db": 85.64822486198531,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "combined_original_00",
+      "candidate": "with-io_original_04",
+      "category": "io_removal",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 4.887580871582031e-06,
+          "rmse": 4.961563181250568e-07,
+          "mae": 3.4942732093578606e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.7067959308624268e-05,
+          "rmse": 3.729435210517263e-06,
+          "mae": 2.4561192477010935e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 3.296881914138794e-05,
+          "rmse": 2.3204826167141497e-06,
+          "mae": 1.5223208994410671e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 3.297626972198486e-05,
+          "rmse": 2.320668414148624e-06,
+          "mae": 1.5224851241095216e-06
+        },
+        "particle_C": {
+          "max_abs": 0.001655634492635727,
+          "rmse": 0.00012524085582217313,
+          "mae": 7.754101773032793e-05
+        },
+        "particle_cov": {
+          "max_abs": 1.4901161193847656e-08,
+          "rmse": 5.6261637269331884e-11,
+          "mae": 2.067674828663804e-11
+        },
+        "particle_R": {
+          "max_abs": 3.329664468765259e-05,
+          "rmse": 1.911127227186087e-06,
+          "mae": 1.0572938891453695e-06
+        },
+        "particle_stress": {
+          "max_abs": 121.080322265625,
+          "rmse": 7.255669458447639,
+          "mae": 3.3692171127716493
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "image": {
+          "max_abs": 0.04065224528312683,
+          "rmse": 9.16828460598933e-05,
+          "mae": 3.4637799151823855e-06,
+          "psnr_db": 80.75423827207953,
+          "psnr_infinite": false,
+          "gate_pass": true
+        }
+      },
+      "declared_gates_pass": true
+    },
+    {
+      "reference": "mpm_original_00",
+      "candidate": "combined_original_00",
+      "category": "physical_only_A_vs_C",
+      "metrics": {
+        "particle_x": {
+          "max_abs": 6.139278411865234e-06,
+          "rmse": 5.191172703257127e-07,
+          "mae": 3.5897918475725837e-07,
+          "gate_pass": true
+        },
+        "particle_v": {
+          "max_abs": 2.2456049919128418e-05,
+          "rmse": 3.385948124553975e-06,
+          "mae": 2.265702213502447e-06,
+          "gate_pass": true
+        },
+        "particle_F": {
+          "max_abs": 5.066394805908203e-05,
+          "rmse": 2.572052436396523e-06,
+          "mae": 1.6711410852420247e-06,
+          "gate_pass": true
+        },
+        "particle_F_trial": {
+          "max_abs": 5.066394805908203e-05,
+          "rmse": 2.5720118572545015e-06,
+          "mae": 1.6710838877770518e-06
+        },
+        "particle_C": {
+          "max_abs": 0.0017250750922812585,
+          "rmse": 0.00012125189601274425,
+          "mae": 7.335735067318401e-05
+        },
+        "particle_stress": {
+          "max_abs": 217.00482177734375,
+          "rmse": 7.257277473470331,
+          "mae": 3.368690288440701
+        },
+        "particle_mass": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_vol": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "particle_density": {
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "declared_gates_pass": true
+    }
+  ],
+  "initial_state_identical": true,
+  "fixed_render_inputs_identical": true,
+  "shared_fixed_input_sha256": "9512aa49d9213d044347200160256fd3c30c51ddbc33595b0a5146cb1dd412ce",
+  "paired_speedups": {
+    "mpm": {
+      "ratios": [
+        1.3934972162136445,
+        1.3985823116378195,
+        1.3880817824375253,
+        1.3835087354346776,
+        1.3845312121605495
+      ],
+      "median": 1.3880817824375253,
+      "range": [
+        1.3835087354346776,
+        1.3985823116378195
+      ]
+    },
+    "combined": {
+      "ratios": [
+        1.3697100900914099,
+        1.3858199465752161,
+        1.3675365094890035,
+        1.3992557638484426,
+        1.3788398469245884
+      ],
+      "median": 1.3788398469245884,
+      "range": [
+        1.3675365094890035,
+        1.3992557638484426
+      ]
+    }
+  }
+}

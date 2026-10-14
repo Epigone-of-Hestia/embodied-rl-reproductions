@@ -1,0 +1,391 @@
+{
+  "status": "COMPLETED_FINITE_FINAL_STATE",
+  "mode": "mpm",
+  "variant": "diagnostics-off",
+  "warmup_frames": 5,
+  "seed": 42,
+  "taichi_gb": 4,
+  "source_main_sha256": "7c4651e66b6f5162b51a243f00e7b13f53152048ebddf1d193b311bbb091f7e8",
+  "ast_instrumentation": {
+    "mode": "mpm",
+    "removed_png_cpu_tail": false,
+    "removed_frame_camera": true,
+    "injected_frame_boundary_sync": true,
+    "injected_mpm_to_torch_fence": false
+  },
+  "scope": "Full-device synchronized frame-body host latency; no setup/JIT, PNG/CPU conversion except explicit with-io mode. Evolving frame states, fresh identical-start processes.",
+  "frames": [
+    {
+      "frame": 0,
+      "ms": 385.6238182634115,
+      "warmup": true
+    },
+    {
+      "frame": 1,
+      "ms": 333.2414389587939,
+      "warmup": true
+    },
+    {
+      "frame": 2,
+      "ms": 338.22803664952517,
+      "warmup": true
+    },
+    {
+      "frame": 3,
+      "ms": 338.9541390351951,
+      "warmup": true
+    },
+    {
+      "frame": 4,
+      "ms": 338.6203218251467,
+      "warmup": true
+    },
+    {
+      "frame": 5,
+      "ms": 339.17039493098855,
+      "warmup": false
+    },
+    {
+      "frame": 6,
+      "ms": 342.1816979534924,
+      "warmup": false
+    },
+    {
+      "frame": 7,
+      "ms": 344.76685896515846,
+      "warmup": false
+    },
+    {
+      "frame": 8,
+      "ms": 346.9797009602189,
+      "warmup": false
+    },
+    {
+      "frame": 9,
+      "ms": 347.22893917933106,
+      "warmup": false
+    },
+    {
+      "frame": 10,
+      "ms": 346.10499208793044,
+      "warmup": false
+    },
+    {
+      "frame": 11,
+      "ms": 343.79762317985296,
+      "warmup": false
+    },
+    {
+      "frame": 12,
+      "ms": 342.34969411045313,
+      "warmup": false
+    },
+    {
+      "frame": 13,
+      "ms": 338.61183607950807,
+      "warmup": false
+    },
+    {
+      "frame": 14,
+      "ms": 334.5297807827592,
+      "warmup": false
+    },
+    {
+      "frame": 15,
+      "ms": 330.3796360269189,
+      "warmup": false
+    },
+    {
+      "frame": 16,
+      "ms": 330.21279610693455,
+      "warmup": false
+    },
+    {
+      "frame": 17,
+      "ms": 331.2010667286813,
+      "warmup": false
+    },
+    {
+      "frame": 18,
+      "ms": 332.15761091560125,
+      "warmup": false
+    },
+    {
+      "frame": 19,
+      "ms": 330.79837588593364,
+      "warmup": false
+    },
+    {
+      "frame": 20,
+      "ms": 332.7957522124052,
+      "warmup": false
+    },
+    {
+      "frame": 21,
+      "ms": 336.8548699654639,
+      "warmup": false
+    },
+    {
+      "frame": 22,
+      "ms": 340.7008880749345,
+      "warmup": false
+    },
+    {
+      "frame": 23,
+      "ms": 346.35488409549,
+      "warmup": false
+    },
+    {
+      "frame": 24,
+      "ms": 350.5278639495373,
+      "warmup": false
+    }
+  ],
+  "torch_current_stream": 0,
+  "initial": {
+    "particle_x": {
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "577c42259467702206b616bc136d0db1946dbf4816cb42b1628bc9b590adc712",
+      "min": 0.5,
+      "max": 1.5
+    },
+    "particle_v": {
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "8b4f42caf8acf6a0f6021c35cc16bfb1a5ecd9ace64b0a31047230ccbf0d7ecb",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_F": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_F_trial": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "02408f82bfbed5108babe93b1ee1df762162ebd6ce290ddc99e2eff02fa30fa1",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "particle_C": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_cov": {
+      "shape": [
+        1029318
+      ],
+      "sha256": "d9a60d6195fd9f97500ec6c0697cbc349380c4143f2f0b43dd30f86652b34579",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_R": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_stress": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_mass": {
+      "shape": [
+        171553
+      ],
+      "sha256": "85e40447e2f767e332907fd1674d47fb3ac3101fe7bfe94f9f6d8edecf317974",
+      "min": 5.565217179537285e-06,
+      "max": 0.012799999676644802
+    },
+    "particle_vol": {
+      "shape": [
+        171553
+      ],
+      "sha256": "943fba96568619bacef64362dc6f85d749e8b748463fecc4c5b3b1981b8425fd",
+      "min": 7.950310276783057e-08,
+      "max": 6.399999983841553e-05
+    },
+    "particle_density": {
+      "shape": [
+        171553
+      ],
+      "sha256": "4f3097b9b6f47878d141f08bd6900488ad3a98f5ad6eeae76a2217c7a54c358c",
+      "min": 70.0,
+      "max": 200.0
+    }
+  },
+  "particles": 171553,
+  "grid": 50,
+  "simulation_time": 0.9999999999999062,
+  "verify_cuda_during_frames": false,
+  "scoped_timers_during_frames": false,
+  "step_per_frame": 400,
+  "wp_stream": 297400288,
+  "final": {
+    "particle_x": {
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "03254a835df2a83bafeee8d3f5f016fd9019646aedc2b01b822c0886082e1da8",
+      "min": 0.5,
+      "max": 1.494722843170166
+    },
+    "particle_v": {
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "fb4286ec7ecfeac6b723e5d591d48183744a0415b5c5e2a05a594822406c1463",
+      "min": -0.04129193350672722,
+      "max": 0.0807870551943779
+    },
+    "particle_F": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "c52a32d20459ba915766d7b01d3db40fe4c800097c806a8beb01eb1af99d2d87",
+      "min": -0.15903255343437195,
+      "max": 1.0242445468902588
+    },
+    "particle_F_trial": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "b8826adc9f87d5ab35cde63181df6ec978e88200365bc9bebf727bc657a9a102",
+      "min": -0.1590472012758255,
+      "max": 1.0242458581924438
+    },
+    "particle_C": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "38f52b35cf669d98d9552dd9d4ec994d5cb4983f7266193e75271f1f5db75c3d",
+      "min": -0.16395756602287292,
+      "max": 0.16603855788707733
+    },
+    "particle_cov": {
+      "shape": [
+        1029318
+      ],
+      "sha256": "d9a60d6195fd9f97500ec6c0697cbc349380c4143f2f0b43dd30f86652b34579",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_R": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+      "min": 0.0,
+      "max": 0.0
+    },
+    "particle_stress": {
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "1d37234f15cf7e13277d62aa07e62b9fa7f303ba2b44fd8bfcc717ddd097f223",
+      "min": -66390.8671875,
+      "max": 58548.31640625
+    },
+    "particle_mass": {
+      "shape": [
+        171553
+      ],
+      "sha256": "85e40447e2f767e332907fd1674d47fb3ac3101fe7bfe94f9f6d8edecf317974",
+      "min": 5.565217179537285e-06,
+      "max": 0.012799999676644802
+    },
+    "particle_vol": {
+      "shape": [
+        171553
+      ],
+      "sha256": "943fba96568619bacef64362dc6f85d749e8b748463fecc4c5b3b1981b8425fd",
+      "min": 7.950310276783057e-08,
+      "max": 6.399999983841553e-05
+    },
+    "particle_density": {
+      "shape": [
+        171553
+      ],
+      "sha256": "4f3097b9b6f47878d141f08bd6900488ad3a98f5ad6eeae76a2217c7a54c358c",
+      "min": 70.0,
+      "max": 200.0
+    }
+  },
+  "official_timer_groups": {
+    "compute_stress_from_F_trial": {
+      "count": 0,
+      "sum_ms": 0,
+      "last_measured_substeps": null
+    },
+    "p2g": {
+      "count": 0,
+      "sum_ms": 0,
+      "last_measured_substeps": null
+    },
+    "grid_update": {
+      "count": 0,
+      "sum_ms": 0,
+      "last_measured_substeps": null
+    },
+    "apply_BC_on_grid": {
+      "count": 0,
+      "sum_ms": 0,
+      "last_measured_substeps": null
+    },
+    "g2p": {
+      "count": 0,
+      "sum_ms": 0,
+      "last_measured_substeps": null
+    }
+  },
+  "frame_summary": {
+    "samples": 20,
+    "median_ms": 339.9356415029615,
+    "p95_ms": 347.22893917933106,
+    "p95_method": "nearest_rank",
+    "mean_ms": 339.3852631095797
+  },
+  "torch_peak_allocated_bytes": 217400320
+}

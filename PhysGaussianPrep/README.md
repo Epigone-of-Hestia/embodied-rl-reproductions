@@ -1,28 +1,28 @@
 # PhysGaussian：MPM + 3DGS 云 GPU 复现准备包
 
-阶段更新（2026-10-14）：**RTX 2080 Ti 独立环境和官方三帧 GPU 功能验收已通过**，并运行了固定输入渲染计时和同步 MPM 诊断。详细版本、命令、数值和证据边界见 [云端阶段记录](results/cloud_20261014/README.md)。正式无 I/O 端到端基线、主动改动和论文级完整复现仍未完成。
+阶段更新（2026-10-14）：RTX 2080 Ti 独立环境和官方三帧 GPU 功能验收已通过；进一步完成独立进程重复基准、诊断同步开销改动和 CUDA kernel profiling。正式结果与质量边界见 `results/baseline_20261014/README.md`；早期环境/验收见 [云端阶段记录](results/cloud_20261014/README.md)。本阶段是官方 ficus 前向实验，不是完整论文复现。
 
 ## 已准备什么
 
 - 固定 PhysGaussian 和必需子模块的完整 SHA；核对 6 个官方小文件及模型下载 ID。
 - CPU 标准库参考算例：二次 B-spline 的 27 点插值、PIC P2G/G2P、协方差变换、前向透明度混合。不是完整 MPM/APIC 求解器或 3DGS rasterizer。
-- 18 个 CPU 单元测试（详见实际日志），覆盖数值性质、异常输入、ZIP 路径安全、计时同步顺序及配置边界。
+- 24 个 CPU 单元测试（详见实际日志），覆盖数值性质、异常输入、ZIP 路径安全、计时同步顺序、配置边界和受保护 AST 插桩语义。
 - 云端下载、独立环境安装、预检、三帧功能检查、阶段诊断及固定状态渲染计时入口。
 - 轻量测试证据和 SHA256 manifest；不归档论文、模型、上游完整源码、密码或令牌。
 
 ## 选定环境与资源边界
 
-用户候选为 AutoDL RTX 3080 Ti 12 GB、10 核 CPU、30 GB RAM、30 GB 系统盘和 50 GB 数据盘。实例暂时不能开机，尚未连接。
+实际已连接 AutoDL RTX 2080 Ti，11264 MiB 显存、CC7.5、12 核 CPU、约 40 GB RAM、30 GB 系统盘和 50 GB 数据盘。系统为 Ubuntu 20.04.5；驱动595.71.05、GCC9.4、nvcc11.8.89。早期3080 Ti只是候选，不能当作本次硬件。
 
-优先选择 CUDA 11.8 开发镜像（有 nvcc）；Ubuntu 20.04 或 22.04 均可。预装 Python 3.8 没关系，项目独立环境使用 Python 3.9。Python/PyTorch/CUDA 不要求与镜像默认环境完全相同，但必须检查实际环境。GPU 是 Ampere / sm_86。
+项目独立环境 Python3.9.25，前缀 `/root/autodl-tmp/conda-envs/physgaussian`。不要覆盖 base。实际 GPU 是 Turing / sm_75，扩展编译目标为 `TORCH_CUDA_ARCH_LIST=7.5`。
 
 项目环境：Torch 2.0.0+cu118、torchvision 0.15.1+cu118、Warp 0.10.1、Taichi 1.5.0、NumPy 1.24.1；其余依赖读取固定上游 requirements。Ubuntu 20.04 可用 GCC 9，22.04 可用 GCC 11，不强制升级系统编译器。不要修改宿主驱动。
 
-这些是旧研究依赖，隔离使用，不作为公网服务环境。3080 Ti 的 12 GB 尚未验收：上游 Taichi 参数是 8 GB，Torch/Warp 也需显存。不能承诺默认完整场景一定能跑。程序允许显式记录 `--taichi-gb` 分配参数调整；这不是降低实际物理场景内存需求的保证。
+这些是旧研究依赖，隔离使用，不作为公网服务环境。本次固定 Taichi 分配4GB（上游8GB），未改变粒子数/网格/时间步/材料；Torch/Warp也占显存。2080 Ti通过本场景验收，不意味着默认8GB分配或其他大场景均可运行。
 
 ## 云端恢复与执行
 
-等待用户明确说实例已启动后再连接，不轮询、不自动开机。只在云端执行下列安装/下载/运行命令。仓库私有，使用已有的安全认证，不把 token 放入 URL、脚本或日志。
+只有用户授权并提供已启动实例后再连接，不轮询、不自动开机。只在云端执行下列安装/下载/运行命令。仓库私有，使用已有的安全认证，不把 token 放入 URL、脚本或日志。已有独立环境先激活完整前缀，再恢复代码/模型；不要重复运行会拒绝同名环境的安装脚本。
 
 1. 将本仓库克隆到持久化数据盘（例如 `/root/autodl-tmp/embodied-rl-reproductions`），进入 `PhysGaussianPrep`。恢复时以本机保留的归档回执所记 commit 为准；可用 `git checkout --detach <归档commit>` 固定版本。
 2. 先 `python scripts/make_manifest.py --verify`。Shell 脚本必须为 LF；本包属性保留其他文件原始字节以便 SHA256 校验。推荐正常 git clone，不用网页复制脚本。
@@ -45,7 +45,7 @@ python scripts/run_cloud.py --mode fixed-render --frames 1 --run-id render-001
 - fixed-render：先仿真到第一帧，再固定该帧的 rasterizer 参数；5 次预热、20 次重复，检查输出有限性并记录形状。前置仿真不计入渲染计时。仅 forward/no_grad；不是完整相机/投影准备或总帧耗时。
 - 同步同时调用 Warp 和 Torch 的设备同步；细粒度同步改变调度。诊断结果不是吞吐优化后的性能，也不是逐 kernel CUDA event 数字。
 - `cold_process_wall_seconds` 包含启动、导入、可能的 JIT、I/O 和退出，不能冒充 GPU 帧时延。Torch 峰值统计不覆盖所有 Warp/Taichi 分配。
-- `config/experiment_template.json` 的 A/B/C 正式指标保持 null。后续 GPU 阶段要预热到稳定、重复相同初态的轨迹，单独建立无写图的组合基线，记录中位数/P95、粒子/网格/分辨率和整个进程显存，再通过 Nsight（需平台权限）细分 kernel。
+- `config/experiment_template.json` 保留为未填写模板；已测结果另见 `results/baseline_20261014`，不要把模板null误读为当前未测。
 
 2026-10-14 已在 RTX 2080 Ti 上运行 smoke、diagnostic 和 fixed-render 三种入口；添加渲染输入/输出和最终 MPM 状态的有限性检查。诊断计时不代替上述正式端到端实验。
 
@@ -62,9 +62,18 @@ python scripts/make_manifest.py --verify
 
 ## 下一阶段验收和失败记录
 
-顺序：恢复并验 manifest → 环境预检 → 编译扩展 → 官方三帧 smoke → 检查画面/状态/内存 → 完整功能基线 → 计时与 Nsight → 选择一个热点主动改动 → 同输入同精度比较误差、速度和存储 → 归档。
+顺序：恢复并验 manifest → 环境预检 → 编译扩展 → 官方三帧 smoke → 检查画面/状态/内存 → 重复无I/O基线 → CUDA profiler → 主动改动 → 同输入同精度比较误差、速度和存储 → 归档。现有GPU基准入口如下（新run-id，禁止覆盖）：
 
-不能用 CPU PIC toy、随机图或短时启动替代论文级复现。已有本阶段 GPU 诊断耗时，但尚无论文物理精度、图像 PSNR、正式端到端性能、硬件面积或加速比。后续每个失败记录命令、版本、run-id、完整错误、原因假设与修复，未知指标保持 null。
+```bash
+python scripts/run_benchmark_suite.py --run-id baseline-new
+python scripts/run_benchmark_suite.py --run-id profile-new --profile --warmup 5 --measured 1
+python scripts/run_benchmark_suite.py --run-id long-new --long-validation --warmup 5 --measured 120
+python scripts/analyze_benchmark.py runtime/runs/baseline-new
+```
+
+基准每个进程重建同一初态，5帧预热、20帧测量、5个进程；固定渲染另复用同一份输入，5次预热、100次测量、5个进程。主结果是5个进程平均时延的中位数；帧P95只作为演进轨迹分布。AST先核对上游文件SHA256和结构，去除PNG/CPU转换尾段或相机/渲染，未修改上游文件。关闭逐kernel诊断后仍保留帧同步，以及MPM结果和cov/R导出后的Warp→Torch跨流同步。
+
+不能用 CPU PIC toy、随机图或短时启动替代论文级复现。本阶段有软件时延和对原实现的浮点状态/图像误差；它们不等于真实物理精度、完整论文评测、训练结果或硬件面积/加速比。后续每个失败记录命令、版本、run-id、完整错误、原因假设与修复，未知指标保持 null。
 
 本机已知失败：Git HTTPS 的 Schannel 报不可信根证书，OpenSSL 报自签名证书链；未关闭 TLS。GitHub CLI 使用现有认证可访问，必要时通过 Git Data API 发布与本机一致的 Git 对象并核验远程。此为传输替代，不省略 commit/tree/manifest 核验。
 
@@ -72,6 +81,6 @@ python scripts/make_manifest.py --verify
 
 私有总仓库为 `Epigone-of-Hestia/embodied-rl-reproductions`。只暂存 `PhysGaussianPrep/`，不得加入其他项目或旧 CrossLoco 的删除。推送/发布后验证远程分支 SHA、完整树、manifest 及每个文件散列，再删除本机本阶段目录。不得提交清理造成的 D 状态。正式 PDF、笔记、算法报告、管理日志保留。
 
-后续 GPU runtime 里的模型、大日志、上游源码不要直接提交。只整理有价值的轻量配置、代码改动和结果证据后更新 manifest，再归档；执行任何服务器删除前确认结果同步、无运行任务。本轮没有服务器连接或服务器清理。
+GPU runtime里的模型、原始浮点快照、上游源码不进Git。只导出配置、代码、误差/时延、日志、代表图像和单帧原始profiler trace；快照大小/SHA256另记录。远程核验后清理本机及云端任务临时目录，并按既定工作流调用平台关机；独立Conda环境和镜像base保留，后续恢复代码/官方模型即可。清理动作是否实际完成以工作区回执为准。
 
 来源：[PhysGaussian](https://github.com/XPandora/PhysGaussian/tree/8339ed6aa2cd5d50e1001a254a3d95aea678a956)、[PyTorch 安装版本](https://pytorch.org/get-started/previous-versions/#v200)、[CUDA 11.8 平台支持](https://docs.nvidia.com/cuda/archive/11.8.0/cuda-installation-guide-linux/)。

@@ -1,0 +1,38 @@
+{
+  "status": "NO_QUALITY_PAIRS_PROFILE_ONLY",
+  "suite": "profile-2080ti-001",
+  "quality_gates": {
+    "x_max_abs": 0.001,
+    "x_rmse": 0.0001,
+    "v_max_abs": 0.01,
+    "v_rmse": 0.001,
+    "F_max_abs": 0.01,
+    "F_rmse": 0.001,
+    "image_psnr_db_min": 40,
+    "image_mae_max": 0.005,
+    "scope": "Engineering gates for diagnostic removal; not paper-level physics accuracy. Compare with original-run nondeterminism envelope."
+  },
+  "timing_scope": "Full-device completed frame-body latency. Excludes setup and warmup. Twenty evolving measured frame indices per fresh process; pooled frames are correlated, not 100 independent identical-input trials.",
+  "performance": {
+    "combined/diagnostics-off": {
+      "process_trials": 1,
+      "trial_means_ms": [
+        361.466720700264
+      ],
+      "median_trial_mean_ms": 361.466720700264,
+      "trial_mean_range_ms": [
+        361.466720700264,
+        361.466720700264
+      ],
+      "pooled_descriptive": {
+        "samples": 1,
+        "median_ms": 361.466720700264,
+        "p95_ms": 361.466720700264,
+        "p95_method": "nearest_rank"
+      }
+    }
+  },
+  "comparisons": [],
+  "initial_state_identical": true,
+  "paired_speedups": {}
+}
