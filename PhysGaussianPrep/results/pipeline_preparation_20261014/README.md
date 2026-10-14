@@ -48,6 +48,8 @@
 
 源码：使用scripts/fetch_source.sh，已有目录只核对而不覆盖。若网络报证书/下载错误，使用平台官方网络加速与可信CA或传输已验证源码，不关闭TLS。
 
+旧环境的diff-gaussian-rasterization和simple-knn是editable安装，其源码目录和.so已随上轮任务目录删除。prepare_pipeline_cloud.sh先恢复固定源码，再只重建这两个CUDA扩展（no-deps，目标取计划CC，默认2编译并行），之后GPU预检；不会重建整个环境。编译属于部署恢复，单独存日志，不计入算法启动或帧时延。
+
 用户已选择模型等实例可用后在云端下载，不在本机暂存。先尝试`python scripts/fetch_model.py --download`并核对既有身份锁；云端直连Drive此前超时，若仍失败，停在资产恢复步骤再决定可信传输方案，不能使用不同模型替代。
 
 若取得此前官方ZIP但尚未解压，可运行`python scripts/ingest_verified_model.py /root/autodl-tmp/ficus_whitebg-trained.zip`；检查ZIP身份、CRC、路径及所有8资产散列，不自动删除ZIP。下载/恢复等待单独计入部署准备，不算入算法帧时延。
