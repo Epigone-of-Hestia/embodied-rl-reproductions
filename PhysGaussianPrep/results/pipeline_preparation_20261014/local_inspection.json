@@ -1,0 +1,101 @@
+{
+  "status": "PASS_CPU_PREPARATION_ONLY_GPU_PILOT_REQUIRED",
+  "source_sha256": "7c4651e66b6f5162b51a243f00e7b13f53152048ebddf1d193b311bbb091f7e8",
+  "real_pinned_ast_modes": {
+    "False": {
+      "source_sha256": "7c4651e66b6f5162b51a243f00e7b13f53152048ebddf1d193b311bbb091f7e8",
+      "startup_phases": [
+        "startup.upstream_imports",
+        "startup.framework_init",
+        "startup.definitions",
+        "startup.cli_output_setup",
+        "startup.config_decode",
+        "startup.model_load",
+        "startup.gaussian_preprocess",
+        "startup.particle_fill",
+        "startup.particle_volume_cov",
+        "startup.solver_material_bc",
+        "startup.camera_basis",
+        "startup.frame_setup"
+      ],
+      "frame_phases": [
+        "camera",
+        "mpm",
+        "simulation_output",
+        "mpm_dependency_wait",
+        "derived_state_export",
+        "derived_dependency_wait",
+        "geometry_transform",
+        "sh_colors",
+        "rasterizer",
+        "image_d2h",
+        "image_cpu_format",
+        "png_write",
+        "frame_drain"
+      ],
+      "include_io": false,
+      "added_cross_stream_dependencies": [
+        "mpm_to_export",
+        "exports_to_torch",
+        "frame_end"
+      ],
+      "removed": [
+        "PNG/CPU tail"
+      ],
+      "source_files_modified": false
+    },
+    "True": {
+      "source_sha256": "7c4651e66b6f5162b51a243f00e7b13f53152048ebddf1d193b311bbb091f7e8",
+      "startup_phases": [
+        "startup.upstream_imports",
+        "startup.framework_init",
+        "startup.definitions",
+        "startup.cli_output_setup",
+        "startup.config_decode",
+        "startup.model_load",
+        "startup.gaussian_preprocess",
+        "startup.particle_fill",
+        "startup.particle_volume_cov",
+        "startup.solver_material_bc",
+        "startup.camera_basis",
+        "startup.frame_setup"
+      ],
+      "frame_phases": [
+        "camera",
+        "mpm",
+        "simulation_output",
+        "mpm_dependency_wait",
+        "derived_state_export",
+        "derived_dependency_wait",
+        "geometry_transform",
+        "sh_colors",
+        "rasterizer",
+        "image_d2h",
+        "image_cpu_format",
+        "png_write",
+        "frame_drain"
+      ],
+      "include_io": true,
+      "added_cross_stream_dependencies": [
+        "mpm_to_export",
+        "exports_to_torch",
+        "frame_end"
+      ],
+      "removed": [],
+      "source_files_modified": false
+    }
+  },
+  "legacy_trace_negative_control": {
+    "status": "INCOMPLETE_ATTRIBUTION",
+    "gpu_activity_sum_ms": 342.103,
+    "gpu_busy_union_ms": 342.103,
+    "attributed_duration_pct": 0.0,
+    "frame_annotation_count": 0
+  },
+  "not_done": [
+    "New GPU execution",
+    "New CUDA external-id coverage validation",
+    "New quality measurement",
+    "Hardware counters"
+  ]
+}

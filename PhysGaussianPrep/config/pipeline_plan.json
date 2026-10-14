@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "status": "CPU_PREPARATION_NOT_GPU_VALIDATED",
+  "scope": "Pinned pretrained ficus forward simulation/rendering; training/reconstruction excluded",
+  "seed": 42,
+  "taichi_gb": 4,
+  "compiled_cc": "7.5",
+  "formal": {"trials": 5, "warmup_frames": 5, "measured_frames": 20, "variants": ["original", "diagnostics-off"], "clock_modes": ["async", "isolated"], "include_io": [false, true]},
+  "trace": {"frames": 125, "warmup_frames": 5, "trace_frames": [5, 64, 124], "trace_startup": true, "variants": ["original", "diagnostics-off"], "clock_mode": "async", "include_io": true},
+  "gates": {"phase_overlap_ms_max": 0.00001, "unassigned_gpu_activity_pct_max": 1.0, "outside_host_stage_pct_max": 1.0, "isolation_slowdown_review_required": true, "quality_review_required": true},
+  "claims_forbidden": ["GPU sums plus host spans as additive wall time", "isolated stage fractions as production fractions", "profiler frames included in ordinary timing statistics", "single-frame hotspots as full-workflow fractions", "CPU tests as GPU validation"],
+  "shutdown_policy": "Never auto-shutdown from this suite; user reported GPU scarcity. Ask before shutdown/release while this profiling campaign is pending."
+}

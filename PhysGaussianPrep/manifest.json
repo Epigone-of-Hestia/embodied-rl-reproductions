@@ -14,13 +14,17 @@
       "bytes": 933,
       "sha256": "1fcd62fa79951ca125c639efc8422731aa92765ae768025ea4a1e6dbe4a51db1"
     },
+    "config/pipeline_plan.json": {
+      "bytes": 1219,
+      "sha256": "c9641e54baa48ec82eb5ded192539d818158356e18bedc50a1d625e9dae7b3c3"
+    },
     "config/source_lock.json": {
       "bytes": 969,
       "sha256": "2a4ca43a9c659a5a09e0b0c7ce3f8d4ffe9a8889a89831b6d8d912382c713414"
     },
     "README.md": {
-      "bytes": 9353,
-      "sha256": "4574c63b09117383e0af925777d219a876884453d71ed13757ac19e1dba6795a"
+      "bytes": 9764,
+      "sha256": "7585b758d525a0c74cb0ddcdacb4800e7c2c24df5127ae740a4d12648b33c79e"
     },
     "results/baseline_20261014/baseline-2080ti-001/analysis.json": {
       "bytes": 52585,
@@ -759,12 +763,20 @@
       "sha256": "db20845fe4f722824390426dfb32f607e2b4706b8594db71e5247516cc295a51"
     },
     "results/cpu_tests.log": {
-      "bytes": 2575,
-      "sha256": "66651c4b977589628e2ae6e1a4b370b2b0b0b49bf35897eece27e966c19cd2d9"
+      "bytes": 3733,
+      "sha256": "9dd9e3aa58f4effc40045b7ec12be60e575235a5bf6ae21864fb495c3f102ee1"
     },
     "results/local_validation.json": {
-      "bytes": 554,
-      "sha256": "41e177b85185c1323e3fb4fc6cf017a36d5c4d8ec43f96bdabba8439b300c4f3"
+      "bytes": 659,
+      "sha256": "a8cef521604ee0a97f46d8754e7ed41ca1ae599cc2136c184353ac53c558c057"
+    },
+    "results/pipeline_preparation_20261014/local_inspection.json": {
+      "bytes": 2933,
+      "sha256": "06007c6f8da2181f4058a2ed30668991e87c651ec9f1a33f02131fdf0b584ce6"
+    },
+    "results/pipeline_preparation_20261014/README.md": {
+      "bytes": 7683,
+      "sha256": "ed2135eb75c53cfd0e8d56aaa1e33d79d27eb0e5eb5e9962492e7704510db1ef"
     },
     "results/upstream_audit.json": {
       "bytes": 1521,
@@ -773,6 +785,10 @@
     "scripts/analyze_benchmark.py": {
       "bytes": 8756,
       "sha256": "aed0e179828ae7b1ad35a13939ddb7ec2e02cbd9de166ca0b86dcef3e7cf50cd"
+    },
+    "scripts/analyze_pipeline.py": {
+      "bytes": 8629,
+      "sha256": "f3cf92ac50a1061298178f22fa550f166ae8d6f07d2c02a8f6c65c2518e0be1c"
     },
     "scripts/archive_to_github.py": {
       "bytes": 7300,
@@ -810,13 +826,25 @@
       "bytes": 6215,
       "sha256": "f950746d194f74fb9b73193b1a7503027b527dcbc6d536ca522a44660bcebbd5"
     },
+    "scripts/ingest_verified_model.py": {
+      "bytes": 1881,
+      "sha256": "d574ca2ad34fd095bcce003850dc453308feaae4fc36a0f0a8bcedf9f5b073a6"
+    },
     "scripts/make_manifest.py": {
       "bytes": 1389,
       "sha256": "2e9287ad1acebc507929f79b9a7ebccc31b3ab5faba775535a79b19f6cd82d59"
     },
+    "scripts/pipeline_entry.py": {
+      "bytes": 11579,
+      "sha256": "261ec19322567d25976a729113178fa3dcde185d582201535962dfce60b27420"
+    },
     "scripts/preflight.py": {
       "bytes": 3690,
       "sha256": "0360fdfc3e2dec8f67a236bc580b82fac91f877df7fcd2f064a620876d35d766"
+    },
+    "scripts/prepare_pipeline_cloud.sh": {
+      "bytes": 1082,
+      "sha256": "fbe36532a2e87df8ebec22814391ca27117517817ecea9d2dfafb3ca878d1bd4"
     },
     "scripts/run_benchmark_suite.py": {
       "bytes": 5066,
@@ -826,6 +854,10 @@
       "bytes": 3871,
       "sha256": "823f96c525a5377bdbcece7e1984d243aa14390d60a903455c3be3afb993d2d7"
     },
+    "scripts/run_pipeline_suite.py": {
+      "bytes": 5843,
+      "sha256": "1775317062407e8d35fef72d89eadc2a873baa45224b48079067c9df65b4156a"
+    },
     "scripts/setup_cloud.sh": {
       "bytes": 1874,
       "sha256": "d03b983e3374078aeabd688c468f76923998f345049dc43d126dc7e0696bdd8b"
@@ -834,9 +866,21 @@
       "bytes": 2164,
       "sha256": "70ccfe05a6c3435a7232ea730c61a53f6de230c3b2bf63f3b7aa5864128cf46a"
     },
+    "scripts/validate_pipeline_local.py": {
+      "bytes": 1609,
+      "sha256": "e80166677d619f64f2eefef4238d3d597e9d01f17d273fbfc348b8f690ac7770"
+    },
     "src/benchmark_transform.py": {
       "bytes": 3582,
       "sha256": "350d522049b6dfefb07c88c13866dba7c9eabf25a28557981b04858244a69d2a"
+    },
+    "src/pipeline_accounting.py": {
+      "bytes": 7418,
+      "sha256": "c1fa3ac898d4b2dce8422e4b2bf3e84fee8354ab997641e064f851df38b4a023"
+    },
+    "src/pipeline_transform.py": {
+      "bytes": 6329,
+      "sha256": "5d1305c056b71383019fab8ee8ef3f5301a375d51a1351dcd0fb3db896c82f04"
     },
     "src/reference.py": {
       "bytes": 2122,
@@ -849,6 +893,10 @@
     "tests/test_benchmark_transform.py": {
       "bytes": 3526,
       "sha256": "608b25100cb08536addcc88479a612eea0b030eda797ae383b2a0c37eeebebc4"
+    },
+    "tests/test_pipeline.py": {
+      "bytes": 9144,
+      "sha256": "ea773f1d94eecf5c9726ba61128dd08ef809ce53fedeb8ed3ab620c6985c3864"
     },
     "tests/test_preparation.py": {
       "bytes": 5956,
