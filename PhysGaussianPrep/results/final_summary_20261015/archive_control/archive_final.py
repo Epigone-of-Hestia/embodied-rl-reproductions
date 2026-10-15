@@ -326,14 +326,15 @@ def finalize():
     save(STATE, state)
     existing_releases = api("GET", API + "/releases?per_page=100")
     matches = [x for x in existing_releases if x["tag_name"] == TAG]
-    known_release = next((x for x in matches if x["id"] == state.get("release_id")), None)
+    known_release = next((x for x in existing_releases if x["id"] == state.get("release_id")), None)
     if known_release is None and matches:
         assert len(matches) == 1, "Ambiguous duplicate draft releases; inspect exact IDs before proceeding"
         known_release = matches[0]
     if known_release is not None:
         release = known_release
         assert release["draft"], "Existing published release requires deliberate resume"
-        release = api("PATCH", API + f"/releases/{release['id']}", {"target_commitish": state["final_git"]["commit"], "body": readme.decode("utf8")})
+        release = api("PATCH", API + f"/releases/{release['id']}", {"tag_name": TAG, "target_commitish": state["final_git"]["commit"], "body": readme.decode("utf8")})
+        assert release["tag_name"] == TAG
     else:
         release = api("POST", API + "/releases", {
             "tag_name": TAG, "target_commitish": state["final_git"]["commit"],
@@ -371,8 +372,8 @@ def finalize():
                                             "Record full archive readback verification before local cleanup")
     save(STATE, state)
     state["verification_asset"] = upload_asset(release["id"], HERE / "VERIFICATION.json")
-    release = api("PATCH", API + f"/releases/{release['id']}", {"draft": False, "make_latest": "false"})
-    assert not release["draft"] and release["html_url"] == RELEASE_URL
+    release = api("PATCH", API + f"/releases/{release['id']}", {"tag_name": TAG, "target_commitish": state["final_git"]["commit"], "draft": False, "make_latest": "false"})
+    assert not release["draft"] and release["html_url"] == RELEASE_URL and release["tag_name"] == TAG
     tag = api("GET", API + "/git/ref/tags/" + TAG)
     assert tag["object"]["sha"] == state["final_git"]["commit"]
     assert api("GET", API)["private"]
