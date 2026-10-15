@@ -12,6 +12,8 @@
 
 Release 下载入口：[最终总结与资料包](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-final-summary-20261015)。私有仓库访问需要权限。
 
+GitHub 会改写中文附件名，因此 Release 使用英文名：`PhysGaussian_final_experiment_summary_20261015.md`、`PhysGaussian_final_briefing_package_20261015.zip` 和 `PhysGaussian_local_stage_archive_20261015.zip`。Git 文件及本机成果保留中文名；核验回执同时记录两种名称。
+
 ## 本机清理前历史资料
 
 Release 附件 `PhysGaussian_本机阶段资料存档_20261015.zip` 保存本机“复现与代码”目录清理前的 68 个非缓存文件，包括三份阶段报告、旧恢复包、统计、工具、回执和配图。它不是新增 GPU 实验，也不是此前约 8.76 GB 的全量云端数据载荷。另有一个可重建的 Python 字节码缓存列在清单中，但不保存。

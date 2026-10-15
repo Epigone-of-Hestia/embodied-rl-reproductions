@@ -21,6 +21,7 @@ API = "repos/" + REPO
 GH = "D:/Tools/GitHubCLI/bin/gh.exe"
 PREFIX = "PhysGaussianPrep/results/final_summary_20261015"
 TAG = "physgaussian-final-summary-20261015"
+RELEASE_URL = "https://github.com/" + REPO + "/releases/tag/" + TAG
 REPORT = "PhysGaussian_最终实验总结_20261015.md"
 PACKAGE = "PhysGaussian_最终实验总结_汇报资料包_20261015.zip"
 FIGURES = "PhysGaussian_最终实验总结_配图_20261015"
@@ -166,18 +167,24 @@ def preflight():
 
 
 def upload_asset(release_id, path):
+    remote_name = {
+        REPORT: "PhysGaussian_final_experiment_summary_20261015.md",
+        PACKAGE: "PhysGaussian_final_briefing_package_20261015.zip",
+        SNAPSHOT: "PhysGaussian_local_stage_archive_20261015.zip",
+    }.get(path.name, path.name)
     assets = api("GET", API + f"/releases/{release_id}/assets?per_page=100")
-    found = next((x for x in assets if x["name"] == path.name), None)
+    found = next((x for x in assets if x["name"] == remote_name), None)
     expected = digest(path.read_bytes())
     if found:
         assert found["size"] == path.stat().st_size and found["digest"] == "sha256:" + expected
     else:
-        command = [GH, "release", "upload", TAG, str(path), "--repo", REPO]
+        command = [GH, "api", "https://uploads.github.com/" + API + f"/releases/{release_id}/assets?name=" + remote_name,
+                   "--method", "POST", "-H", "Content-Type: application/octet-stream", "--input", str(path)]
         result = subprocess.run(command, capture_output=True, timeout=300)
         if result.returncode:
             raise RuntimeError(result.stderr.decode(errors="replace")[:800])
         assets = api("GET", API + f"/releases/{release_id}/assets?per_page=100")
-        found = next(x for x in assets if x["name"] == path.name)
+        found = next(x for x in assets if x["name"] == remote_name)
     assert found["state"] == "uploaded" and found["digest"] == "sha256:" + expected
     result = subprocess.run([GH, "api", API + f"/releases/assets/{found['id']}",
                              "-H", "Accept: application/octet-stream"], capture_output=True, timeout=300)
@@ -204,7 +211,7 @@ def upload_asset(release_id, path):
     else:
         assert back == path.read_bytes()
     print(f"Release full readback PASS: {path.name}, {len(back)} bytes", flush=True)
-    return {"name": path.name, "asset_id": found["id"], "bytes": len(back), "sha256": expected,
+    return {"name": remote_name, "local_name": path.name, "asset_id": found["id"], "bytes": len(back), "sha256": expected,
             "url": found["browser_download_url"], "full_readback": True,
             "zip_members_verified": len(entries) if path.name == SNAPSHOT else (7 if path.name == PACKAGE else None)}
 
@@ -241,6 +248,7 @@ def finalize():
     if get.returncode == 0:
         release = json.loads(get.stdout)
         assert release["draft"], "Existing published release requires deliberate resume"
+        release = api("PATCH", API + f"/releases/{release['id']}", {"target_commitish": state["final_git"]["commit"], "body": readme.decode("utf8")})
     else:
         assert b"404" in get.stderr
         release = api("POST", API + "/releases", {
@@ -248,8 +256,12 @@ def finalize():
             "name": "PhysGaussian 最终实验总结与汇报资料（2026-10-15）",
             "body": readme.decode("utf8"), "draft": True, "make_latest": "false"})
     state["release_id"] = release["id"]
-    state["release_url"] = release["html_url"]
+    state["release_url"] = RELEASE_URL
     save(STATE, state)
+    for old in api("GET", API + f"/releases/{release['id']}/assets?per_page=100"):
+        if old["name"] == "PhysGaussian_._20261015.md":
+            assert old["digest"] == "sha256:" + digest(report_bytes) and old["size"] == len(report_bytes)
+            api("DELETE", API + f"/releases/assets/{old['id']}")
     items = [SOURCE / REPORT, SOURCE / PACKAGE, HERE / SNAPSHOT, HERE / "LOCAL_MANIFEST.json"]
     verified = []
     for path in items:
@@ -258,7 +270,7 @@ def finalize():
         save(STATE, state)
     receipt = {"status": "VERIFIED_GIT_AND_FULL_RELEASE_READBACK_BEFORE_CLEANUP",
                "time_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "private": True,
-               "repo": REPO, "release_id": release["id"], "release_url": release["html_url"],
+               "repo": REPO, "release_id": release["id"], "release_url": RELEASE_URL,
                "tag": TAG, "assets_commit": state["assets_git"]["commit"],
                "final_commit": state["final_git"]["commit"],
                "git_files_fully_readback": len(state["assets_git"]["files"]) + len(state["final_git"]["files"]),
@@ -276,7 +288,7 @@ def finalize():
     save(STATE, state)
     state["verification_asset"] = upload_asset(release["id"], HERE / "VERIFICATION.json")
     release = api("PATCH", API + f"/releases/{release['id']}", {"draft": False, "make_latest": "false"})
-    assert not release["draft"]
+    assert not release["draft"] and release["html_url"] == RELEASE_URL
     tag = api("GET", API + "/git/ref/tags/" + TAG)
     assert tag["object"]["sha"] == state["final_git"]["commit"]
     assert api("GET", API)["private"]
