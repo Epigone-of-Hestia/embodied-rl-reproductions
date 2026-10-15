@@ -1,0 +1,1577 @@
+{
+  "performance": [
+    {
+      "variant": "original",
+      "clock": "async",
+      "io": false,
+      "trials": 5,
+      "trial_means_ms": [
+        488.59334060000003,
+        490.65053639999996,
+        493.18036985,
+        500.63390565,
+        493.15911365
+      ],
+      "median_trial_mean_ms": 493.15911365,
+      "pooled_p95_ms": 508.035553,
+      "startup_median_ms": 4153.893292
+    },
+    {
+      "variant": "original",
+      "clock": "async",
+      "io": true,
+      "trials": 5,
+      "trial_means_ms": [
+        510.9211566,
+        509.69633734999996,
+        511.85528619999997,
+        514.10890225,
+        515.7542576
+      ],
+      "median_trial_mean_ms": 511.85528619999997,
+      "pooled_p95_ms": 527.444158,
+      "startup_median_ms": 4148.716231
+    },
+    {
+      "variant": "original",
+      "clock": "isolated",
+      "io": false,
+      "trials": 5,
+      "trial_means_ms": [
+        484.6863298,
+        496.87985260000005,
+        491.6437688,
+        491.81501245,
+        494.8185477500001
+      ],
+      "median_trial_mean_ms": 491.81501245,
+      "pooled_p95_ms": 507.241201,
+      "startup_median_ms": 4198.711962
+    },
+    {
+      "variant": "original",
+      "clock": "isolated",
+      "io": true,
+      "trials": 5,
+      "trial_means_ms": [
+        511.12404475000005,
+        518.9942647,
+        510.9964122,
+        515.7964840999999,
+        516.6520923
+      ],
+      "median_trial_mean_ms": 515.7964840999999,
+      "pooled_p95_ms": 530.513175,
+      "startup_median_ms": 4175.187456
+    },
+    {
+      "variant": "diagnostics-off",
+      "clock": "async",
+      "io": false,
+      "trials": 5,
+      "trial_means_ms": [
+        369.5581635,
+        373.39920205,
+        375.9862487499999,
+        376.97683105,
+        376.31705945000004
+      ],
+      "median_trial_mean_ms": 375.9862487499999,
+      "pooled_p95_ms": 387.598626,
+      "startup_median_ms": 4149.364929
+    },
+    {
+      "variant": "diagnostics-off",
+      "clock": "async",
+      "io": true,
+      "trials": 5,
+      "trial_means_ms": [
+        390.37932120000005,
+        394.41429514999993,
+        396.6480406500001,
+        395.99464345000007,
+        395.9757982
+      ],
+      "median_trial_mean_ms": 395.9757982,
+      "pooled_p95_ms": 407.449221,
+      "startup_median_ms": 4167.399938
+    },
+    {
+      "variant": "diagnostics-off",
+      "clock": "isolated",
+      "io": false,
+      "trials": 5,
+      "trial_means_ms": [
+        369.7850572,
+        373.19597135,
+        377.650515,
+        378.0505555,
+        377.6281317500001
+      ],
+      "median_trial_mean_ms": 377.6281317500001,
+      "pooled_p95_ms": 388.782218,
+      "startup_median_ms": 4147.987739
+    },
+    {
+      "variant": "diagnostics-off",
+      "clock": "isolated",
+      "io": true,
+      "trials": 5,
+      "trial_means_ms": [
+        396.41203559999997,
+        391.21197359999985,
+        396.87516485000003,
+        397.11777300000006,
+        396.0468177000001
+      ],
+      "median_trial_mean_ms": 396.41203559999997,
+      "pooled_p95_ms": 408.252807,
+      "startup_median_ms": 4127.124103
+    }
+  ],
+  "paired_speedups": [
+    {
+      "clock": "async",
+      "io": false,
+      "paired_original_over_off": [
+        1.3221013330422615,
+        1.3140106719732612,
+        1.311697891850094,
+        1.3280230094130079,
+        1.3104883269729215
+      ],
+      "median_paired_speedup": 1.3140106719732612
+    },
+    {
+      "clock": "async",
+      "io": true,
+      "paired_original_over_off": [
+        1.308781302835054,
+        1.2922866732204954,
+        1.2904520727272621,
+        1.2982723649263543,
+        1.3024893439055638
+      ],
+      "median_paired_speedup": 1.2982723649263543
+    },
+    {
+      "clock": "isolated",
+      "io": false,
+      "paired_original_over_off": [
+        1.3107244880851288,
+        1.3314180504215674,
+        1.3018485326307578,
+        1.3009239248426392,
+        1.310332854326603
+      ],
+      "median_paired_speedup": 1.310332854326603
+    },
+    {
+      "clock": "isolated",
+      "io": true,
+      "paired_original_over_off": [
+        1.2893756971237633,
+        1.326631851075839,
+        1.2875494801825969,
+        1.2988501627702265,
+        1.3045227715763563
+      ],
+      "median_paired_speedup": 1.2988501627702265
+    }
+  ],
+  "quality": {
+    "formal": {
+      "comparisons": 39,
+      "particle_x": {
+        "max_abs": 9.5367431640625e-06,
+        "rmse": 8.0300721497333e-07
+      },
+      "particle_v": {
+        "max_abs": 4.576146602630615e-05,
+        "rmse": 4.414369994694959e-06
+      },
+      "particle_F": {
+        "max_abs": 5.0187110900878906e-05,
+        "rmse": 2.8892108351190334e-06
+      },
+      "image": {
+        "min_psnr_db": 80.53840798661292,
+        "max_mae": 5.08318120749512e-06
+      },
+      "particle_C": {
+        "max_relative_l2": 0.002788335470008268,
+        "gate": "REVIEW_NOT_DECLARED_EQUIVALENT"
+      },
+      "particle_stress": {
+        "max_relative_l2": 0.005669637521913118,
+        "gate": "REVIEW_NOT_DECLARED_EQUIVALENT"
+      }
+    },
+    "long_trace": {
+      "comparisons": 1,
+      "particle_x": {
+        "max_abs": 2.3365020751953125e-05,
+        "rmse": 2.0360038581302134e-06
+      },
+      "particle_v": {
+        "max_abs": 3.438920248299837e-05,
+        "rmse": 5.873873756819202e-06
+      },
+      "particle_F": {
+        "max_abs": 0.0002493858337402344,
+        "rmse": 8.514784095170907e-06
+      },
+      "image": {
+        "min_psnr_db": 75.94064861778837,
+        "max_mae": 1.3110116939545454e-05
+      },
+      "particle_C": {
+        "max_relative_l2": 0.005877021501680383,
+        "gate": "REVIEW_NOT_DECLARED_EQUIVALENT"
+      },
+      "particle_stress": {
+        "max_relative_l2": 0.04584389875339054,
+        "gate": "REVIEW_NOT_DECLARED_EQUIVALENT"
+      }
+    }
+  },
+  "traces": [
+    {
+      "campaign": "pilot",
+      "run": "diagnostics-off_async_io_00",
+      "label": "startup",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 19.886049000000007,
+      "gpu_busy_union_ms": 19.88604899999802,
+      "gpu_overlap_ms": 1.9863364286720754e-12,
+      "annotated_frame_wall_ms": null,
+      "gpu_activity_outside_frame_ms": null,
+      "stage_gpu_activities": {
+        "budget|frame=startup|phase=startup.framework_init": {
+          "count": 5,
+          "duration_sum_us": 7611.409999999999,
+          "transfer_bytes": 4294967304,
+          "duration_union_us": 7611.409999999916,
+          "pct_of_gpu_activity_sum": 38.275124435225905
+        },
+        "budget|frame=startup|phase=startup.model_load": {
+          "count": 8,
+          "duration_sum_us": 5365.553,
+          "transfer_bytes": 48127492,
+          "duration_union_us": 5365.553000000073,
+          "pct_of_gpu_activity_sum": 26.981493407765406
+        },
+        "budget|frame=startup|phase=startup.gaussian_preprocess": {
+          "count": 149,
+          "duration_sum_us": 4107.267,
+          "transfer_bytes": 84,
+          "duration_union_us": 4107.267000000225,
+          "pct_of_gpu_activity_sum": 20.654012267595228
+        },
+        "budget|frame=startup|phase=startup.particle_volume_cov": {
+          "count": 20,
+          "duration_sum_us": 280.498,
+          "transfer_bytes": 10112188,
+          "duration_union_us": 280.497999999905,
+          "pct_of_gpu_activity_sum": 1.4105265455194238
+        },
+        "budget|frame=startup|phase=startup.solver_material_bc": {
+          "count": 63,
+          "duration_sum_us": 2477.1589999999997,
+          "transfer_bytes": 16469088,
+          "duration_union_us": 2477.1589999983553,
+          "pct_of_gpu_activity_sum": 12.456768058853717
+        },
+        "budget|frame=startup|phase=startup.camera_basis": {
+          "count": 18,
+          "duration_sum_us": 44.16199999999999,
+          "transfer_bytes": 108,
+          "duration_union_us": 44.161999999545515,
+          "pct_of_gpu_activity_sum": 0.22207528504028115
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memset": 7415.237999999999,
+        "kernel": 4893.357000000006,
+        "gpu_memcpy": 7577.454
+      },
+      "top_kernels_us": [
+        [
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+          1105.1499999999999
+        ],
+        [
+          "_Z16gemmSN_NN_kernelIfLi128ELi2ELi4ELi8ELi3ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E",
+          900.051
+        ],
+        [
+          "_Z16gemmSN_TN_kernelIfLi128ELi16ELi2ELi4ELi4ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E",
+          756.491
+        ],
+        [
+          "_ZN2at6native40_GLOBAL__N__0f1a8107_8_Shape_cu_49f7391c19CatArrayBatchedCopyIfjLi3ELi128ELi1EEEvPT_NS1_25CatArrInputTensorMetadataIS3_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS6_Lj4EEEiS6_",
+          297.681
+        ],
+        [
+          "volta_sgemm_32x128_tn",
+          286.28999999999996
+        ],
+        [
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          280.047
+        ],
+        [
+          "_Z13memset_kernelPiim",
+          255.08300000000006
+        ],
+        [
+          "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_16gpu_index_kernelIZNS0_17index_kernel_implINS0_10OpaqueTypeILi4EEEEEvRNS_18TensorIteratorBaseEN3c108ArrayRefIlEESA_EUlPcSB_lE_EEvS7_SA_SA_RKT_EUliE_EEviT1_",
+          225.42000000000002
+        ]
+      ]
+    },
+    {
+      "campaign": "pilot",
+      "run": "diagnostics-off_async_io_00",
+      "label": "frame_0001",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 362.3872589999999,
+      "gpu_busy_union_ms": 362.38725900000003,
+      "gpu_overlap_ms": -1.1641532182693482e-13,
+      "annotated_frame_wall_ms": 394.857197,
+      "gpu_activity_outside_frame_ms": 0.0,
+      "stage_gpu_activities": {
+        "budget|frame=1|phase=camera": {
+          "count": 20,
+          "duration_sum_us": 887.8599999999999,
+          "transfer_bytes": 7680194,
+          "duration_union_us": 887.8599999999997,
+          "pct_of_gpu_activity_sum": 0.24500309487977892
+        },
+        "budget|frame=1|phase=mpm": {
+          "count": 3200,
+          "duration_sum_us": 354213.0289999999,
+          "transfer_bytes": 0,
+          "duration_union_us": 354213.02900000004,
+          "pct_of_gpu_activity_sum": 97.7443384674846
+        },
+        "budget|frame=1|phase=derived_state_export": {
+          "count": 2,
+          "duration_sum_us": 88.96600000000001,
+          "transfer_bytes": 0,
+          "duration_union_us": 88.9659999999567,
+          "pct_of_gpu_activity_sum": 0.02454998010843423
+        },
+        "budget|frame=1|phase=geometry_transform": {
+          "count": 24,
+          "duration_sum_us": 676.2,
+          "transfer_bytes": 12,
+          "duration_union_us": 676.2000000000698,
+          "pct_of_gpu_activity_sum": 0.1865959641809593
+        },
+        "budget|frame=1|phase=sh_colors": {
+          "count": 89,
+          "duration_sum_us": 1139.809,
+          "transfer_bytes": 2058636,
+          "duration_union_us": 1139.8089999999502,
+          "pct_of_gpu_activity_sum": 0.3145278901761831
+        },
+        "budget|frame=1|phase=rasterizer": {
+          "count": 28,
+          "duration_sum_us": 1154.658,
+          "transfer_bytes": 1334844,
+          "duration_union_us": 1154.6579999999958,
+          "pct_of_gpu_activity_sum": 0.31862544041593915
+        },
+        "budget|frame=1|phase=image_d2h": {
+          "count": 1,
+          "duration_sum_us": 4226.737,
+          "transfer_bytes": 7680000,
+          "duration_union_us": 4226.737000000023,
+          "pct_of_gpu_activity_sum": 1.1663591627541192
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memcpy": 5045.762,
+        "kernel": 357320.5349999999,
+        "gpu_memset": 20.962
+      },
+      "top_kernels_us": [
+        [
+          "p2g_apic_with_stress_cuda_kernel_forward",
+          265702.7399999999
+        ],
+        [
+          "g2p_cuda_kernel_forward",
+          50210.40800000001
+        ],
+        [
+          "compute_stress_from_F_trial_cuda_kernel_forward",
+          27565.823999999975
+        ],
+        [
+          "zero_grid_cuda_kernel_forward",
+          3344.4600000000055
+        ],
+        [
+          "add_damping_via_grid_cuda_kernel_forward",
+          2419.5729999999985
+        ],
+        [
+          "grid_normalization_and_gravity_cuda_kernel_forward",
+          1993.0539999999955
+        ],
+        [
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward",
+          1700.2730000000001
+        ],
+        [
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward",
+          1276.6969999999997
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "original_async_io_00",
+      "label": "startup",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 24.494284,
+      "gpu_busy_union_ms": 24.494283999998704,
+      "gpu_overlap_ms": 1.2951204553246497e-12,
+      "annotated_frame_wall_ms": null,
+      "gpu_activity_outside_frame_ms": null,
+      "stage_gpu_activities": {
+        "budget|frame=startup|phase=startup.framework_init": {
+          "count": 5,
+          "duration_sum_us": 7615.045999999999,
+          "transfer_bytes": 4294967304,
+          "duration_union_us": 7615.045999999973,
+          "pct_of_gpu_activity_sum": 31.089073679393938
+        },
+        "budget|frame=startup|phase=startup.model_load": {
+          "count": 8,
+          "duration_sum_us": 9637.624,
+          "transfer_bytes": 48127492,
+          "duration_union_us": 9637.624000000069,
+          "pct_of_gpu_activity_sum": 39.34642057714363
+        },
+        "budget|frame=startup|phase=startup.gaussian_preprocess": {
+          "count": 149,
+          "duration_sum_us": 4092.7990000000013,
+          "transfer_bytes": 84,
+          "duration_union_us": 4092.7989999984857,
+          "pct_of_gpu_activity_sum": 16.70920039957078
+        },
+        "budget|frame=startup|phase=startup.particle_volume_cov": {
+          "count": 20,
+          "duration_sum_us": 282.957,
+          "transfer_bytes": 10112188,
+          "duration_union_us": 282.95699999993667,
+          "pct_of_gpu_activity_sum": 1.155196044922154
+        },
+        "budget|frame=startup|phase=startup.solver_material_bc": {
+          "count": 63,
+          "duration_sum_us": 2819.0090000000005,
+          "transfer_bytes": 16469088,
+          "duration_union_us": 2819.0089999998454,
+          "pct_of_gpu_activity_sum": 11.508844267503392
+        },
+        "budget|frame=startup|phase=startup.camera_basis": {
+          "count": 18,
+          "duration_sum_us": 46.849000000000004,
+          "transfer_bytes": 108,
+          "duration_union_us": 46.84900000039488,
+          "pct_of_gpu_activity_sum": 0.19126503146611676
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memset": 7417.563,
+        "kernel": 4888.492000000002,
+        "gpu_memcpy": 12188.228999999998
+      },
+      "top_kernels_us": [
+        [
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+          1100.1630000000002
+        ],
+        [
+          "_Z16gemmSN_NN_kernelIfLi128ELi2ELi4ELi8ELi3ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E",
+          899.954
+        ],
+        [
+          "_Z16gemmSN_TN_kernelIfLi128ELi16ELi2ELi4ELi4ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E",
+          756.362
+        ],
+        [
+          "_ZN2at6native40_GLOBAL__N__0f1a8107_8_Shape_cu_49f7391c19CatArrayBatchedCopyIfjLi3ELi128ELi1EEEvPT_NS1_25CatArrInputTensorMetadataIS3_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS6_Lj4EEEiS6_",
+          292.176
+        ],
+        [
+          "volta_sgemm_32x128_tn",
+          285.743
+        ],
+        [
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          278.221
+        ],
+        [
+          "_Z13memset_kernelPiim",
+          259.31399999999996
+        ],
+        [
+          "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_16gpu_index_kernelIZNS0_17index_kernel_implINS0_10OpaqueTypeILi4EEEEEvRNS_18TensorIteratorBaseEN3c108ArrayRefIlEESA_EUlPcSB_lE_EEvS7_SA_SA_RKT_EUliE_EEviT1_",
+          224.78
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "original_async_io_00",
+      "label": "frame_0005",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 338.590394000002,
+      "gpu_busy_union_ms": 338.59039400000387,
+      "gpu_overlap_ms": -1.862645149230957e-12,
+      "annotated_frame_wall_ms": 521.1478020000001,
+      "gpu_activity_outside_frame_ms": 0.0,
+      "stage_gpu_activities": {
+        "budget|frame=5|phase=camera": {
+          "count": 20,
+          "duration_sum_us": 1522.7710000000002,
+          "transfer_bytes": 7680194,
+          "duration_union_us": 1522.7709999999993,
+          "pct_of_gpu_activity_sum": 0.4497383939368319
+        },
+        "budget|frame=5|phase=mpm": {
+          "count": 3200,
+          "duration_sum_us": 332791.03300000215,
+          "transfer_bytes": 0,
+          "duration_union_us": 332791.033000004,
+          "pct_of_gpu_activity_sum": 98.28720450941091
+        },
+        "budget|frame=5|phase=derived_state_export": {
+          "count": 2,
+          "duration_sum_us": 88.709,
+          "transfer_bytes": 0,
+          "duration_union_us": 88.70899999997346,
+          "pct_of_gpu_activity_sum": 0.026199502871897627
+        },
+        "budget|frame=5|phase=geometry_transform": {
+          "count": 24,
+          "duration_sum_us": 676.0390000000001,
+          "transfer_bytes": 12,
+          "duration_union_us": 676.0389999998733,
+          "pct_of_gpu_activity_sum": 0.19966278192759243
+        },
+        "budget|frame=5|phase=sh_colors": {
+          "count": 89,
+          "duration_sum_us": 1137.2769999999996,
+          "transfer_bytes": 2058636,
+          "duration_union_us": 1137.2769999999437,
+          "pct_of_gpu_activity_sum": 0.33588578416669224
+        },
+        "budget|frame=5|phase=rasterizer": {
+          "count": 28,
+          "duration_sum_us": 1236.198,
+          "transfer_bytes": 1334844,
+          "duration_union_us": 1236.198000000033,
+          "pct_of_gpu_activity_sum": 0.3651013206239964
+        },
+        "budget|frame=5|phase=image_d2h": {
+          "count": 1,
+          "duration_sum_us": 1138.367,
+          "transfer_bytes": 7680000,
+          "duration_union_us": 1138.3670000000275,
+          "pct_of_gpu_activity_sum": 0.3362077070621186
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memcpy": 2590.959,
+        "kernel": 335977.67400000204,
+        "gpu_memset": 21.761
+      },
+      "top_kernels_us": [
+        [
+          "p2g_apic_with_stress_cuda_kernel_forward",
+          243555.33100000003
+        ],
+        [
+          "g2p_cuda_kernel_forward",
+          50848.03100000003
+        ],
+        [
+          "compute_stress_from_F_trial_cuda_kernel_forward",
+          27905.871000000014
+        ],
+        [
+          "zero_grid_cuda_kernel_forward",
+          3149.847000000004
+        ],
+        [
+          "add_damping_via_grid_cuda_kernel_forward",
+          2443.688999999998
+        ],
+        [
+          "grid_normalization_and_gravity_cuda_kernel_forward",
+          1865.9780000000005
+        ],
+        [
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward",
+          1726.8500000000015
+        ],
+        [
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward",
+          1295.4360000000013
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "original_async_io_00",
+      "label": "frame_0064",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 369.9871830000036,
+      "gpu_busy_union_ms": 369.9871830000058,
+      "gpu_overlap_ms": -2.270098775625229e-12,
+      "annotated_frame_wall_ms": 554.925563,
+      "gpu_activity_outside_frame_ms": 0.0,
+      "stage_gpu_activities": {
+        "budget|frame=64|phase=camera": {
+          "count": 20,
+          "duration_sum_us": 1712.322,
+          "transfer_bytes": 7680194,
+          "duration_union_us": 1712.322000000001,
+          "pct_of_gpu_activity_sum": 0.46280576157147135
+        },
+        "budget|frame=64|phase=mpm": {
+          "count": 3200,
+          "duration_sum_us": 364261.32800000376,
+          "transfer_bytes": 0,
+          "duration_union_us": 364261.32800000615,
+          "pct_of_gpu_activity_sum": 98.45241801254512
+        },
+        "budget|frame=64|phase=derived_state_export": {
+          "count": 2,
+          "duration_sum_us": 89.445,
+          "transfer_bytes": 0,
+          "duration_union_us": 89.44499999994878,
+          "pct_of_gpu_activity_sum": 0.024175161764995283
+        },
+        "budget|frame=64|phase=geometry_transform": {
+          "count": 24,
+          "duration_sum_us": 676.677,
+          "transfer_bytes": 12,
+          "duration_union_us": 676.6769999999087,
+          "pct_of_gpu_activity_sum": 0.18289201115380083
+        },
+        "budget|frame=64|phase=sh_colors": {
+          "count": 89,
+          "duration_sum_us": 1139.4539999999997,
+          "transfer_bytes": 2058636,
+          "duration_union_us": 1139.4539999999106,
+          "pct_of_gpu_activity_sum": 0.30797120882968226
+        },
+        "budget|frame=64|phase=rasterizer": {
+          "count": 28,
+          "duration_sum_us": 1198.4660000000001,
+          "transfer_bytes": 1334844,
+          "duration_union_us": 1198.4659999998985,
+          "pct_of_gpu_activity_sum": 0.3239209505265453
+        },
+        "budget|frame=64|phase=image_d2h": {
+          "count": 1,
+          "duration_sum_us": 909.491,
+          "transfer_bytes": 7680000,
+          "duration_union_us": 909.4910000000382,
+          "pct_of_gpu_activity_sum": 0.24581689360844458
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memcpy": 2552.687,
+        "kernel": 367409.0860000036,
+        "gpu_memset": 25.409999999999997
+      },
+      "top_kernels_us": [
+        [
+          "p2g_apic_with_stress_cuda_kernel_forward",
+          274241.286
+        ],
+        [
+          "g2p_cuda_kernel_forward",
+          51387.73899999998
+        ],
+        [
+          "compute_stress_from_F_trial_cuda_kernel_forward",
+          28089.710000000025
+        ],
+        [
+          "zero_grid_cuda_kernel_forward",
+          3159.332000000001
+        ],
+        [
+          "add_damping_via_grid_cuda_kernel_forward",
+          2454.792999999995
+        ],
+        [
+          "grid_normalization_and_gravity_cuda_kernel_forward",
+          1881.8220000000024
+        ],
+        [
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward",
+          1738.8559999999986
+        ],
+        [
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward",
+          1307.79
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "original_async_io_00",
+      "label": "frame_0124",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 365.1338950000036,
+      "gpu_busy_union_ms": 365.1338950000052,
+      "gpu_overlap_ms": -1.6298145055770874e-12,
+      "annotated_frame_wall_ms": 549.4946269999999,
+      "gpu_activity_outside_frame_ms": 0.0,
+      "stage_gpu_activities": {
+        "budget|frame=124|phase=camera": {
+          "count": 20,
+          "duration_sum_us": 1647.5169999999991,
+          "transfer_bytes": 7680194,
+          "duration_union_us": 1647.5169999999994,
+          "pct_of_gpu_activity_sum": 0.4512090010159103
+        },
+        "budget|frame=124|phase=mpm": {
+          "count": 3200,
+          "duration_sum_us": 359542.9210000035,
+          "transfer_bytes": 0,
+          "duration_union_us": 359542.92100000504,
+          "pct_of_gpu_activity_sum": 98.46878800446615
+        },
+        "budget|frame=124|phase=derived_state_export": {
+          "count": 2,
+          "duration_sum_us": 88.901,
+          "transfer_bytes": 0,
+          "duration_union_us": 88.90100000001257,
+          "pct_of_gpu_activity_sum": 0.024347506823489812
+        },
+        "budget|frame=124|phase=geometry_transform": {
+          "count": 24,
+          "duration_sum_us": 677.667,
+          "transfer_bytes": 12,
+          "duration_union_us": 677.6670000000158,
+          "pct_of_gpu_activity_sum": 0.18559410925134556
+        },
+        "budget|frame=124|phase=sh_colors": {
+          "count": 89,
+          "duration_sum_us": 1144.68,
+          "transfer_bytes": 2058636,
+          "duration_union_us": 1144.679999999993,
+          "pct_of_gpu_activity_sum": 0.313495957421315
+        },
+        "budget|frame=124|phase=rasterizer": {
+          "count": 28,
+          "duration_sum_us": 1157.504,
+          "transfer_bytes": 1328700,
+          "duration_union_us": 1157.50400000019,
+          "pct_of_gpu_activity_sum": 0.31700809370217153
+        },
+        "budget|frame=124|phase=image_d2h": {
+          "count": 1,
+          "duration_sum_us": 874.705,
+          "transfer_bytes": 7680000,
+          "duration_union_us": 874.7049999999581,
+          "pct_of_gpu_activity_sum": 0.2395573273196101
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memcpy": 2453.6719999999996,
+        "kernel": 362656.47800000355,
+        "gpu_memset": 23.744999999999997
+      },
+      "top_kernels_us": [
+        [
+          "p2g_apic_with_stress_cuda_kernel_forward",
+          269646.32099999976
+        ],
+        [
+          "g2p_cuda_kernel_forward",
+          51387.99800000001
+        ],
+        [
+          "compute_stress_from_F_trial_cuda_kernel_forward",
+          28019.390999999996
+        ],
+        [
+          "zero_grid_cuda_kernel_forward",
+          3151.9500000000007
+        ],
+        [
+          "add_damping_via_grid_cuda_kernel_forward",
+          2447.852999999997
+        ],
+        [
+          "grid_normalization_and_gravity_cuda_kernel_forward",
+          1869.0970000000027
+        ],
+        [
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward",
+          1727.594
+        ],
+        [
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward",
+          1292.7170000000003
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "diagnostics-off_async_io_00",
+      "label": "startup",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 19.793405000000007,
+      "gpu_busy_union_ms": 19.793404999996536,
+      "gpu_overlap_ms": 3.470631781965494e-12,
+      "annotated_frame_wall_ms": null,
+      "gpu_activity_outside_frame_ms": null,
+      "stage_gpu_activities": {
+        "budget|frame=startup|phase=startup.framework_init": {
+          "count": 5,
+          "duration_sum_us": 7612.164,
+          "transfer_bytes": 4294967304,
+          "duration_union_us": 7612.163999999873,
+          "pct_of_gpu_activity_sum": 38.458082376427896
+        },
+        "budget|frame=startup|phase=startup.model_load": {
+          "count": 8,
+          "duration_sum_us": 5618.5199999999995,
+          "transfer_bytes": 48127492,
+          "duration_union_us": 5618.519999999786,
+          "pct_of_gpu_activity_sum": 28.385818407696895
+        },
+        "budget|frame=startup|phase=startup.gaussian_preprocess": {
+          "count": 149,
+          "duration_sum_us": 4092.698999999999,
+          "transfer_bytes": 84,
+          "duration_union_us": 4092.6989999997895,
+          "pct_of_gpu_activity_sum": 20.677084109580935
+        },
+        "budget|frame=startup|phase=startup.particle_volume_cov": {
+          "count": 20,
+          "duration_sum_us": 277.582,
+          "transfer_bytes": 10112188,
+          "duration_union_us": 277.581999999471,
+          "pct_of_gpu_activity_sum": 1.402396404256872
+        },
+        "budget|frame=startup|phase=startup.solver_material_bc": {
+          "count": 63,
+          "duration_sum_us": 2148.5960000000005,
+          "transfer_bytes": 16469088,
+          "duration_union_us": 2148.595999998506,
+          "pct_of_gpu_activity_sum": 10.855110578498241
+        },
+        "budget|frame=startup|phase=startup.camera_basis": {
+          "count": 18,
+          "duration_sum_us": 43.843999999999994,
+          "transfer_bytes": 108,
+          "duration_union_us": 43.843999999109656,
+          "pct_of_gpu_activity_sum": 0.22150812353912822
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memset": 7417.753,
+        "kernel": 4874.599000000003,
+        "gpu_memcpy": 7501.0530000000035
+      },
+      "top_kernels_us": [
+        [
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+          1102.013
+        ],
+        [
+          "_Z16gemmSN_NN_kernelIfLi128ELi2ELi4ELi8ELi3ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E",
+          898.514
+        ],
+        [
+          "_Z16gemmSN_TN_kernelIfLi128ELi16ELi2ELi4ELi4ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E",
+          755.402
+        ],
+        [
+          "_ZN2at6native40_GLOBAL__N__0f1a8107_8_Shape_cu_49f7391c19CatArrayBatchedCopyIfjLi3ELi128ELi1EEEvPT_NS1_25CatArrInputTensorMetadataIS3_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS6_Lj4EEEiS6_",
+          292.72
+        ],
+        [
+          "volta_sgemm_32x128_tn",
+          283.823
+        ],
+        [
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          279.6309999999999
+        ],
+        [
+          "_Z13memset_kernelPiim",
+          254.732
+        ],
+        [
+          "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_16gpu_index_kernelIZNS0_17index_kernel_implINS0_10OpaqueTypeILi4EEEEEvRNS_18TensorIteratorBaseEN3c108ArrayRefIlEESA_EUlPcSB_lE_EEvS7_SA_SA_RKT_EUliE_EEviT1_",
+          223.659
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "diagnostics-off_async_io_00",
+      "label": "frame_0005",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 354.21963500000095,
+      "gpu_busy_union_ms": 354.2196350000009,
+      "gpu_overlap_ms": 5.820766091346741e-14,
+      "annotated_frame_wall_ms": 383.026301,
+      "gpu_activity_outside_frame_ms": 0.0,
+      "stage_gpu_activities": {
+        "budget|frame=5|phase=camera": {
+          "count": 20,
+          "duration_sum_us": 865.6170000000004,
+          "transfer_bytes": 7680194,
+          "duration_union_us": 865.6169999999988,
+          "pct_of_gpu_activity_sum": 0.24437295803774348
+        },
+        "budget|frame=5|phase=mpm": {
+          "count": 3200,
+          "duration_sum_us": 348756.3210000009,
+          "transfer_bytes": 0,
+          "duration_union_us": 348756.32100000104,
+          "pct_of_gpu_activity_sum": 98.45764789408132
+        },
+        "budget|frame=5|phase=derived_state_export": {
+          "count": 2,
+          "duration_sum_us": 91.877,
+          "transfer_bytes": 0,
+          "duration_union_us": 91.87700000003679,
+          "pct_of_gpu_activity_sum": 0.02593786197086442
+        },
+        "budget|frame=5|phase=geometry_transform": {
+          "count": 24,
+          "duration_sum_us": 688.199,
+          "transfer_bytes": 12,
+          "duration_union_us": 688.1990000000224,
+          "pct_of_gpu_activity_sum": 0.19428595481444672
+        },
+        "budget|frame=5|phase=sh_colors": {
+          "count": 89,
+          "duration_sum_us": 1151.6800000000003,
+          "transfer_bytes": 2058636,
+          "duration_union_us": 1151.6799999998766,
+          "pct_of_gpu_activity_sum": 0.3251316093756342
+        },
+        "budget|frame=5|phase=rasterizer": {
+          "count": 28,
+          "duration_sum_us": 1235.558,
+          "transfer_bytes": 1334844,
+          "duration_union_us": 1235.5579999999609,
+          "pct_of_gpu_activity_sum": 0.34881126790162176
+        },
+        "budget|frame=5|phase=image_d2h": {
+          "count": 1,
+          "duration_sum_us": 1430.383,
+          "transfer_bytes": 7680000,
+          "duration_union_us": 1430.3829999999725,
+          "pct_of_gpu_activity_sum": 0.4038124538183764
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memcpy": 2226.9400000000005,
+        "kernel": 351969.6540000009,
+        "gpu_memset": 23.040999999999997
+      },
+      "top_kernels_us": [
+        [
+          "p2g_apic_with_stress_cuda_kernel_forward",
+          255937.95299999966
+        ],
+        [
+          "g2p_cuda_kernel_forward",
+          52966.50700000005
+        ],
+        [
+          "compute_stress_from_F_trial_cuda_kernel_forward",
+          28790.497
+        ],
+        [
+          "zero_grid_cuda_kernel_forward",
+          3400.3870000000043
+        ],
+        [
+          "add_damping_via_grid_cuda_kernel_forward",
+          2486.398999999995
+        ],
+        [
+          "grid_normalization_and_gravity_cuda_kernel_forward",
+          2076.3079999999973
+        ],
+        [
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward",
+          1773.3960000000004
+        ],
+        [
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward",
+          1324.874000000001
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "diagnostics-off_async_io_00",
+      "label": "frame_0064",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 384.1716979999997,
+      "gpu_busy_union_ms": 384.1716980000001,
+      "gpu_overlap_ms": -4.0745362639427186e-13,
+      "annotated_frame_wall_ms": 415.299897,
+      "gpu_activity_outside_frame_ms": 0.0,
+      "stage_gpu_activities": {
+        "budget|frame=64|phase=camera": {
+          "count": 20,
+          "duration_sum_us": 832.173,
+          "transfer_bytes": 7680194,
+          "duration_union_us": 832.172999999998,
+          "pct_of_gpu_activity_sum": 0.21661486370086552
+        },
+        "budget|frame=64|phase=mpm": {
+          "count": 3200,
+          "duration_sum_us": 378742.76099999977,
+          "transfer_bytes": 0,
+          "duration_union_us": 378742.76100000006,
+          "pct_of_gpu_activity_sum": 98.58684618667564
+        },
+        "budget|frame=64|phase=derived_state_export": {
+          "count": 2,
+          "duration_sum_us": 92.164,
+          "transfer_bytes": 0,
+          "duration_union_us": 92.16399999998976,
+          "pct_of_gpu_activity_sum": 0.023990314872179907
+        },
+        "budget|frame=64|phase=geometry_transform": {
+          "count": 24,
+          "duration_sum_us": 688.1970000000001,
+          "transfer_bytes": 12,
+          "duration_union_us": 688.197000000102,
+          "pct_of_gpu_activity_sum": 0.17913787079651056
+        },
+        "budget|frame=64|phase=sh_colors": {
+          "count": 89,
+          "duration_sum_us": 1152.6740000000007,
+          "transfer_bytes": 2058636,
+          "duration_union_us": 1152.6739999998827,
+          "pct_of_gpu_activity_sum": 0.3000413632760635
+        },
+        "budget|frame=64|phase=rasterizer": {
+          "count": 28,
+          "duration_sum_us": 1211.745,
+          "transfer_bytes": 1334844,
+          "duration_union_us": 1211.7450000000536,
+          "pct_of_gpu_activity_sum": 0.3154175610302248
+        },
+        "budget|frame=64|phase=image_d2h": {
+          "count": 1,
+          "duration_sum_us": 1451.984,
+          "transfer_bytes": 7680000,
+          "duration_union_us": 1451.9839999999967,
+          "pct_of_gpu_activity_sum": 0.37795183964853163
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memcpy": 2214.202,
+        "kernel": 381935.8629999997,
+        "gpu_memset": 21.633
+      },
+      "top_kernels_us": [
+        [
+          "p2g_apic_with_stress_cuda_kernel_forward",
+          285854.85299999977
+        ],
+        [
+          "g2p_cuda_kernel_forward",
+          53066.29100000001
+        ],
+        [
+          "compute_stress_from_F_trial_cuda_kernel_forward",
+          28740.781999999985
+        ],
+        [
+          "zero_grid_cuda_kernel_forward",
+          3414.490000000008
+        ],
+        [
+          "add_damping_via_grid_cuda_kernel_forward",
+          2486.695999999997
+        ],
+        [
+          "grid_normalization_and_gravity_cuda_kernel_forward",
+          2079.9289999999987
+        ],
+        [
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward",
+          1775.6850000000004
+        ],
+        [
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward",
+          1324.035000000003
+        ]
+      ]
+    },
+    {
+      "campaign": "trace",
+      "run": "diagnostics-off_async_io_00",
+      "label": "frame_0124",
+      "attributed_duration_pct": 100.0,
+      "gpu_activity_sum_ms": 382.4336609999985,
+      "gpu_busy_union_ms": 382.4336609999985,
+      "gpu_overlap_ms": 0.0,
+      "annotated_frame_wall_ms": 414.617476,
+      "gpu_activity_outside_frame_ms": 0.0,
+      "stage_gpu_activities": {
+        "budget|frame=124|phase=camera": {
+          "count": 20,
+          "duration_sum_us": 839.9180000000001,
+          "transfer_bytes": 7680194,
+          "duration_union_us": 839.9179999999997,
+          "pct_of_gpu_activity_sum": 0.21962449586779534
+        },
+        "budget|frame=124|phase=mpm": {
+          "count": 3200,
+          "duration_sum_us": 377013.4869999986,
+          "transfer_bytes": 0,
+          "duration_union_us": 377013.48699999857,
+          "pct_of_gpu_activity_sum": 98.58271523855221
+        },
+        "budget|frame=124|phase=derived_state_export": {
+          "count": 2,
+          "duration_sum_us": 92.709,
+          "transfer_bytes": 0,
+          "duration_union_us": 92.70900000003166,
+          "pct_of_gpu_activity_sum": 0.024241851451460066
+        },
+        "budget|frame=124|phase=geometry_transform": {
+          "count": 24,
+          "duration_sum_us": 689.9920000000001,
+          "transfer_bytes": 12,
+          "duration_union_us": 689.9919999997946,
+          "pct_of_gpu_activity_sum": 0.18042135679055793
+        },
+        "budget|frame=124|phase=sh_colors": {
+          "count": 89,
+          "duration_sum_us": 1158.178,
+          "transfer_bytes": 2058636,
+          "duration_union_us": 1158.178000000189,
+          "pct_of_gpu_activity_sum": 0.3028441578525183
+        },
+        "budget|frame=124|phase=rasterizer": {
+          "count": 28,
+          "duration_sum_us": 1198.529,
+          "transfer_bytes": 1328700,
+          "duration_union_us": 1198.5289999999222,
+          "pct_of_gpu_activity_sum": 0.31339526883330615
+        },
+        "budget|frame=124|phase=image_d2h": {
+          "count": 1,
+          "duration_sum_us": 1440.848,
+          "transfer_bytes": 7680000,
+          "duration_union_us": 1440.8479999999981,
+          "pct_of_gpu_activity_sum": 0.37675763065218404
+        }
+      },
+      "collector": {
+        "backend": "CUPTI activity API, no Kineto",
+        "cupti_version": 18,
+        "external_kind": 5,
+        "dropped_records": 0,
+        "invalid_timestamps": 0,
+        "errors": []
+      },
+      "activity_kind_us": {
+        "gpu_memcpy": 2212.409,
+        "kernel": 380199.1699999985,
+        "gpu_memset": 22.081999999999997
+      },
+      "top_kernels_us": [
+        [
+          "p2g_apic_with_stress_cuda_kernel_forward",
+          283281.43800000026
+        ],
+        [
+          "g2p_cuda_kernel_forward",
+          53644.584
+        ],
+        [
+          "compute_stress_from_F_trial_cuda_kernel_forward",
+          28959.071999999996
+        ],
+        [
+          "zero_grid_cuda_kernel_forward",
+          3417.0870000000036
+        ],
+        [
+          "add_damping_via_grid_cuda_kernel_forward",
+          2504.114999999998
+        ],
+        [
+          "grid_normalization_and_gravity_cuda_kernel_forward",
+          2088.238999999997
+        ],
+        [
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward",
+          1785.627000000002
+        ],
+        [
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward",
+          1333.3249999999987
+        ]
+      ]
+    }
+  ],
+  "closure": [
+    {
+      "campaign": "pilot",
+      "processes": 8,
+      "frames": 24,
+      "max_outside_host_pct": 0.046645544861872466,
+      "max_stage_overlap_ms": 2.2737367544323206e-12
+    },
+    {
+      "campaign": "formal",
+      "processes": 40,
+      "frames": 1000,
+      "max_outside_host_pct": 0.06551064268603816,
+      "max_stage_overlap_ms": 9.322320693172514e-12
+    },
+    {
+      "campaign": "trace",
+      "processes": 2,
+      "frames": 250,
+      "max_outside_host_pct": 0.05522863760333347,
+      "max_stage_overlap_ms": 4.3428372009657323e-11
+    }
+  ],
+  "startup_stage_mean_ms_off_async_io": {
+    "startup.package_imports": 1978.4416154,
+    "startup.seed_driver_init": 284.6676068,
+    "startup.upstream_imports": 494.61827619999997,
+    "startup.framework_init": 403.3703194,
+    "startup.definitions": 0.035096,
+    "startup.cli_output_setup": 1.897093,
+    "startup.config_decode": 0.1707626,
+    "startup.model_load": 333.6144014,
+    "startup.gaussian_preprocess": 101.7229124,
+    "startup.particle_fill": 0.0239354,
+    "startup.particle_volume_cov": 280.0694694,
+    "startup.solver_material_bc": 285.69377180000004,
+    "startup.camera_basis": 2.8660226,
+    "startup.frame_setup": 0.0080314,
+    "startup.ready_wait": 0.1091512
+  },
+  "host_stage_off_async_io": {
+    "camera": 6.26929646,
+    "mpm": 246.2247816,
+    "simulation_output": 0.00561391,
+    "mpm_dependency_wait": 116.69924893,
+    "derived_state_export": 0.30436254,
+    "derived_dependency_wait": 0.04864739,
+    "geometry_transform": 0.98253063,
+    "sh_colors": 1.53722953,
+    "rasterizer": 0.62109942,
+    "image_d2h": 2.21793119,
+    "image_cpu_format": 6.38152567,
+    "png_write": 13.1580273,
+    "frame_drain": 0.09797865
+  },
+  "host_shares_off_async_io": {
+    "camera": 1.5884407682229145,
+    "mpm": 62.38554576827639,
+    "simulation_output": 0.0014223866378037418,
+    "mpm_dependency_wait": 29.567886253923653,
+    "derived_state_export": 0.07711580875789012,
+    "derived_dependency_wait": 0.012325704811802708,
+    "geometry_transform": 0.24894208124905662,
+    "sh_colors": 0.38948517926174914,
+    "rasterizer": 0.15736688257482817,
+    "image_d2h": 0.5619533779886302,
+    "image_cpu_format": 1.616876088467676,
+    "png_write": 3.333826550724334,
+    "frame_drain": 0.02482468057914174,
+    "OUTSIDE_STAGE": 0.03398846852403364
+  },
+  "host_stage_original_async_io": {
+    "camera": 6.29817441,
+    "mpm": 480.54865685,
+    "simulation_output": 0.00799825,
+    "mpm_dependency_wait": 0.09067104,
+    "derived_state_export": 0.40107036,
+    "derived_dependency_wait": 0.04013757,
+    "geometry_transform": 0.94993328,
+    "sh_colors": 1.36571744,
+    "rasterizer": 0.60999139,
+    "image_d2h": 2.19741956,
+    "image_cpu_format": 6.37647346,
+    "png_write": 13.34557444,
+    "frame_drain": 0.10197421
+  },
+  "isolation_slowdowns": [
+    {
+      "variant": "original",
+      "include_io": false,
+      "trial": "00",
+      "async_mean_ms": 488.59334060000003,
+      "isolated_mean_ms": 484.6863298,
+      "isolated_over_async": 0.9920035529031113,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": true,
+      "trial": "00",
+      "async_mean_ms": 510.9211566,
+      "isolated_mean_ms": 511.12404475000005,
+      "isolated_over_async": 1.0003971026593421,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": false,
+      "trial": "00",
+      "async_mean_ms": 369.5581635,
+      "isolated_mean_ms": 369.7850572,
+      "isolated_over_async": 1.0006139593774661,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": true,
+      "trial": "00",
+      "async_mean_ms": 390.37932120000005,
+      "isolated_mean_ms": 396.41203559999997,
+      "isolated_over_async": 1.015453468133137,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": true,
+      "trial": "01",
+      "async_mean_ms": 394.41429514999993,
+      "isolated_mean_ms": 391.21197359999985,
+      "isolated_over_async": 0.9918808177356193,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": false,
+      "trial": "01",
+      "async_mean_ms": 373.39920205,
+      "isolated_mean_ms": 373.19597135,
+      "isolated_over_async": 0.999455728081677,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": true,
+      "trial": "01",
+      "async_mean_ms": 509.69633734999996,
+      "isolated_mean_ms": 518.9942647,
+      "isolated_over_async": 1.0182420917488668,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": false,
+      "trial": "01",
+      "async_mean_ms": 490.65053639999996,
+      "isolated_mean_ms": 496.87985260000005,
+      "isolated_over_async": 1.0126960346272234,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": false,
+      "trial": "02",
+      "async_mean_ms": 493.18036985,
+      "isolated_mean_ms": 491.6437688,
+      "isolated_over_async": 0.9968843020851228,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": true,
+      "trial": "02",
+      "async_mean_ms": 511.85528619999997,
+      "isolated_mean_ms": 510.9964122,
+      "isolated_over_async": 0.9983220374524678,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": false,
+      "trial": "02",
+      "async_mean_ms": 375.9862487499999,
+      "isolated_mean_ms": 377.650515,
+      "isolated_over_async": 1.004426401911062,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": true,
+      "trial": "02",
+      "async_mean_ms": 396.6480406500001,
+      "isolated_mean_ms": 396.87516485000003,
+      "isolated_over_async": 1.0005726089044276,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": true,
+      "trial": "03",
+      "async_mean_ms": 395.99464345000007,
+      "isolated_mean_ms": 397.11777300000006,
+      "isolated_over_async": 1.0028362240969095,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": false,
+      "trial": "03",
+      "async_mean_ms": 376.97683105,
+      "isolated_mean_ms": 378.0505555,
+      "isolated_over_async": 1.0028482505065612,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": true,
+      "trial": "03",
+      "async_mean_ms": 514.10890225,
+      "isolated_mean_ms": 515.7964840999999,
+      "isolated_over_async": 1.0032825376931116,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": false,
+      "trial": "03",
+      "async_mean_ms": 500.63390565,
+      "isolated_mean_ms": 491.81501245,
+      "isolated_over_async": 0.9823845466707855,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": false,
+      "trial": "04",
+      "async_mean_ms": 493.15911365,
+      "isolated_mean_ms": 494.8185477500001,
+      "isolated_over_async": 1.0033649060801457,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "original",
+      "include_io": true,
+      "trial": "04",
+      "async_mean_ms": 515.7542576,
+      "isolated_mean_ms": 516.6520923,
+      "isolated_over_async": 1.001740818784857,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": false,
+      "trial": "04",
+      "async_mean_ms": 376.31705945000004,
+      "isolated_mean_ms": 377.6281317500001,
+      "isolated_over_async": 1.0034839565921252,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    },
+    {
+      "variant": "diagnostics-off",
+      "include_io": true,
+      "trial": "04",
+      "async_mean_ms": 395.9757982,
+      "isolated_mean_ms": 396.0468177000001,
+      "isolated_over_async": 1.0001793531330019,
+      "review": "Perturbation, not an algorithm speedup; profiler frames excluded"
+    }
+  ]
+}

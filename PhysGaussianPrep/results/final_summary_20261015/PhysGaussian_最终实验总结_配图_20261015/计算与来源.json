@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "source_report_sha256": {
+    "PhysGaussian_完整流程开销报告_20261015.md": "504854141e8fea7f89361d29e2a0bdbdc2ca5f81c3108519ff1b96a8efc11749",
+    "PhysGaussian_后续验证_20261015/报告.md": "dddd6a8cc5aeb666268cc1e42af732d6452d18225fdbd8887e216d9dc682011e",
+    "PhysGaussian_基线与优化报告_20261014.md": "520461264d065519038d8c4ebe156e67c2f2f76d7470fe257fabc09a52f8294c"
+  },
+  "summary_sha256": "b6dcf3123f34e74073ebc0da83b88142a58f7cd484014feb1f2242a0d77bc3ab",
+  "derived_sha256": "7e372f9fe4247c4628876a2bf9d37680ea4af31f1cb22a88152f6f5be50c7b9d",
+  "host_total_ms_A": 394.6824197300002,
+  "host_groups_ms_A": {
+    "MPM循环与提交": 246.2247816,
+    "MPM后继依赖等待": 116.69924893,
+    "相机配置": 6.26929646,
+    "导出与渲染准备": 3.49386951,
+    "图像回传与CPU输出": 21.75748416,
+    "其余控制": 0.23773906999982544
+  },
+  "host_groups_pct_A": {
+    "MPM循环与提交": 62.38554576827639,
+    "MPM后继依赖等待": 29.567886253923653,
+    "相机配置": 1.5884407682229134,
+    "导出与渲染准备": 0.8852356566553267,
+    "图像回传与CPU输出": 5.512656017180639,
+    "其余控制": 0.060235535740979104
+  },
+  "host_stage_details_A": {
+    "camera": {
+      "ms": 6.26929646,
+      "pct": 1.5884407682229145
+    },
+    "mpm": {
+      "ms": 246.2247816,
+      "pct": 62.38554576827639
+    },
+    "simulation_output": {
+      "ms": 0.00561391,
+      "pct": 0.0014223866378037418
+    },
+    "mpm_dependency_wait": {
+      "ms": 116.69924893,
+      "pct": 29.567886253923653
+    },
+    "derived_state_export": {
+      "ms": 0.30436254,
+      "pct": 0.07711580875789012
+    },
+    "derived_dependency_wait": {
+      "ms": 0.04864739,
+      "pct": 0.012325704811802708
+    },
+    "geometry_transform": {
+      "ms": 0.98253063,
+      "pct": 0.24894208124905662
+    },
+    "sh_colors": {
+      "ms": 1.53722953,
+      "pct": 0.38948517926174914
+    },
+    "rasterizer": {
+      "ms": 0.62109942,
+      "pct": 0.15736688257482817
+    },
+    "image_d2h": {
+      "ms": 2.21793119,
+      "pct": 0.5619533779886302
+    },
+    "image_cpu_format": {
+      "ms": 6.38152567,
+      "pct": 1.616876088467676
+    },
+    "png_write": {
+      "ms": 13.1580273,
+      "pct": 3.333826550724334
+    },
+    "frame_drain": {
+      "ms": 0.09797865,
+      "pct": 0.02482468057914174
+    }
+  },
+  "host_outside_ms_A": 0.13414650999982544,
+  "gpu_total_ms_A_frame65": 384.1716979999997,
+  "gpu_groups_ms_A_frame65": {
+    "P2G散射": 285.85485299999976,
+    "G2P回插": 53.066291000000014,
+    "本构与应力": 28.740781999999985,
+    "网格清零": 3.414490000000008,
+    "其余MPM活动": 7.666344999999978,
+    "光栅化阶段活动": 1.2117449999999999,
+    "其余设备活动": 4.2171919999999625
+  },
+  "gpu_groups_pct_A_frame65": {
+    "P2G散射": 74.40809786045196,
+    "G2P回插": 13.813170328856462,
+    "本构与应力": 7.481233560312922,
+    "网格清零": 0.8887926981024017,
+    "其余MPM活动": 1.995551738951885,
+    "光栅化阶段活动": 0.3154175610302247,
+    "其余设备活动": 1.0977362522941412
+  },
+  "hypothetical_no_new_overlap": {
+    "io_eliminated_host_speedup": 1.058342797932631,
+    "non_p2g_gpu_ms_same_profile": 98.31684499999994,
+    "mpm_speedup_2x_host_ms": 213.22040446500023,
+    "mpm_speedup_4x_host_ms": 122.48939683250023
+  },
+  "structural_conditional_estimates": {
+    "all_particles_active_neighbor_contributions_per_step": 4631931,
+    "all_particles_active_scalar_component_additions_per_step": 18527724,
+    "all_particles_active_scalar_component_additions_per_frame": 7411089600,
+    "one_FP32_mass_and_momentum_grid_bytes": 2000000,
+    "one_FP32_mass_and_momentum_grid_MiB": 1.9073486328125,
+    "meaning": "Logical components and storage capacity only; not measured atomic transactions, DRAM traffic, or FPGA device utilization."
+  },
+  "figures": {
+    "01_实验流程.png": {
+      "bytes": 137086,
+      "sha256": "d0363b6fd0231ed203dfe9d8b5d041e77c26516cf7230cfb43ef97fe72b9d5b9"
+    },
+    "02_主机与GPU开销.png": {
+      "bytes": 137704,
+      "sha256": "fd2ebad7882909a0a73304b1803e78dbc8e44ba2f1519cffd7edc21b417d0965"
+    },
+    "03_规模与负载.png": {
+      "bytes": 97707,
+      "sha256": "73bcf9965d9808a02761e0aba744ef565c7d0af9bf611bcda8570902ba3a77ed"
+    }
+  }
+}

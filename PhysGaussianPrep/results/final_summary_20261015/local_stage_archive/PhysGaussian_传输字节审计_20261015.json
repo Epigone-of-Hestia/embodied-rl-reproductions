@@ -1,0 +1,721 @@
+{
+  "policy": "Copies include gpu_memcpy only. GPU memset is device initialization, not transfer. Logical byte counts are not DRAM/PCIe hardware traffic counters.",
+  "legacy_field_correction": "Frozen pipeline analysis stage_gpu_activities.transfer_bytes includes memset bytes. Use this audit for byte counts; original raw evidence is preserved.",
+  "traces": [
+    {
+      "trace": "pilot/diagnostics-off_async_io_00/trace_frame_0001.json",
+      "copies": {
+        "duration_ms": 5.045762,
+        "by_activity_name": {
+          "memcpy_kind_1": {
+            "logical_bytes": 7680140,
+            "duration_us": 805.295,
+            "activities": 4
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 2058701,
+            "duration_us": 10.306,
+            "activities": 3
+          },
+          "memcpy_kind_2": {
+            "logical_bytes": 7680005,
+            "duration_us": 4230.161,
+            "activities": 3
+          }
+        },
+        "by_phase": {
+          "budget|frame=1|phase=camera": {
+            "logical_bytes": 7680194,
+            "duration_us": 809.999,
+            "activities": 6
+          },
+          "budget|frame=1|phase=geometry_transform": {
+            "logical_bytes": 12,
+            "duration_us": 1.025,
+            "activities": 1
+          },
+          "budget|frame=1|phase=sh_colors": {
+            "logical_bytes": 2058636,
+            "duration_us": 6.241,
+            "activities": 1
+          },
+          "budget|frame=1|phase=rasterizer": {
+            "logical_bytes": 4,
+            "duration_us": 1.76,
+            "activities": 1
+          },
+          "budget|frame=1|phase=image_d2h": {
+            "logical_bytes": 7680000,
+            "duration_us": 4226.737,
+            "activities": 1
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 0.020962,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 1334840,
+            "duration_us": 20.962,
+            "activities": 9
+          }
+        },
+        "by_phase": {
+          "budget|frame=1|phase=rasterizer": {
+            "logical_bytes": 1334840,
+            "duration_us": 20.962,
+            "activities": 9
+          }
+        }
+      }
+    },
+    {
+      "trace": "pilot/diagnostics-off_async_io_00/trace_startup.json",
+      "copies": {
+        "duration_ms": 7.5774539999999995,
+        "by_activity_name": {
+          "memcpy_kind_2": {
+            "logical_bytes": 5489772,
+            "duration_us": 1659.838,
+            "activities": 14
+          },
+          "memcpy_kind_1": {
+            "logical_bytes": 54303508,
+            "duration_us": 5850.189,
+            "activities": 17
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 10979416,
+            "duration_us": 67.427,
+            "activities": 6
+          }
+        },
+        "by_phase": {
+          "budget|frame=startup|phase=startup.framework_init": {
+            "logical_bytes": 8,
+            "duration_us": 1.76,
+            "activities": 1
+          },
+          "budget|frame=startup|phase=startup.model_load": {
+            "logical_bytes": 48127492,
+            "duration_us": 5229.898,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.gaussian_preprocess": {
+            "logical_bytes": 68,
+            "duration_us": 10.016,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.particle_volume_cov": {
+            "logical_bytes": 6175932,
+            "duration_us": 201.64400000000003,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.solver_material_bc": {
+            "logical_bytes": 16469088,
+            "duration_us": 2121.239,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.camera_basis": {
+            "logical_bytes": 108,
+            "duration_us": 12.896999999999998,
+            "activities": 8
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 7.4152379999999996,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 4298903568,
+            "duration_us": 7415.237999999999,
+            "activities": 6
+          }
+        },
+        "by_phase": {
+          "budget|frame=startup|phase=startup.framework_init": {
+            "logical_bytes": 4294967296,
+            "duration_us": 7400.869,
+            "activities": 1
+          },
+          "budget|frame=startup|phase=startup.gaussian_preprocess": {
+            "logical_bytes": 16,
+            "duration_us": 2.2720000000000002,
+            "activities": 2
+          },
+          "budget|frame=startup|phase=startup.particle_volume_cov": {
+            "logical_bytes": 3936256,
+            "duration_us": 12.097000000000001,
+            "activities": 3
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/diagnostics-off_async_io_00/trace_frame_0005.json",
+      "copies": {
+        "duration_ms": 2.2269400000000004,
+        "by_activity_name": {
+          "memcpy_kind_1": {
+            "logical_bytes": 7680140,
+            "duration_us": 782.8280000000001,
+            "activities": 4
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 2058701,
+            "duration_us": 10.624,
+            "activities": 3
+          },
+          "memcpy_kind_2": {
+            "logical_bytes": 7680005,
+            "duration_us": 1433.488,
+            "activities": 3
+          }
+        },
+        "by_phase": {
+          "budget|frame=5|phase=camera": {
+            "logical_bytes": 7680194,
+            "duration_us": 787.3730000000002,
+            "activities": 6
+          },
+          "budget|frame=5|phase=geometry_transform": {
+            "logical_bytes": 12,
+            "duration_us": 1.056,
+            "activities": 1
+          },
+          "budget|frame=5|phase=sh_colors": {
+            "logical_bytes": 2058636,
+            "duration_us": 6.464,
+            "activities": 1
+          },
+          "budget|frame=5|phase=rasterizer": {
+            "logical_bytes": 4,
+            "duration_us": 1.664,
+            "activities": 1
+          },
+          "budget|frame=5|phase=image_d2h": {
+            "logical_bytes": 7680000,
+            "duration_us": 1430.383,
+            "activities": 1
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 0.023040999999999996,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 1334840,
+            "duration_us": 23.040999999999997,
+            "activities": 9
+          }
+        },
+        "by_phase": {
+          "budget|frame=5|phase=rasterizer": {
+            "logical_bytes": 1334840,
+            "duration_us": 23.040999999999997,
+            "activities": 9
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/diagnostics-off_async_io_00/trace_frame_0064.json",
+      "copies": {
+        "duration_ms": 2.2142020000000002,
+        "by_activity_name": {
+          "memcpy_kind_1": {
+            "logical_bytes": 7680140,
+            "duration_us": 748.8410000000001,
+            "activities": 4
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 2058701,
+            "duration_us": 10.625,
+            "activities": 3
+          },
+          "memcpy_kind_2": {
+            "logical_bytes": 7680005,
+            "duration_us": 1454.7359999999999,
+            "activities": 3
+          }
+        },
+        "by_phase": {
+          "budget|frame=64|phase=camera": {
+            "logical_bytes": 7680194,
+            "duration_us": 753.3530000000002,
+            "activities": 6
+          },
+          "budget|frame=64|phase=geometry_transform": {
+            "logical_bytes": 12,
+            "duration_us": 1.056,
+            "activities": 1
+          },
+          "budget|frame=64|phase=sh_colors": {
+            "logical_bytes": 2058636,
+            "duration_us": 6.497,
+            "activities": 1
+          },
+          "budget|frame=64|phase=rasterizer": {
+            "logical_bytes": 4,
+            "duration_us": 1.312,
+            "activities": 1
+          },
+          "budget|frame=64|phase=image_d2h": {
+            "logical_bytes": 7680000,
+            "duration_us": 1451.984,
+            "activities": 1
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 0.021633,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 1334840,
+            "duration_us": 21.633,
+            "activities": 9
+          }
+        },
+        "by_phase": {
+          "budget|frame=64|phase=rasterizer": {
+            "logical_bytes": 1334840,
+            "duration_us": 21.633,
+            "activities": 9
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/diagnostics-off_async_io_00/trace_frame_0124.json",
+      "copies": {
+        "duration_ms": 2.212409,
+        "by_activity_name": {
+          "memcpy_kind_1": {
+            "logical_bytes": 7680140,
+            "duration_us": 758.1530000000001,
+            "activities": 4
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 2058701,
+            "duration_us": 10.656,
+            "activities": 3
+          },
+          "memcpy_kind_2": {
+            "logical_bytes": 7680005,
+            "duration_us": 1443.6,
+            "activities": 3
+          }
+        },
+        "by_phase": {
+          "budget|frame=124|phase=camera": {
+            "logical_bytes": 7680194,
+            "duration_us": 762.729,
+            "activities": 6
+          },
+          "budget|frame=124|phase=geometry_transform": {
+            "logical_bytes": 12,
+            "duration_us": 1.056,
+            "activities": 1
+          },
+          "budget|frame=124|phase=sh_colors": {
+            "logical_bytes": 2058636,
+            "duration_us": 6.432,
+            "activities": 1
+          },
+          "budget|frame=124|phase=rasterizer": {
+            "logical_bytes": 4,
+            "duration_us": 1.344,
+            "activities": 1
+          },
+          "budget|frame=124|phase=image_d2h": {
+            "logical_bytes": 7680000,
+            "duration_us": 1440.848,
+            "activities": 1
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 0.022081999999999997,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 1328696,
+            "duration_us": 22.081999999999997,
+            "activities": 9
+          }
+        },
+        "by_phase": {
+          "budget|frame=124|phase=rasterizer": {
+            "logical_bytes": 1328696,
+            "duration_us": 22.081999999999997,
+            "activities": 9
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/diagnostics-off_async_io_00/trace_startup.json",
+      "copies": {
+        "duration_ms": 7.501053000000003,
+        "by_activity_name": {
+          "memcpy_kind_2": {
+            "logical_bytes": 5489772,
+            "duration_us": 1309.3509999999999,
+            "activities": 14
+          },
+          "memcpy_kind_1": {
+            "logical_bytes": 54303508,
+            "duration_us": 6125.108000000001,
+            "activities": 17
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 10979416,
+            "duration_us": 66.59400000000001,
+            "activities": 6
+          }
+        },
+        "by_phase": {
+          "budget|frame=startup|phase=startup.framework_init": {
+            "logical_bytes": 8,
+            "duration_us": 1.76,
+            "activities": 1
+          },
+          "budget|frame=startup|phase=startup.model_load": {
+            "logical_bytes": 48127492,
+            "duration_us": 5483.28,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.gaussian_preprocess": {
+            "logical_bytes": 68,
+            "duration_us": 10.336999999999998,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.particle_volume_cov": {
+            "logical_bytes": 6175932,
+            "duration_us": 199.14499999999998,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.solver_material_bc": {
+            "logical_bytes": 16469088,
+            "duration_us": 1793.762,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.camera_basis": {
+            "logical_bytes": 108,
+            "duration_us": 12.769,
+            "activities": 8
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 7.417752999999999,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 4298903568,
+            "duration_us": 7417.753,
+            "activities": 6
+          }
+        },
+        "by_phase": {
+          "budget|frame=startup|phase=startup.framework_init": {
+            "logical_bytes": 4294967296,
+            "duration_us": 7403.449,
+            "activities": 1
+          },
+          "budget|frame=startup|phase=startup.gaussian_preprocess": {
+            "logical_bytes": 16,
+            "duration_us": 2.304,
+            "activities": 2
+          },
+          "budget|frame=startup|phase=startup.particle_volume_cov": {
+            "logical_bytes": 3936256,
+            "duration_us": 12.0,
+            "activities": 3
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/original_async_io_00/trace_frame_0005.json",
+      "copies": {
+        "duration_ms": 2.590959,
+        "by_activity_name": {
+          "memcpy_kind_1": {
+            "logical_bytes": 7680140,
+            "duration_us": 1439.375,
+            "activities": 4
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 2058701,
+            "duration_us": 10.208,
+            "activities": 3
+          },
+          "memcpy_kind_2": {
+            "logical_bytes": 7680005,
+            "duration_us": 1141.376,
+            "activities": 3
+          }
+        },
+        "by_phase": {
+          "budget|frame=5|phase=camera": {
+            "logical_bytes": 7680194,
+            "duration_us": 1443.791,
+            "activities": 6
+          },
+          "budget|frame=5|phase=geometry_transform": {
+            "logical_bytes": 12,
+            "duration_us": 1.056,
+            "activities": 1
+          },
+          "budget|frame=5|phase=sh_colors": {
+            "logical_bytes": 2058636,
+            "duration_us": 6.144,
+            "activities": 1
+          },
+          "budget|frame=5|phase=rasterizer": {
+            "logical_bytes": 4,
+            "duration_us": 1.601,
+            "activities": 1
+          },
+          "budget|frame=5|phase=image_d2h": {
+            "logical_bytes": 7680000,
+            "duration_us": 1138.367,
+            "activities": 1
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 0.021761,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 1334840,
+            "duration_us": 21.761,
+            "activities": 9
+          }
+        },
+        "by_phase": {
+          "budget|frame=5|phase=rasterizer": {
+            "logical_bytes": 1334840,
+            "duration_us": 21.761,
+            "activities": 9
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/original_async_io_00/trace_frame_0064.json",
+      "copies": {
+        "duration_ms": 2.5526869999999997,
+        "by_activity_name": {
+          "memcpy_kind_1": {
+            "logical_bytes": 7680140,
+            "duration_us": 1629.7869999999998,
+            "activities": 4
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 2058701,
+            "duration_us": 10.432,
+            "activities": 3
+          },
+          "memcpy_kind_2": {
+            "logical_bytes": 7680005,
+            "duration_us": 912.468,
+            "activities": 3
+          }
+        },
+        "by_phase": {
+          "budget|frame=64|phase=camera": {
+            "logical_bytes": 7680194,
+            "duration_us": 1634.5879999999997,
+            "activities": 6
+          },
+          "budget|frame=64|phase=geometry_transform": {
+            "logical_bytes": 12,
+            "duration_us": 1.024,
+            "activities": 1
+          },
+          "budget|frame=64|phase=sh_colors": {
+            "logical_bytes": 2058636,
+            "duration_us": 6.304,
+            "activities": 1
+          },
+          "budget|frame=64|phase=rasterizer": {
+            "logical_bytes": 4,
+            "duration_us": 1.28,
+            "activities": 1
+          },
+          "budget|frame=64|phase=image_d2h": {
+            "logical_bytes": 7680000,
+            "duration_us": 909.491,
+            "activities": 1
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 0.025409999999999995,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 1334840,
+            "duration_us": 25.409999999999997,
+            "activities": 9
+          }
+        },
+        "by_phase": {
+          "budget|frame=64|phase=rasterizer": {
+            "logical_bytes": 1334840,
+            "duration_us": 25.409999999999997,
+            "activities": 9
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/original_async_io_00/trace_frame_0124.json",
+      "copies": {
+        "duration_ms": 2.4536719999999996,
+        "by_activity_name": {
+          "memcpy_kind_1": {
+            "logical_bytes": 7680140,
+            "duration_us": 1565.7179999999998,
+            "activities": 4
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 2058701,
+            "duration_us": 10.305,
+            "activities": 3
+          },
+          "memcpy_kind_2": {
+            "logical_bytes": 7680005,
+            "duration_us": 877.649,
+            "activities": 3
+          }
+        },
+        "by_phase": {
+          "budget|frame=124|phase=camera": {
+            "logical_bytes": 7680194,
+            "duration_us": 1570.4539999999997,
+            "activities": 6
+          },
+          "budget|frame=124|phase=geometry_transform": {
+            "logical_bytes": 12,
+            "duration_us": 1.056,
+            "activities": 1
+          },
+          "budget|frame=124|phase=sh_colors": {
+            "logical_bytes": 2058636,
+            "duration_us": 6.177,
+            "activities": 1
+          },
+          "budget|frame=124|phase=rasterizer": {
+            "logical_bytes": 4,
+            "duration_us": 1.28,
+            "activities": 1
+          },
+          "budget|frame=124|phase=image_d2h": {
+            "logical_bytes": 7680000,
+            "duration_us": 874.705,
+            "activities": 1
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 0.023745,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 1328696,
+            "duration_us": 23.744999999999997,
+            "activities": 9
+          }
+        },
+        "by_phase": {
+          "budget|frame=124|phase=rasterizer": {
+            "logical_bytes": 1328696,
+            "duration_us": 23.744999999999997,
+            "activities": 9
+          }
+        }
+      }
+    },
+    {
+      "trace": "trace/original_async_io_00/trace_startup.json",
+      "copies": {
+        "duration_ms": 12.188228999999998,
+        "by_activity_name": {
+          "memcpy_kind_2": {
+            "logical_bytes": 5489772,
+            "duration_us": 1664.574,
+            "activities": 14
+          },
+          "memcpy_kind_1": {
+            "logical_bytes": 54303508,
+            "duration_us": 10457.667999999998,
+            "activities": 17
+          },
+          "memcpy_kind_8": {
+            "logical_bytes": 10979416,
+            "duration_us": 65.987,
+            "activities": 6
+          }
+        },
+        "by_phase": {
+          "budget|frame=startup|phase=startup.framework_init": {
+            "logical_bytes": 8,
+            "duration_us": 1.728,
+            "activities": 1
+          },
+          "budget|frame=startup|phase=startup.model_load": {
+            "logical_bytes": 48127492,
+            "duration_us": 9502.512,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.gaussian_preprocess": {
+            "logical_bytes": 68,
+            "duration_us": 9.280999999999999,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.particle_volume_cov": {
+            "logical_bytes": 6175932,
+            "duration_us": 203.082,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.solver_material_bc": {
+            "logical_bytes": 16469088,
+            "duration_us": 2458.665,
+            "activities": 7
+          },
+          "budget|frame=startup|phase=startup.camera_basis": {
+            "logical_bytes": 108,
+            "duration_us": 12.961,
+            "activities": 8
+          }
+        }
+      },
+      "initialization": {
+        "duration_ms": 7.417563,
+        "by_activity_name": {
+          "memset": {
+            "logical_bytes": 4298903568,
+            "duration_us": 7417.563,
+            "activities": 6
+          }
+        },
+        "by_phase": {
+          "budget|frame=startup|phase=startup.framework_init": {
+            "logical_bytes": 4294967296,
+            "duration_us": 7403.163,
+            "activities": 1
+          },
+          "budget|frame=startup|phase=startup.gaussian_preprocess": {
+            "logical_bytes": 16,
+            "duration_us": 2.304,
+            "activities": 2
+          },
+          "budget|frame=startup|phase=startup.particle_volume_cov": {
+            "logical_bytes": 3936256,
+            "duration_us": 12.096,
+            "activities": 3
+          }
+        }
+      }
+    }
+  ]
+}
