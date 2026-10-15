@@ -188,6 +188,86 @@ def upload_asset(release_id, path):
         assets = api("GET", API + f"/releases/{release_id}/assets?per_page=100")
         found = next(x for x in assets if x["name"] == remote_name)
     assert found["state"] == "uploaded" and found["digest"] == "sha256:" + expected
+    if path.name == SNAPSHOT:
+        back = parallel_readback(found)
+    else:
+        back = serial_readback(found, remote_name)
+    assert len(back) == path.stat().st_size and digest(back) == expected
+    if path.name == SNAPSHOT:
+        manifest = json.loads((HERE / "LOCAL_MANIFEST.json").read_text(encoding="utf8"))
+        entries = [x for x in manifest["files"] if x["action"] == "archive_before_cleanup"]
+        with zipfile.ZipFile(io.BytesIO(back)) as z:
+            assert z.testzip() is None
+            assert set(z.namelist()) == {x["path"] for x in entries}
+            for x in entries:
+                data = z.read(x["path"])
+                assert len(data) == x["bytes"] and digest(data) == x["sha256"]
+    elif path.name == PACKAGE:
+        local = zipfile.ZipFile(path)
+        with local, zipfile.ZipFile(io.BytesIO(back)) as remote:
+            assert remote.testzip() is None
+            assert remote.namelist() == local.namelist()
+            assert len(remote.namelist()) == 7
+            for n in local.namelist():
+                assert remote.read(n) == local.read(n)
+    else:
+        assert back == path.read_bytes()
+    print(f"Release full readback PASS: {path.name}, {len(back)} bytes", flush=True)
+    return {"name": remote_name, "local_name": path.name, "asset_id": found["id"], "bytes": len(back), "sha256": expected,
+            "url": found["browser_download_url"], "full_readback": True,
+            "zip_members_verified": len(entries) if path.name == SNAPSHOT else (7 if path.name == PACKAGE else None)}
+
+
+def parallel_readback(found):
+    total = found["size"]
+    chunk_size = 4 * 1024 * 1024
+    ranges = [(start, min(start + chunk_size, total) - 1) for start in range(0, total, chunk_size)]
+
+    def read_range(bounds):
+        start, end = bounds
+        child = subprocess.Popen([GH, "api", API + f"/releases/assets/{found['id']}", "--include",
+                                  "-H", "Accept: application/octet-stream", "-H", f"Range: bytes={start}-{end}"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        timer = threading.Timer(600, child.kill)
+        timer.start()
+        try:
+            header = bytearray()
+            while not header.endswith(b"\r\n\r\n"):
+                value = child.stdout.read(1)
+                assert value, "No HTTP response header"
+                header.extend(value)
+                assert len(header) < 32768
+            lines = bytes(header).decode().splitlines()
+            assert " 206 " in lines[0], "Range response must be HTTP 206"
+            fields = {k.lower(): v.strip() for k, v in (x.split(":", 1) for x in lines[1:] if ":" in x)}
+            assert fields["content-range"] == f"bytes {start}-{end}/{total}"
+            assert int(fields["content-length"]) == end - start + 1
+            blocks = bytearray()
+            while len(blocks) < end - start + 1:
+                part = child.stdout.read(min(65536, end - start + 1 - len(blocks)))
+                assert part, "Truncated range body"
+                blocks.extend(part)
+            assert not child.stdout.read(1), "Unexpected extra range bytes"
+            child.wait(timeout=10)
+            assert child.returncode == 0, child.stderr.read().decode(errors="replace")[:300]
+            return start, bytes(blocks)
+        finally:
+            timer.cancel()
+            if child.poll() is None:
+                child.kill()
+                child.wait()
+
+    pieces = {}
+    with cf.ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [pool.submit(read_range, r) for r in ranges]
+        for future in cf.as_completed(futures):
+            start, data = future.result()
+            pieces[start] = data
+            print(f"Release range readback verified: {len(pieces)}/{len(ranges)} segments, {sum(map(len, pieces.values()))}/{total} bytes", flush=True)
+    return b"".join(pieces[start] for start, end in ranges)
+
+
+def serial_readback(found, remote_name):
     child = subprocess.Popen([GH, "api", API + f"/releases/assets/{found['id']}",
                               "-H", "Accept: application/octet-stream"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     timer = threading.Timer(1800, child.kill)
@@ -213,30 +293,7 @@ def upload_asset(release_id, path):
             child.kill()
             child.wait()
     back = bytes(buffer)
-    assert len(back) == path.stat().st_size and digest(back) == expected
-    if path.name == SNAPSHOT:
-        manifest = json.loads((HERE / "LOCAL_MANIFEST.json").read_text(encoding="utf8"))
-        entries = [x for x in manifest["files"] if x["action"] == "archive_before_cleanup"]
-        with zipfile.ZipFile(io.BytesIO(back)) as z:
-            assert z.testzip() is None
-            assert set(z.namelist()) == {x["path"] for x in entries}
-            for x in entries:
-                data = z.read(x["path"])
-                assert len(data) == x["bytes"] and digest(data) == x["sha256"]
-    elif path.name == PACKAGE:
-        local = zipfile.ZipFile(path)
-        with local, zipfile.ZipFile(io.BytesIO(back)) as remote:
-            assert remote.testzip() is None
-            assert remote.namelist() == local.namelist()
-            assert len(remote.namelist()) == 7
-            for n in local.namelist():
-                assert remote.read(n) == local.read(n)
-    else:
-        assert back == path.read_bytes()
-    print(f"Release full readback PASS: {path.name}, {len(back)} bytes", flush=True)
-    return {"name": remote_name, "local_name": path.name, "asset_id": found["id"], "bytes": len(back), "sha256": expected,
-            "url": found["browser_download_url"], "full_readback": True,
-            "zip_members_verified": len(entries) if path.name == SNAPSHOT else (7 if path.name == PACKAGE else None)}
+    return back
 
 
 def finalize():
