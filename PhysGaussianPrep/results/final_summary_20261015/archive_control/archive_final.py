@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import threading
+import time
 import zipfile
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -186,10 +188,31 @@ def upload_asset(release_id, path):
         assets = api("GET", API + f"/releases/{release_id}/assets?per_page=100")
         found = next(x for x in assets if x["name"] == remote_name)
     assert found["state"] == "uploaded" and found["digest"] == "sha256:" + expected
-    result = subprocess.run([GH, "api", API + f"/releases/assets/{found['id']}",
-                             "-H", "Accept: application/octet-stream"], capture_output=True, timeout=300)
-    assert result.returncode == 0, result.stderr.decode(errors="replace")[:600]
-    back = result.stdout
+    child = subprocess.Popen([GH, "api", API + f"/releases/assets/{found['id']}",
+                              "-H", "Accept: application/octet-stream"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    timer = threading.Timer(1800, child.kill)
+    buffer = bytearray()
+    last_count = 0
+    last_print = time.monotonic()
+    timer.start()
+    try:
+        while True:
+            block = child.stdout.read(65536)
+            if not block:
+                break
+            buffer.extend(block)
+            if len(buffer) - last_count >= 1048576 or time.monotonic() - last_print >= 20:
+                print(f"Release readback {remote_name}: {len(buffer)}/{found['size']} bytes", flush=True)
+                last_count, last_print = len(buffer), time.monotonic()
+        child.wait(timeout=10)
+        error = child.stderr.read()
+        assert child.returncode == 0, error.decode(errors="replace")[:600]
+    finally:
+        timer.cancel()
+        if child.poll() is None:
+            child.kill()
+            child.wait()
+    back = bytes(buffer)
     assert len(back) == path.stat().st_size and digest(back) == expected
     if path.name == SNAPSHOT:
         manifest = json.loads((HERE / "LOCAL_MANIFEST.json").read_text(encoding="utf8"))
@@ -244,13 +267,17 @@ def finalize():
                PREFIX + "/archive_control/cleanup_local.ps1": (HERE / "cleanup_local.ps1").read_bytes()}
     state["final_git"] = git_publish(mapping, "Publish final PhysGaussian experiment summary and offline briefing package")
     save(STATE, state)
-    get = subprocess.run([GH, "api", API + "/releases/tags/" + TAG], capture_output=True)
-    if get.returncode == 0:
-        release = json.loads(get.stdout)
+    existing_releases = api("GET", API + "/releases?per_page=100")
+    matches = [x for x in existing_releases if x["tag_name"] == TAG]
+    known_release = next((x for x in matches if x["id"] == state.get("release_id")), None)
+    if known_release is None and matches:
+        assert len(matches) == 1, "Ambiguous duplicate draft releases; inspect exact IDs before proceeding"
+        known_release = matches[0]
+    if known_release is not None:
+        release = known_release
         assert release["draft"], "Existing published release requires deliberate resume"
         release = api("PATCH", API + f"/releases/{release['id']}", {"target_commitish": state["final_git"]["commit"], "body": readme.decode("utf8")})
     else:
-        assert b"404" in get.stderr
         release = api("POST", API + "/releases", {
             "tag_name": TAG, "target_commitish": state["final_git"]["commit"],
             "name": "PhysGaussian 最终实验总结与汇报资料（2026-10-15）",
@@ -308,7 +335,19 @@ def receipt():
     assert state["status"] == "VERIFIED_PUBLISHED_READY_FOR_SCOPED_CLEANUP"
     cleanup = json.loads((HERE / "CLEANUP.json").read_text(encoding="utf8"))
     assert cleanup["status"] == "CLEANED_SCOPED_FILES_AND_RETAINED_DELIVERABLES_VERIFIED"
-    state["cleanup_git"] = git_publish({PREFIX + "/CLEANUP.json": (HERE / "CLEANUP.json").read_bytes()},
+    for item in cleanup["retained"]:
+        current = SOURCE / item["name"]
+        if item["name"] == "README.md":
+            item["sha256"] = digest(current.read_bytes())
+            item["bytes"] = current.stat().st_size
+            cleanup["retained_index_rewritten_after_cleanup"] = True
+        else:
+            assert digest(current.read_bytes()) == item["sha256"]
+    save(HERE / "CLEANUP.json", cleanup)
+    state["cleanup_git"] = git_publish({PREFIX + "/CLEANUP.json": (HERE / "CLEANUP.json").read_bytes(),
+                                       PREFIX + "/archive_control/archive_final.py": Path(__file__).read_bytes(),
+                                       PREFIX + "/archive_control/cleanup_local.ps1": (HERE / "cleanup_local.ps1").read_bytes(),
+                                       PREFIX + "/LOCAL_INDEX.md": (SOURCE / "README.md").read_bytes()},
                                       "Record verified local PhysGaussian archive cleanup")
     state["cleanup_asset"] = upload_asset(state["release_id"], HERE / "CLEANUP.json")
     state["status"] = "ARCHIVED_VERIFIED_AND_LOCAL_CLEANUP_COMPLETE"

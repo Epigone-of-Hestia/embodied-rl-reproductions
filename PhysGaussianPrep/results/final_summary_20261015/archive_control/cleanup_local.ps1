@@ -3,6 +3,7 @@ $taskDirectory = $PSScriptRoot
 $sourceDirectory = 'D:\ChatGPT工作区\论文下载与阅读\3DGS+VLA\复现与代码'
 $resolvedSource = (Resolve-Path -LiteralPath $sourceDirectory).Path
 if ($resolvedSource -cne $sourceDirectory) { throw 'Unexpected source target' }
+if ((Get-Item -LiteralPath $resolvedSource -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Root reparse point refused' }
 $state = Get-Content -LiteralPath (Join-Path $taskDirectory 'state.json') -Raw | ConvertFrom-Json
 if ($state.status -ne 'VERIFIED_PUBLISHED_READY_FOR_SCOPED_CLEANUP') { throw 'Complete remote readback required' }
 $manifest = Get-Content -LiteralPath (Join-Path $taskDirectory 'LOCAL_MANIFEST.json') -Raw | ConvertFrom-Json
