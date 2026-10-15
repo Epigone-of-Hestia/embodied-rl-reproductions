@@ -30,7 +30,7 @@ def main():
     files = {path.relative_to(base).as_posix(): sha256(path) for path in sorted(model.rglob('*')) if path.is_file()}
     if files != expected['files']:
         raise RuntimeError('Extracted asset set differs from verified first-run model; do not run measurements')
-    # Preserve the verified original manifest schema used by input locking.
+    expected['transport'] = 'Verified official ZIP ingested on cloud; delivery route not asserted'
     (base / 'asset_manifest.json').write_text(json.dumps(expected, indent=2), encoding='utf-8')
     print('PASS: official ZIP identity, CRC, paths and all extracted asset hashes matched')
     return 0

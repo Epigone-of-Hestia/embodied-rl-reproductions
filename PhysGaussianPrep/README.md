@@ -2,19 +2,21 @@
 
 阶段更新（2026-10-14）：RTX 2080 Ti 独立环境和官方三帧 GPU 功能验收已通过；进一步完成独立进程重复基准、诊断同步开销改动和 CUDA kernel profiling。正式结果与质量边界见 `results/baseline_20261014/README.md`；早期环境/验收见 [云端阶段记录](results/cloud_20261014/README.md)。本阶段是官方 ficus 前向实验，不是完整论文复现。
 
-当前下一步：[完整前向流程测量方案](results/pipeline_preparation_20261014/README.md)。本机插桩、CPU测试和固定源码静态验证已完成，新GPU入口尚待pilot。使用该方案的恢复/pilot/正式批次入口，不重跑旧基线代替阶段账；模型按用户选择只在实例可用后云端下载，新测量脚本不自动关机。
+最新结果（2026-10-15）：[完整流程开销与长轨迹报告](results/pipeline_20261015/README.md)。直接CUPTI归因修复已通过，8组pilot、40次正式进程测量、两条125帧长轨迹均完成且分析无失败；10段启动/代表帧活动100%归因，无丢记录/无效时间戳。关闭诊断后async无I/O375.986ms、含I/O395.976ms；同批帧MPM调用和依赖等待占壁钟91.95%。长轨迹应力相对L2差4.584%，不称完全物理一致。服务器与原始结果保留，不自动关机。
+
+方法与恢复：[测量方案](results/pipeline_preparation_20261014/README.md)。该准备文档的CPU-only状态是10月14日历史快照，不是当前执行状态。当前入口为`run_pipeline_campaign_cloud.sh <新tag>`，先pilot再正式/长轨迹；旧Kineto/ATen marker探针保留作失败记录，不用于正式归因。字节数读取结果中的`transfer_audit.json`：冻结原分析`transfer_bytes`还包含memset，不能把设备清零当数据传输；时长和归因不受此命名修正影响。
 
 ## 已准备什么
 
 - 固定 PhysGaussian 和必需子模块的完整 SHA；核对 6 个官方小文件及模型下载 ID。
 - CPU 标准库参考算例：二次 B-spline 的 27 点插值、PIC P2G/G2P、协方差变换、前向透明度混合。不是完整 MPM/APIC 求解器或 3DGS rasterizer。
-- 35 个 CPU 单元测试（详见实际日志），覆盖数值性质、异常输入、ZIP 路径安全、计时同步顺序、配置边界、受保护AST插桩、区间并集、GPU归因和同步扰动配对。
+- 40 个 CPU 单元测试（测量阶段39项，后处理新增传输/清零区分1项），覆盖数值性质、异常输入、ZIP路径安全、计时同步顺序、配置边界、受保护AST插桩、区间并集、GPU归因、编号碰撞负向检查和同步扰动配对。
 - 云端下载、独立环境安装、预检、三帧功能检查、阶段诊断及固定状态渲染计时入口。
 - 轻量测试证据和 SHA256 manifest；不归档论文、模型、上游完整源码、密码或令牌。
 
 ## 选定环境与资源边界
 
-实际已连接 AutoDL RTX 2080 Ti，11264 MiB 显存、CC7.5、12 核 CPU、约 40 GB RAM、30 GB 系统盘和 50 GB 数据盘。系统为 Ubuntu 20.04.5；驱动595.71.05、GCC9.4、nvcc11.8.89。早期3080 Ti只是候选，不能当作本次硬件。
+实际已连接 AutoDL RTX 2080 Ti，11264 MiB 显存、CC7.5、12 核 CPU、约 40 GB RAM、30 GB 系统盘和 50 GB 数据盘。系统为 Ubuntu 20.04.5；10月15日流程测量节点驱动580.105.08、GCC9.4、nvcc11.8.89；10月14日旧基线驱动595.71.05，两节点结果不得混算。早期3080 Ti只是候选，不能当作本次硬件。
 
 项目独立环境 Python3.9.25，前缀 `/root/autodl-tmp/conda-envs/physgaussian`。不要覆盖 base。实际 GPU 是 Turing / sm_75，扩展编译目标为 `TORCH_CUDA_ARCH_LIST=7.5`。
 
@@ -83,6 +85,6 @@ python scripts/analyze_benchmark.py runtime/runs/baseline-new
 
 私有总仓库为 `Epigone-of-Hestia/embodied-rl-reproductions`。只暂存 `PhysGaussianPrep/`，不得加入其他项目或旧 CrossLoco 的删除。推送/发布后验证远程分支 SHA、完整树、manifest 及每个文件散列，再删除本机本阶段目录。不得提交清理造成的 D 状态。正式 PDF、笔记、算法报告、管理日志保留。
 
-GPU runtime里的模型、原始浮点快照、上游源码不进Git。只导出配置、代码、误差/时延、日志、代表图像和单帧原始profiler trace；快照大小/SHA256另记录。远程核验后清理本机及云端任务临时目录，并按既定工作流调用平台关机；独立Conda环境和镜像base保留，后续恢复代码/官方模型即可。清理动作是否实际完成以工作区回执为准。
+GPU runtime里的模型、原始浮点快照、上游源码不进Git。只导出配置、代码、误差/时延、日志、代表图像和原始profiler trace；快照大小/SHA256另记录。云端输入和原始结果保留至所有质量/归因复核及价值证据归档完成，不提前清理。关机、重启、释放实例必须取得用户当次明确指令；归档/清理授权不包含这些操作，任何脚本均不得自动关机。独立Conda环境和镜像base保留；清理是否实际完成以工作区回执为准。
 
 来源：[PhysGaussian](https://github.com/XPandora/PhysGaussian/tree/8339ed6aa2cd5d50e1001a254a3d95aea678a956)、[PyTorch 安装版本](https://pytorch.org/get-started/previous-versions/#v200)、[CUDA 11.8 平台支持](https://docs.nvidia.com/cuda/archive/11.8.0/cuda-installation-guide-linux/)。

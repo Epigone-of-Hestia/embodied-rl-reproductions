@@ -1,0 +1,59 @@
+{
+  "scope": "16-value correlation regression only; not PhysGaussian performance",
+  "gpu_activity_sum_ms": 0.013185,
+  "gpu_busy_union_ms": 0.01318500000000006,
+  "gpu_overlap_ms": -5.861977570020827e-17,
+  "attributed_duration_pct": 100.0,
+  "status": "ATTRIBUTION_READY",
+  "collector": {
+    "backend": "CUPTI activity API, no Kineto",
+    "cupti_version": 18,
+    "external_kind": 5,
+    "dropped_records": 0,
+    "invalid_timestamps": 0,
+    "errors": []
+  },
+  "collector_valid": true,
+  "verified_external_link_count": 35,
+  "stage_gpu_activities": {
+    "budget|frame=0|phase=mpm": {
+      "count": 3,
+      "duration_sum_us": 7.904,
+      "transfer_bytes": 0,
+      "duration_union_us": 7.903999999999996,
+      "pct_of_gpu_activity_sum": 59.94690936670458
+    },
+    "budget|frame=0|phase=torch_test": {
+      "count": 2,
+      "duration_sum_us": 5.281000000000001,
+      "transfer_bytes": 0,
+      "duration_union_us": 5.281000000000063,
+      "pct_of_gpu_activity_sum": 40.05309063329541
+    }
+  },
+  "activity_kind_us": {
+    "kernel": 13.185
+  },
+  "runtime_api_host_us": {
+    "cuCtxGetCurrent": 2.0780000000000003,
+    "cuLaunchKernel": 29.805,
+    "cudaGetDevice_v3020": 7.011,
+    "cudaLaunchKernel_v7000": 16.276,
+    "cudaGetLastError_v3020": 0.519,
+    "cuCtxSynchronize": 5.045,
+    "cudaDeviceSynchronize_v3020": 2.31
+  },
+  "kernel_duration_sum_us": {
+    "probe_fill_cuda_kernel_forward": 7.904,
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIfEENS_6detail5ArrayIPcLi1EEEEEviT0_T1_": 2.72,
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_21CUDAFunctorOnSelf_addIfEENS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 2.561
+  },
+  "frame_annotation_count": 1,
+  "annotated_frame_wall_ms": 0.769535,
+  "gpu_busy_inside_frame_ms": 0.01318500000000006,
+  "no_recorded_gpu_activity_inside_frame_ms": 0.7563499999999999,
+  "gpu_activity_outside_frame_ms": 0.0,
+  "frame_partition_warning": "No recorded GPU activity is not automatically CPU computation or removable overhead. Includes waits, submission gaps, I/O and missing activities. Startup trace has no frame partition.",
+  "warning": "Host spans, GPU activities and CUDA API wait spans overlap; never add them into a 100-percent pie. Isolated stage host times are a separate perturbed experiment.",
+  "exact_expected_activity_counts_pass": true
+}

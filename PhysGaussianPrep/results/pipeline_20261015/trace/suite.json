@@ -1,0 +1,190 @@
+{
+  "status": "COMPLETED_ANALYSIS_REQUIRED_NO_AUTOMATIC_SHUTDOWN",
+  "campaign": "trace",
+  "plan": {
+    "schema": 1,
+    "status": "CPU_PREPARATION_NOT_GPU_VALIDATED",
+    "scope": "Pinned pretrained ficus forward simulation/rendering; training/reconstruction excluded",
+    "seed": 42,
+    "taichi_gb": 4,
+    "compiled_cc": "7.5",
+    "formal": {
+      "trials": 5,
+      "warmup_frames": 5,
+      "measured_frames": 20,
+      "variants": [
+        "original",
+        "diagnostics-off"
+      ],
+      "clock_modes": [
+        "async",
+        "isolated"
+      ],
+      "include_io": [
+        false,
+        true
+      ]
+    },
+    "trace": {
+      "frames": 125,
+      "warmup_frames": 5,
+      "trace_frames": [
+        5,
+        64,
+        124
+      ],
+      "trace_startup": true,
+      "variants": [
+        "original",
+        "diagnostics-off"
+      ],
+      "clock_mode": "async",
+      "include_io": true
+    },
+    "gates": {
+      "phase_overlap_ms_max": 1e-05,
+      "unassigned_gpu_activity_pct_max": 1.0,
+      "outside_host_stage_pct_max": 1.0,
+      "isolation_slowdown_review_required": true,
+      "quality_review_required": true
+    },
+    "claims_forbidden": [
+      "GPU sums plus host spans as additive wall time",
+      "isolated stage fractions as production fractions",
+      "profiler frames included in ordinary timing statistics",
+      "single-frame hotspots as full-workflow fractions",
+      "CPU tests as GPU validation"
+    ],
+    "shutdown_policy": "Never auto-shutdown from this suite; user reported GPU scarcity. Ask before shutdown/release while this profiling campaign is pending."
+  },
+  "plan_sha256": "c9641e54baa48ec82eb5ded192539d818158356e18bedc50a1d625e9dae7b3c3",
+  "code_identity": {
+    "scripts/pipeline_entry.py": "0e1eb2a5b43f59deeabdfc615a1455f57969924a809ed6e0d07492937e99cbb4",
+    "scripts/run_pipeline_suite.py": "fb309afbe51956ec37a200e6cd4c321f8908477a1fcd2994da912342928af9c8",
+    "scripts/analyze_pipeline.py": "f9a0f64059f120c49c2994896c761bf2fb2deafa813b9c7dd88821fe886b113d",
+    "src/pipeline_transform.py": "5d1305c056b71383019fab8ee8ef3f5301a375d51a1351dcd0fb3db896c82f04",
+    "src/pipeline_accounting.py": "3d0fa306512ebc0c6a00aca41aaa197aeed3b9e0e4801a6b8cf03e99470a5cec",
+    "src/timing.py": "b6ce19514e8bafef11ec9b2e62a40062676a68f964247d6bf003579d3008fd52",
+    "src/cupti_session.py": "82aedb28d738996fd604a55746504248bc1dd40e5cd10b8cf97581c42f89112b",
+    "src/cupti_trace.cpp": "20a92f47b40ed3e3e38b3099fd4bb966fdcf5f66f2d941ca345379886d8b5bb1"
+  },
+  "source": {
+    "repository": "https://github.com/XPandora/PhysGaussian.git",
+    "commit": "8339ed6aa2cd5d50e1001a254a3d95aea678a956",
+    "submodules": {
+      "gaussian-splatting": "d9fad7b3450bf4bd29316315032d57157e23a515",
+      "gaussian-splatting/submodules/diff-gaussian-rasterization": "59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d",
+      "gaussian-splatting/submodules/diff-gaussian-rasterization/third_party/glm": "5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+      "gaussian-splatting/submodules/simple-knn": "44f764299fa305faf6ec5ebd99939e0508331503"
+    },
+    "excluded_optional_submodule": "gaussian-splatting/SIBR_viewers",
+    "model": {
+      "source": "official download_sample_model.sh at pinned commit",
+      "google_drive_id": "1zic8PNxUsYESyrVZ8Ywy-FxpmQ01PGpe",
+      "archive_name": "ficus_whitebg-trained.zip",
+      "directory": "ficus_whitebg-trained",
+      "expected_sha256": null,
+      "status": "NOT_DOWNLOADED; first observed hash is provenance, not publisher verification"
+    }
+  },
+  "assets": {
+    "archive_sha256": "18b46f94f03eb915b6839d9c9a7cc0d8695fcd2707240e452c82dcf1c958e557",
+    "publisher_hash_verified": false,
+    "source_google_drive_id": "1zic8PNxUsYESyrVZ8Ywy-FxpmQ01PGpe",
+    "files": {
+      "ficus_whitebg-trained/cameras.json": "e50e6fc777a436d148f396f8dbd5586ceec2b2240968c9f6fab2b16a46e6d838",
+      "ficus_whitebg-trained/cfg_args": "19e90df85af8ac61d83925186f1084ce6386c73c2e424758cb468ead3cae3f60",
+      "ficus_whitebg-trained/chkpnt30000.pth": "56a3589d175cc234164f6f90be4680bc411a3d9f7058e1378ccfea568c0f2f2f",
+      "ficus_whitebg-trained/chkpnt7000.pth": "be87464b854c39bbe181b8b04c7dddf3ba12cb5c905ed4130d7408c4e2b03954",
+      "ficus_whitebg-trained/input.ply": "f9a2601f8b96bb7381e8b9086c70d97790c4d93026932e332838e0e9e256c971",
+      "ficus_whitebg-trained/point_cloud/iteration_30000/point_cloud.ply": "a757dd2e92f578e87b53e873670c6333d024a5dd496399797438a7d0f13fd242",
+      "ficus_whitebg-trained/point_cloud/iteration_60000/point_cloud.ply": "20fe2cb4709936029b32daaee3c28f2eb0e3d6962da06793e919049fb9595a8e",
+      "ficus_whitebg-trained/point_cloud/iteration_7000/point_cloud.ply": "781121206b6acc2b05f53f0e3a2cad0cb92fa949350d0d342172cb3215c1c278"
+    }
+  },
+  "seed": 42,
+  "config_sha256": "abb63a6a79241bae8fb3d932e620f58f5a53766ad84452e717ed698449a7acd6",
+  "warmup_frames": 5,
+  "frames": 125,
+  "scope": "Pinned pretrained ficus forward simulation/rendering; training/reconstruction excluded",
+  "runs": [
+    {
+      "name": "original_async_io_00",
+      "exit_code": 0,
+      "command": [
+        "/root/autodl-tmp/conda-envs/physgaussian/bin/python",
+        "/root/autodl-tmp/PhysGaussianPrep/scripts/pipeline_entry.py",
+        "--source",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/PhysGaussian",
+        "--model",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/assets/ficus_whitebg-trained",
+        "--config",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/runs/pipeline-trace-cupti-20261015-001/config.json",
+        "--output",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/runs/pipeline-trace-cupti-20261015-001/original_async_io_00",
+        "--variant",
+        "original",
+        "--clock-mode",
+        "async",
+        "--warmup",
+        "5",
+        "--compiled-cc",
+        "7.5",
+        "--include-io",
+        "--trace-frames",
+        "5,64,124",
+        "--trace-startup"
+      ],
+      "parent_process_lifetime_seconds": 76.5153767503798
+    },
+    {
+      "name": "diagnostics-off_async_io_00",
+      "exit_code": 0,
+      "command": [
+        "/root/autodl-tmp/conda-envs/physgaussian/bin/python",
+        "/root/autodl-tmp/PhysGaussianPrep/scripts/pipeline_entry.py",
+        "--source",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/PhysGaussian",
+        "--model",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/assets/ficus_whitebg-trained",
+        "--config",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/runs/pipeline-trace-cupti-20261015-001/config.json",
+        "--output",
+        "/root/autodl-tmp/PhysGaussianPrep/runtime/runs/pipeline-trace-cupti-20261015-001/diagnostics-off_async_io_00",
+        "--variant",
+        "diagnostics-off",
+        "--clock-mode",
+        "async",
+        "--warmup",
+        "5",
+        "--compiled-cc",
+        "7.5",
+        "--include-io",
+        "--trace-frames",
+        "5,64,124",
+        "--trace-startup"
+      ],
+      "parent_process_lifetime_seconds": 58.25055515021086
+    }
+  ],
+  "automatic_shutdown": false,
+  "source_recheck": {
+    "repository": "https://github.com/XPandora/PhysGaussian.git",
+    "commit": "8339ed6aa2cd5d50e1001a254a3d95aea678a956",
+    "submodules": {
+      "gaussian-splatting": "d9fad7b3450bf4bd29316315032d57157e23a515",
+      "gaussian-splatting/submodules/diff-gaussian-rasterization": "59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d",
+      "gaussian-splatting/submodules/diff-gaussian-rasterization/third_party/glm": "5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+      "gaussian-splatting/submodules/simple-knn": "44f764299fa305faf6ec5ebd99939e0508331503"
+    },
+    "excluded_optional_submodule": "gaussian-splatting/SIBR_viewers",
+    "model": {
+      "source": "official download_sample_model.sh at pinned commit",
+      "google_drive_id": "1zic8PNxUsYESyrVZ8Ywy-FxpmQ01PGpe",
+      "archive_name": "ficus_whitebg-trained.zip",
+      "directory": "ficus_whitebg-trained",
+      "expected_sha256": null,
+      "status": "NOT_DOWNLOADED; first observed hash is provenance, not publisher verification"
+    }
+  }
+}

@@ -182,10 +182,31 @@ class PipelineTests(unittest.TestCase):
              dict(ph='X', cat='kernel', name='p2g', pid=0, tid=13, ts=50, dur=100, args={'External id': 5})]
         self.assertEqual(analyze_trace({'traceEvents': e})['attributed_duration_pct'], 100)
 
+    def test_unlinked_correlation_id_collision_is_not_external_ancestry(self):
+        e = [dict(ph='X', cat='user_annotation', name='budget_frame|frame=0', pid=1, tid=1, ts=0, dur=200),
+             dict(ph='X', cat='cpu_op', name='budget|frame=0|phase=other', pid=1, tid=1, ts=30, dur=100, args={'External id': 3}),
+             dict(ph='X', cat='kernel', name='warp_probe', pid=0, tid=13, ts=10, dur=2, args={'External id': 3, 'correlation': 3})]
+        r = analyze_trace({'traceEvents': e})
+        self.assertEqual(r['attributed_duration_pct'], 0)
+        self.assertEqual(r['status'], 'INCOMPLETE_ATTRIBUTION')
+
     def test_unassigned_is_not_pass(self):
         r = analyze_trace({'traceEvents': [dict(ph='X', cat='kernel', name='p2g', ts=0, dur=10, args={})]})
         self.assertEqual(r['status'], 'INCOMPLETE_ATTRIBUTION')
         self.assertEqual(r['attributed_duration_pct'], 0)
+
+    def test_verified_cupti_link_is_not_an_id_guess(self):
+        e = [dict(ph='X', cat='user_annotation', name='budget_frame|frame=0', pid=1, tid=1, ts=0, dur=200),
+             dict(ph='X', cat='user_annotation', name='budget|frame=0|phase=mpm', pid=1, tid=1, ts=0, dur=30, args={'External id': 3}),
+             dict(ph='X', cat='kernel', name='unknown_name', pid=0, tid=13, ts=50, dur=100, args={'correlation': 3})]
+        trace = {'traceEvents': e, 'budget_external_correlations': [dict(correlation_id=3, external_id=3, external_kind=5)],
+                 'collector': {'dropped_records': 0, 'invalid_timestamps': 0, 'errors': []}}
+        self.assertEqual(analyze_trace(trace)['status'], 'ATTRIBUTION_READY')
+        trace['collector']['dropped_records'] = 1
+        self.assertEqual(analyze_trace(trace)['status'], 'INCOMPLETE_ATTRIBUTION')
+        trace['collector']['dropped_records'] = 0
+        trace['budget_external_correlations'][0]['external_kind'] = 4
+        self.assertEqual(analyze_trace(trace)['attributed_duration_pct'], 0)
 
     def test_plan_counts_and_reversal(self):
         plan = json.loads((ROOT / 'config/pipeline_plan.json').read_text())

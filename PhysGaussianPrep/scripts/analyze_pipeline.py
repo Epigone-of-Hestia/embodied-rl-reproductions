@@ -49,6 +49,8 @@ def main():
         for label, item in report['traces'].items():
             # Startup has no frame annotation by definition; demand phase coverage there too.
             analysis = item['analysis']
+            if not analysis.get('collector_valid', True):
+                failures.append(run['name'] + ':' + label + ': collector dropped records/errors/invalid timestamps')
             if analysis['gpu_activity_sum_ms'] <= 0 or analysis['attributed_duration_pct'] < 100 - meta['plan']['gates']['unassigned_gpu_activity_pct_max']:
                 failures.append(run['name'] + ':' + label + ': GPU attribution incomplete')
             if label != 'startup' and (analysis['frame_annotation_count'] != 1 or analysis['gpu_activity_outside_frame_ms'] is None or analysis['gpu_activity_outside_frame_ms'] > 0.5):

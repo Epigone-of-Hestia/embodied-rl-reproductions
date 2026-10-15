@@ -9,7 +9,7 @@ import sys
 import time
 
 from check_source import check
-from fetch_model import sha256
+from fetch_model import sha256, asset_identity
 from run_cloud import build_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,13 +41,14 @@ def main():
     code_identity = {path.relative_to(ROOT).as_posix(): sha256(path) for path in
                      [ROOT / 'scripts/pipeline_entry.py', ROOT / 'scripts/run_pipeline_suite.py',
                       ROOT / 'scripts/analyze_pipeline.py', ROOT / 'src/pipeline_transform.py',
-                      ROOT / 'src/pipeline_accounting.py', ROOT / 'src/timing.py']}
+                      ROOT / 'src/pipeline_accounting.py', ROOT / 'src/timing.py',
+                      ROOT / 'src/cupti_session.py', ROOT / 'src/cupti_trace.cpp']}
     source = ROOT / 'runtime/PhysGaussian'
     lock = check(source)
     assets = ROOT / 'runtime/assets'
     asset_manifest = json.loads((assets / 'asset_manifest.json').read_text())
     canonical_assets = json.loads((ROOT / 'results/cloud_20261014/assets/asset_manifest.json').read_text())
-    if asset_manifest != canonical_assets:
+    if asset_identity(asset_manifest) != asset_identity(canonical_assets):
         raise RuntimeError('Downloaded assets differ from the frozen official model identity; inspect before running')
     for relative, digest in asset_manifest['files'].items():
         path = (assets / relative).resolve()

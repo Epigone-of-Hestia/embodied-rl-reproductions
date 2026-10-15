@@ -4,6 +4,7 @@ Use only after reviewing and committing PhysGaussianPrep changes. Never force.
 Credentials stay in the existing gh credential store, not in Python or JSON.
 """
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ PREFIX = 'PhysGaussianPrep/'
 
 
 def git(*args):
-    return subprocess.check_output(['git', '-C', str(ROOT), *args], timeout=60)
+    return subprocess.check_output(['git', '-c', 'core.quotepath=false', '-C', str(ROOT), *args], timeout=60)
 
 
 def api(endpoint, body=None, method=None):
@@ -112,17 +113,28 @@ def main():
     if prior.get('repository') != REPO or prior.get('commit') != parent or prior.get('status') != 'VERIFIED_REMOTE_COMMIT_TREE_AND_ALL_BLOBS':
         prior = {}
     reused = 0
+    missing = []
     for path, entry in files.items():
         previous = prior.get('files', {}).get(path, {})
         if previous.get('git_blob') == entry['sha'] and previous.get('sha256') == hashlib.sha256(contents[path]).hexdigest():
             raw = contents[path]
             reused += 1
         else:
-            blob = api('git/blobs/' + entry['sha'])
-            raw = base64.b64decode(blob['content'])
+            missing.append((path, entry))
+            continue
         if raw != contents[path]:
             raise RuntimeError('Remote content mismatch: ' + path)
         verified[path] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'git_blob': entry['sha']}
+    def read_verified(item):
+        path, entry = item
+        blob = api('git/blobs/' + entry['sha'])
+        raw = base64.b64decode(blob['content'])
+        if raw != contents[path]:
+            raise RuntimeError('Remote content mismatch: ' + path)
+        return path, {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'git_blob': entry['sha']}
+    # Independent read-backs only; all files still receive identical byte checks.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        verified.update(pool.map(read_verified, missing))
     report = {'status': 'VERIFIED_REMOTE_COMMIT_TREE_AND_ALL_BLOBS', 'repository': REPO, 'private': True,
               'commit': head, 'tree': canonical_tree, 'transport': 'Git Data API via authenticated gh',
               'files': verified, 'reused_verified_immutable_blobs': reused,

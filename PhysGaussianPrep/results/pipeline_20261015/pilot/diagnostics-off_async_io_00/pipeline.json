@@ -1,0 +1,1278 @@
+{
+  "status": "COMPLETED_FINITE_STATE_GPU_ATTRIBUTION_REVIEW_REQUIRED",
+  "scope": "Pinned pretrained ficus forward pipeline; not training/reconstruction",
+  "instrumentation": {
+    "source_sha256": "7c4651e66b6f5162b51a243f00e7b13f53152048ebddf1d193b311bbb091f7e8",
+    "startup_phases": [
+      "startup.upstream_imports",
+      "startup.framework_init",
+      "startup.definitions",
+      "startup.cli_output_setup",
+      "startup.config_decode",
+      "startup.model_load",
+      "startup.gaussian_preprocess",
+      "startup.particle_fill",
+      "startup.particle_volume_cov",
+      "startup.solver_material_bc",
+      "startup.camera_basis",
+      "startup.frame_setup"
+    ],
+    "frame_phases": [
+      "camera",
+      "mpm",
+      "simulation_output",
+      "mpm_dependency_wait",
+      "derived_state_export",
+      "derived_dependency_wait",
+      "geometry_transform",
+      "sh_colors",
+      "rasterizer",
+      "image_d2h",
+      "image_cpu_format",
+      "png_write",
+      "frame_drain"
+    ],
+    "include_io": true,
+    "added_cross_stream_dependencies": [
+      "mpm_to_export",
+      "exports_to_torch",
+      "frame_end"
+    ],
+    "removed": [],
+    "source_files_modified": false
+  },
+  "variant": "diagnostics-off",
+  "clock_mode": "async",
+  "warmup_frames": 1,
+  "frames": [
+    {
+      "frame": 0,
+      "host_frame_ms": 532.380961,
+      "stage_host_sum_ms": 532.132629,
+      "stage_host_union_ms": 532.1326290000006,
+      "outside_stage_ms": 0.24833199999932276,
+      "stage_overlap_ms": -6.821210263296962e-13,
+      "closure_residual_ms": 6.821210263296962e-13,
+      "warmup": true,
+      "profiled": false
+    },
+    {
+      "frame": 1,
+      "host_frame_ms": 394.783506,
+      "stage_host_sum_ms": 394.6289009999999,
+      "stage_host_union_ms": 394.6289009999996,
+      "outside_stage_ms": 0.15460500000040156,
+      "stage_overlap_ms": 3.410605131648481e-13,
+      "closure_residual_ms": -3.410605131648481e-13,
+      "warmup": false,
+      "profiled": true
+    },
+    {
+      "frame": 2,
+      "host_frame_ms": 383.30796,
+      "stage_host_sum_ms": 383.15909500000004,
+      "stage_host_union_ms": 383.15909500000066,
+      "outside_stage_ms": 0.14886499999931857,
+      "stage_overlap_ms": -6.252776074688882e-13,
+      "closure_residual_ms": 6.252776074688882e-13,
+      "warmup": false,
+      "profiled": false
+    }
+  ],
+  "traces": {
+    "startup": {
+      "bytes": 1123933,
+      "sha256": "ca5f648d14cd47e0f298498dbe227d907afff1c102a8ae3a490f2b92f78e9eb4",
+      "analysis": {
+        "scope": "CUDA activities assigned by CPU launch/correlation or external-id ancestry, not by GPU timestamp overlap or guessed kernel names.",
+        "gpu_activity_sum_ms": 19.886049000000007,
+        "gpu_busy_union_ms": 19.88604899999802,
+        "gpu_overlap_ms": 1.9863364286720754e-12,
+        "attributed_duration_pct": 100.0,
+        "status": "INCOMPLETE_ATTRIBUTION",
+        "collector": {
+          "backend": "CUPTI activity API, no Kineto",
+          "cupti_version": 18,
+          "external_kind": 5,
+          "dropped_records": 0,
+          "invalid_timestamps": 0,
+          "errors": []
+        },
+        "collector_valid": true,
+        "verified_external_link_count": 4064,
+        "stage_gpu_activities": {
+          "budget|frame=startup|phase=startup.framework_init": {
+            "count": 5,
+            "duration_sum_us": 7611.409999999999,
+            "transfer_bytes": 4294967304,
+            "duration_union_us": 7611.409999999916,
+            "pct_of_gpu_activity_sum": 38.275124435225905
+          },
+          "budget|frame=startup|phase=startup.model_load": {
+            "count": 8,
+            "duration_sum_us": 5365.553,
+            "transfer_bytes": 48127492,
+            "duration_union_us": 5365.553000000073,
+            "pct_of_gpu_activity_sum": 26.981493407765406
+          },
+          "budget|frame=startup|phase=startup.gaussian_preprocess": {
+            "count": 149,
+            "duration_sum_us": 4107.267,
+            "transfer_bytes": 84,
+            "duration_union_us": 4107.267000000225,
+            "pct_of_gpu_activity_sum": 20.654012267595228
+          },
+          "budget|frame=startup|phase=startup.particle_volume_cov": {
+            "count": 20,
+            "duration_sum_us": 280.498,
+            "transfer_bytes": 10112188,
+            "duration_union_us": 280.497999999905,
+            "pct_of_gpu_activity_sum": 1.4105265455194238
+          },
+          "budget|frame=startup|phase=startup.solver_material_bc": {
+            "count": 63,
+            "duration_sum_us": 2477.1589999999997,
+            "transfer_bytes": 16469088,
+            "duration_union_us": 2477.1589999983553,
+            "pct_of_gpu_activity_sum": 12.456768058853717
+          },
+          "budget|frame=startup|phase=startup.camera_basis": {
+            "count": 18,
+            "duration_sum_us": 44.16199999999999,
+            "transfer_bytes": 108,
+            "duration_union_us": 44.161999999545515,
+            "pct_of_gpu_activity_sum": 0.22207528504028115
+          }
+        },
+        "activity_kind_us": {
+          "gpu_memset": 7415.237999999999,
+          "kernel": 4893.357000000006,
+          "gpu_memcpy": 7577.454
+        },
+        "runtime_api_host_us": {
+          "cuDriverGetVersion": 8.229,
+          "cuInit": 22.588,
+          "cuDeviceGetCount": 0.933,
+          "cuDeviceGet": 9.699,
+          "cuDeviceGetName": 86.417,
+          "cuDeviceGetAttribute": 2950.2329999999997,
+          "cuDeviceGetDefaultMemPool": 126.649,
+          "cuMemPoolSetAttribute": 9.224,
+          "cuDevicePrimaryCtxRetain": 1.1,
+          "cuCtxSetCurrent": 13.704000000000002,
+          "cuMemGetInfo_v2": 130.388,
+          "cuModuleLoadDataEx": 11001.772,
+          "cuMemAlloc_v2": 414.072,
+          "cuMemsetD8_v2": 136.651,
+          "cuModuleGetFunction": 672.0510000000002,
+          "cuCtxGetCurrent": 45.88300000000001,
+          "cuLaunchKernel": 1504.0739999999996,
+          "cuStreamSynchronize": 6161.334,
+          "cuMemcpyDtoH_v2": 318.321,
+          "cudaGetDevice_v3020": 526.3979999999991,
+          "cudaGetLastError_v3020": 103.71600000000005,
+          "cudaStreamIsCapturing_v10000": 38.894000000000005,
+          "cudaMalloc_v3020": 19807.66300000001,
+          "cudaMemcpyAsync_v3020": 27596.243999999995,
+          "cudaStreamSynchronize_v3020": 627.4659999999997,
+          "cudaLaunchKernel_v7000": 95573.73899999999,
+          "cuGetProcAddress": 311.068,
+          "cuModuleGetLoadingMode": 0.34199999999999997,
+          "cuDeviceTotalMem_v2": 0.912,
+          "cuDeviceGetUuid": 0.7369999999999999,
+          "cudaFree_v3020": 20379.049,
+          "cudaDeviceGetAttribute_v5000": 14.24,
+          "cudaGetSymbolAddress_v3020": 117.396,
+          "cudaEventCreateWithFlags_v3020": 11.968000000000002,
+          "cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags_v7000": 8137.4360000000015,
+          "cudaGetDeviceCount_v3020": 0.21,
+          "cudaFuncGetAttributes_v3020": 531.814,
+          "cudaPeekAtLastError_v3020": 13.187999999999999,
+          "cudaOccupancyMaxActiveBlocksPerMultiprocessor_v6050": 5417.754999999999,
+          "cudaMemsetAsync_v3020": 18.95,
+          "cuMemAllocAsync": 7880.170999999999,
+          "cuPointerGetAttribute": 5.832000000000001,
+          "cuCtxSetLimit": 1302.4589999999998,
+          "cuMemFreeAsync": 13.924,
+          "cuMemcpyHtoD_v2": 85.379,
+          "cuCtxPushCurrent_v2": 19.083000000000013,
+          "cuCtxPopCurrent_v2": 16.716,
+          "cudaDeviceSynchronize_v3020": 117.99,
+          "cuCtxSynchronize": 6.208
+        },
+        "kernel_duration_sum_us": {
+          "runtime_initialize": 7.297,
+          "runtime_initialize_rand_states_cuda": 192.811,
+          "runtime_initialize_runtime_context_buffer": 8.673,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_": 1105.1499999999999,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIfEENS_6detail5ArrayIPcLi1EEEEEviT0_T1_": 74.66000000000001,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_21CUDAFunctorOnSelf_addIfEENS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 5.184,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_19sigmoid_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE0_clEvEUlfE_NS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 5.696,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_15exp_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE0_clEvEUlfE_NS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 11.233,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEENS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 40.771,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 280.047,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEENS_6detail5ArrayIPcLi3EEEEEviT0_T1_": 69.346,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_16sqrt_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE0_clEvEUlfE_NS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 3.904,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10DivFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 22.529,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_22CUDAFunctorOnOther_addIfEENS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 10.592,
+          "_Z16gemmSN_NN_kernelIfLi128ELi2ELi4ELi8ELi3ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E": 900.051,
+          "_Z16gemmSN_TN_kernelIfLi128ELi16ELi2ELi4ELi4ELi4ELb0E30cublasGemvTensorStridedBatchedIKfES2_S0_IfEEv22cublasGemmSmallNParamsIT7_T8_T9_T_E": 756.491,
+          "_ZN2at6native40_GLOBAL__N__0f1a8107_8_Shape_cu_49f7391c19CatArrayBatchedCopyIfjLi3ELi128ELi1EEEvPT_NS1_25CatArrInputTensorMetadataIS3_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS6_Lj4EEEiS6_": 297.681,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_21compare_scalar_kernelIfEEvRNS_18TensorIteratorBaseENS0_50_GLOBAL__N__e50ef81d_17_CompareKernels_cu_8f1b29aa6OpTypeET_EUlfE_NS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 4.96,
+          "_ZN14at_cuda_detail3cub18DeviceReduceKernelINS0_18DeviceReducePolicyIbiiNS0_3SumEE9Policy600ENS0_22TransformInputIteratorIbN2at6native43_GLOBAL__N__e625f313_10_Nonzero_cu_cba1aaa09NonZeroOpIbEEPblEEPiiS3_EEvT0_T1_T2_NS0_13GridEvenShareISH_EET3_": 27.393,
+          "_ZN14at_cuda_detail3cub28DeviceReduceSingleTileKernelINS0_18DeviceReducePolicyIbiiNS0_3SumEE9Policy600EPiS6_iS3_iEEvT0_T1_T2_T3_T4_": 16.256,
+          "_ZN14at_cuda_detail3cub23DeviceCompactInitKernelINS0_13ScanTileStateIiLb1EEEPiEEvT_iT0_": 12.161,
+          "_ZN14at_cuda_detail3cub23DeviceSelectSweepKernelINS0_16DispatchSelectIfINS0_21CountingInputIteratorIllEENS0_22TransformInputIteratorIbN2at6native43_GLOBAL__N__e625f313_10_Nonzero_cu_cba1aaa09NonZeroOpIbEEPblEEPlPiNS0_8NullTypeESF_iLb0EE18PtxSelectIfPolicyTES4_SC_SD_SE_NS0_13ScanTileStateIiLb1EEESF_SF_iLb0EEEvT0_T1_T2_T3_T4_T5_T6_T7_i": 44.99400000000001,
+          "_ZN2at6native24index_elementwise_kernelILi128ELi4EZNS0_16gpu_index_kernelIZNS0_17index_kernel_implINS0_10OpaqueTypeILi4EEEEEvRNS_18TensorIteratorBaseEN3c108ArrayRefIlEESA_EUlPcSB_lE_EEvS7_SA_SA_RKT_EUliE_EEviT1_": 225.42000000000002,
+          "volta_sgemm_32x128_tn": 286.28999999999996,
+          "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_6MinOpsIfEEjfLi4EEEEEvT1_": 14.305,
+          "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_6MaxOpsIfEEjfLi4EEEEEvT1_": 14.24,
+          "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14func_wrapper_tIfNS0_13MaxNanFunctorIfEEEEjfLi4EEEEEvT1_": 4.577,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEENS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 2.656,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_22reciprocal_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE0_clEvEUlfE_NS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 2.784,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_15CUDAFunctor_addIfEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 14.975999999999999,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEENS_6detail5ArrayIPcLi3EEEEEviT0_T1_": 3.072,
+          "runtime_memory_allocate_aligned": 15.393,
+          "runtime_initialize_snodes": 5.056,
+          "ext_arr_to_matrix_c30_0_kernel_0_range_forTce950926fa4d5f691995f9789c3fadf7134e4ecb2160ed199a9ff9eaff01ba4d_734": 12.097,
+          "assign_particle_to_grid_c84_0_kernel_0_range_forTa7c44fb5e735526c7e12c5ec70e08f5997657be77ebd01bc493da8e4ea74c2af_199": 16.769,
+          "compute_particle_volume_c82_0_kernel_0_range_forTd7dc9d35e174b9759925b7f45eb31ddc79ba014616fe0435d7a4c0ae9baf87af_148": 6.689,
+          "tensor_to_ext_arr_c6_0_kernel_0_range_forTda5c266f4a8f3bcbf5bf57949d29f55c479ff36388fd4286f2f8e7d2dc58713c_596": 4.609,
+          "_Z13memset_kernelPiim": 255.08300000000006,
+          "set_vec3_to_zero_cuda_kernel_forward": 4.609,
+          "set_mat33_to_identity_cuda_kernel_forward": 52.131,
+          "set_value_to_float_array_cuda_kernel_forward": 11.424,
+          "get_float_array_product_cuda_kernel_forward": 10.975999999999999,
+          "apply_additional_params_cuda_kernel_forward": 7.968,
+          "selection_add_impulse_on_particles_cuda_kernel_forward": 6.272,
+          "compute_mu_lam_from_E_nu_cuda_kernel_forward": 7.457,
+          "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb0ELb0ELi6ELb0E16cublasGemvParamsI30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_": 7.296,
+          "_ZN2at6native27unrolled_elementwise_kernelINS0_15CUDAFunctor_addIfEENS_6detail5ArrayIPcLi3EEE23TrivialOffsetCalculatorILi2EjES8_ILi1EjENS0_6memory12LoadWithCastILi2EEENSB_13StoreWithCastILi1EEEEEviT_T0_T1_T2_T3_T4_": 3.328
+        },
+        "frame_annotation_count": 0,
+        "annotated_frame_wall_ms": null,
+        "gpu_busy_inside_frame_ms": null,
+        "no_recorded_gpu_activity_inside_frame_ms": null,
+        "gpu_activity_outside_frame_ms": null,
+        "frame_partition_warning": "No recorded GPU activity is not automatically CPU computation or removable overhead. Includes waits, submission gaps, I/O and missing activities. Startup trace has no frame partition.",
+        "warning": "Host spans, GPU activities and CUDA API wait spans overlap; never add them into a 100-percent pie. Isolated stage host times are a separate perturbed experiment."
+      }
+    },
+    "frame_0001": {
+      "bytes": 3578232,
+      "sha256": "d7245a3a3bfcea8cd6acf4385438e1d70fcc8a71b4dc1a5dc9b8a7282b3a1706",
+      "analysis": {
+        "scope": "CUDA activities assigned by CPU launch/correlation or external-id ancestry, not by GPU timestamp overlap or guessed kernel names.",
+        "gpu_activity_sum_ms": 362.3872589999999,
+        "gpu_busy_union_ms": 362.38725900000003,
+        "gpu_overlap_ms": -1.1641532182693482e-13,
+        "attributed_duration_pct": 100.0,
+        "status": "ATTRIBUTION_READY",
+        "collector": {
+          "backend": "CUPTI activity API, no Kineto",
+          "cupti_version": 18,
+          "external_kind": 5,
+          "dropped_records": 0,
+          "invalid_timestamps": 0,
+          "errors": []
+        },
+        "collector_valid": true,
+        "verified_external_link_count": 11042,
+        "stage_gpu_activities": {
+          "budget|frame=1|phase=camera": {
+            "count": 20,
+            "duration_sum_us": 887.8599999999999,
+            "transfer_bytes": 7680194,
+            "duration_union_us": 887.8599999999997,
+            "pct_of_gpu_activity_sum": 0.24500309487977892
+          },
+          "budget|frame=1|phase=mpm": {
+            "count": 3200,
+            "duration_sum_us": 354213.0289999999,
+            "transfer_bytes": 0,
+            "duration_union_us": 354213.02900000004,
+            "pct_of_gpu_activity_sum": 97.7443384674846
+          },
+          "budget|frame=1|phase=derived_state_export": {
+            "count": 2,
+            "duration_sum_us": 88.96600000000001,
+            "transfer_bytes": 0,
+            "duration_union_us": 88.9659999999567,
+            "pct_of_gpu_activity_sum": 0.02454998010843423
+          },
+          "budget|frame=1|phase=geometry_transform": {
+            "count": 24,
+            "duration_sum_us": 676.2,
+            "transfer_bytes": 12,
+            "duration_union_us": 676.2000000000698,
+            "pct_of_gpu_activity_sum": 0.1865959641809593
+          },
+          "budget|frame=1|phase=sh_colors": {
+            "count": 89,
+            "duration_sum_us": 1139.809,
+            "transfer_bytes": 2058636,
+            "duration_union_us": 1139.8089999999502,
+            "pct_of_gpu_activity_sum": 0.3145278901761831
+          },
+          "budget|frame=1|phase=rasterizer": {
+            "count": 28,
+            "duration_sum_us": 1154.658,
+            "transfer_bytes": 1334844,
+            "duration_union_us": 1154.6579999999958,
+            "pct_of_gpu_activity_sum": 0.31862544041593915
+          },
+          "budget|frame=1|phase=image_d2h": {
+            "count": 1,
+            "duration_sum_us": 4226.737,
+            "transfer_bytes": 7680000,
+            "duration_union_us": 4226.737000000023,
+            "pct_of_gpu_activity_sum": 1.1663591627541192
+          }
+        },
+        "activity_kind_us": {
+          "gpu_memcpy": 5045.762,
+          "kernel": 357320.5349999999,
+          "gpu_memset": 20.962
+        },
+        "runtime_api_host_us": {
+          "cudaGetDevice_v3020": 374.7309999999997,
+          "cudaMemcpyAsync_v3020": 6741.839,
+          "cudaStreamSynchronize_v3020": 82.278,
+          "cudaLaunchKernel_v7000": 1135.769999999999,
+          "cudaGetLastError_v3020": 43.190999999999995,
+          "cudaOccupancyMaxActiveBlocksPerMultiprocessor_v6050": 11.836,
+          "cuCtxGetCurrent": 1085.3049999999998,
+          "cuLaunchKernel": 151215.19900000017,
+          "cuCtxSynchronize": 113987.951,
+          "cudaDeviceSynchronize_v3020": 16.008,
+          "cudaPointerGetAttributes_v4000": 10.171999999999999,
+          "cudaStreamIsCapturing_v10000": 14.115,
+          "cudaMalloc_v3020": 2052.0769999999998,
+          "cudaPeekAtLastError_v3020": 2.111,
+          "cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags_v7000": 4.374,
+          "cudaDeviceGetAttribute_v5000": 1.7309999999999999,
+          "cudaMemcpy_v3020": 27.287,
+          "cudaMemsetAsync_v3020": 50.677,
+          "cudaMemset_v3020": 7.098
+        },
+        "kernel_duration_sum_us": {
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIfEENS_6detail5ArrayIPcLi1EEEEEviT0_T1_": 43.33,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 575.0120000000001,
+          "volta_sgemm_32x32_sliced1x4_tt": 4.641,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_11FillFunctorIfEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 2.305,
+          "_Z15getrf2_set_infoiiiPi": 1.92,
+          "_Z15getf2_cta_32x32IffEviiiiPT_iPiS2_": 6.657,
+          "_Z17getrf2_reset_infoPi": 2.208,
+          "_ZN50_GLOBAL__N__fa15d16e_17_RangeFactories_cu_38772b0829elementwise_kernel_with_indexIiZZZN2at6native15arange_cuda_outERKN3c106ScalarES6_S6_RNS1_6TensorEENKUlvE_clEvENKUlvE2_clEvEUllE_EEvT_T0_PN15function_traitsISD_E11result_typeE": 3.872,
+          "_Z12laswp_kernelIfLb0EEviPKPT_iiiPKiiii": 2.592,
+          "_Z28trsm_batch_left_lower_kernelIfEv21cublasTrsmBatchParamsIT_EPKPKS1_PKPS1_S4_S1_": 4.224,
+          "_Z28trsm_batch_left_upper_kernelIfEv21cublasTrsmBatchParamsIT_EPKPKS1_PKPS1_S4_S1_": 5.344,
+          "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE9_clEvEUlbE_NS_6detail5ArrayIPcLi2EEE23TrivialOffsetCalculatorILi1EjESC_NS0_6memory12LoadWithCastILi1EEENSD_13StoreWithCastILi1EEEEEviT_T0_T1_T2_T3_T4_": 2.432,
+          "zero_grid_cuda_kernel_forward": 3344.4600000000055,
+          "MPM_Simulator_WARP__add_impulse_on_particles__locals__apply_force_cuda_kernel_forward": 1276.6969999999997,
+          "compute_stress_from_F_trial_cuda_kernel_forward": 27565.823999999975,
+          "p2g_apic_with_stress_cuda_kernel_forward": 265702.7399999999,
+          "grid_normalization_and_gravity_cuda_kernel_forward": 1993.0539999999955,
+          "add_damping_via_grid_cuda_kernel_forward": 2419.5729999999985,
+          "MPM_Simulator_WARP__set_velocity_on_cuboid__locals__collide_cuda_kernel_forward": 1700.2730000000001,
+          "g2p_cuda_kernel_forward": 50210.40800000001,
+          "compute_cov_from_F_cuda_kernel_forward": 29.698,
+          "compute_R_from_F_cuda_kernel_forward": 59.268,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_15CUDAFunctor_addIfEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 16.609,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIfffNS0_15binary_internal10DivFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 26.432000000000002,
+          "volta_sgemm_32x128_nn": 207.788,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEENS_6detail5ArrayIPcLi3EEEEEviT0_T1_": 20.418,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_": 419.257,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEENS_6detail5ArrayIPcLi3EEEEEviT0_T1_": 220.19899999999996,
+          "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi5ELb0E16cublasGemvParamsI30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_": 169.962,
+          "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_10NormTwoOpsIffEEjfLi4EEEEEvT1_": 10.112,
+          "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_15gpu_kernel_implINS0_13AUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_": 97.767,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEENS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 55.363,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_21CUDAFunctorOnSelf_addIfEENS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 3.904,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_GLOBAL__N__d2ba64fb_16_TensorCompare_cu_d0af11f719launch_clamp_scalarERNS_18TensorIteratorBaseEN3c106ScalarES6_NS0_6detail11ClampLimitsEENKUlvE_clEvENKUlvE5_clEvEUlfE_NS_6detail5ArrayIPcLi2EEEEEviT0_T1_": 4.769,
+          "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIiEENS_6detail5ArrayIPcLi1EEEEEviT0_T1_": 2.688,
+          "_Z14preprocessCUDAILi3EEviiiPKfPKN3glm3vecILi3EfLNS2_9qualifierE0EEEfPKNS3_ILi4EfLS4_0EEES1_S1_PbS1_S1_S1_S1_S7_iiffffPiP6float2PfSF_SF_P6float44dim3Pjb": 28.225,
+          "_ZN3cub20DeviceScanInitKernelINS_13ScanTileStateIjLb1EEEEEvT_i": 2.337,
+          "_ZN3cub16DeviceScanKernelINS_16DeviceScanPolicyIjE9Policy600EPjS4_NS_13ScanTileStateIjLb1EEENS_3SumENS_8NullTypeEiEEvT0_T1_T2_iT3_T4_T5_": 6.016,
+          "_Z17duplicateWithKeysiPK6float2PKfPKjPmPjPi4dim3": 40.259,
+          "_ZN3cub30DeviceRadixSortHistogramKernelINS_21DeviceRadixSortPolicyImjiE9Policy800ELb0EmiEEvPT2_PKT1_S4_ii": 15.521,
+          "_ZN3cub33DeviceRadixSortExclusiveSumKernelINS_21DeviceRadixSortPolicyImjiE9Policy800EiEEvPT0_": 2.848,
+          "_ZN3cub29DeviceRadixSortOnesweepKernelINS_21DeviceRadixSortPolicyImjiE9Policy800ELb0EmjiiEEvPT4_S5_PT3_PKS6_PT1_PKSA_PT2_PKSE_S6_ii": 216.90800000000002,
+          "_Z18identifyTileRangesiPmP5uint2": 11.585,
+          "_Z10renderCUDAILj3EEvPK5uint2PKjiiPK6float2PKfPK6float4PfPjS9_SD_": 785.036
+        },
+        "frame_annotation_count": 1,
+        "annotated_frame_wall_ms": 394.857197,
+        "gpu_busy_inside_frame_ms": 362.38725900000003,
+        "no_recorded_gpu_activity_inside_frame_ms": 32.46993799999996,
+        "gpu_activity_outside_frame_ms": 0.0,
+        "frame_partition_warning": "No recorded GPU activity is not automatically CPU computation or removable overhead. Includes waits, submission gaps, I/O and missing activities. Startup trace has no frame partition.",
+        "warning": "Host spans, GPU activities and CUDA API wait spans overlap; never add them into a 100-percent pie. Isolated stage host times are a separate perturbed experiment."
+      }
+    }
+  },
+  "jit_observations": [
+    {
+      "kind": "module_first_load",
+      "module": "warp_utils",
+      "host_ms": 4.201233386993408,
+      "frame": null,
+      "interpretation": "Includes cache lookup/code generation/module load, not necessarily compilation"
+    },
+    {
+      "kind": "module_first_load",
+      "module": "mpm_utils",
+      "host_ms": 255.07280975580215,
+      "frame": null,
+      "interpretation": "Includes cache lookup/code generation/module load, not necessarily compilation"
+    },
+    {
+      "kind": "module_first_load",
+      "module": "mpm_solver_warp.mpm_solver_warp",
+      "host_ms": 3.597427159547806,
+      "frame": 0,
+      "interpretation": "Includes cache lookup/code generation/module load, not necessarily compilation"
+    }
+  ],
+  "cache_policy": "Fresh processes, existing Warp/driver caches preserved. Not forced cache-cold compilation.",
+  "accounting_policy": "Host phase durations partition frame wall time; GPU sum/union and API waits are separate overlapping views.",
+  "startup_trace_scope": "CUDA trace starts after package imports and driver/seed initialization. Those bootstrap stages have host timing only; CUDA attribution coverage refers only to recorded activities, not the whole startup.",
+  "device": {
+    "name": "NVIDIA GeForce RTX 2080 Ti",
+    "cc": [
+      7,
+      5
+    ],
+    "torch": "2.0.0+cu118",
+    "warp": "0.10.1",
+    "python": "3.9.25",
+    "torch_stream": 0,
+    "warp_stream": 121718784,
+    "taichi_gb": 4
+  },
+  "startup_completed_ms": 5096.860606,
+  "startup_host_budget": {
+    "frame": null,
+    "stage_host_sum_ms": 5096.121765999999,
+    "stage_host_union_ms": 5096.1217659999975,
+    "outside_stage_ms": 0.7388400000027104,
+    "stage_overlap_ms": 1.8189894035458565e-12,
+    "closure_residual_ms": -1.8189894035458565e-12,
+    "host_startup_ms": 5096.860606
+  },
+  "initial": {
+    "particle_x": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "577c42259467702206b616bc136d0db1946dbf4816cb42b1628bc9b590adc712"
+    },
+    "particle_v": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "8b4f42caf8acf6a0f6021c35cc16bfb1a5ecd9ace64b0a31047230ccbf0d7ecb"
+    },
+    "particle_F": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d"
+    },
+    "particle_F_trial": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "02408f82bfbed5108babe93b1ee1df762162ebd6ce290ddc99e2eff02fa30fa1"
+    },
+    "particle_C": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d"
+    },
+    "particle_cov": {
+      "dtype": "float32",
+      "shape": [
+        1029318
+      ],
+      "sha256": "d9a60d6195fd9f97500ec6c0697cbc349380c4143f2f0b43dd30f86652b34579"
+    },
+    "particle_R": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d"
+    },
+    "particle_stress": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d"
+    },
+    "particle_mass": {
+      "dtype": "float32",
+      "shape": [
+        171553
+      ],
+      "sha256": "85e40447e2f767e332907fd1674d47fb3ac3101fe7bfe94f9f6d8edecf317974"
+    },
+    "particle_vol": {
+      "dtype": "float32",
+      "shape": [
+        171553
+      ],
+      "sha256": "943fba96568619bacef64362dc6f85d749e8b748463fecc4c5b3b1981b8425fd"
+    },
+    "particle_density": {
+      "dtype": "float32",
+      "shape": [
+        171553
+      ],
+      "sha256": "4f3097b9b6f47878d141f08bd6900488ad3a98f5ad6eeae76a2217c7a54c358c"
+    }
+  },
+  "particles": 171553,
+  "grid": 50,
+  "substeps_per_frame": 400,
+  "final": {
+    "particle_x": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "1f50dde00b7d48839faefac847e346101e5e35fe306d114bd078c4b75841919e"
+    },
+    "particle_v": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3
+      ],
+      "sha256": "0b95e8cd2982a18af04a46a4008a2e9a0a78011b5ac2fa36c85fd74a27b002d1"
+    },
+    "particle_F": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "75a951342f686a6435ba794791ab3d49621e32675149d54b2556b7ced44db315"
+    },
+    "particle_F_trial": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "77cba009700b6d1717f251fff358d12a40a34dfa1038a8252af5981ac93de437"
+    },
+    "particle_C": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "fad914d147d758e1ce8b0b137b579c76f5402216ecce021fc886b4f105bd7b84"
+    },
+    "particle_cov": {
+      "dtype": "float32",
+      "shape": [
+        1029318
+      ],
+      "sha256": "71fb61e81415a7ada46fccd87305174f18cc90dc4edfe11320a92a7fea2e7a9e"
+    },
+    "particle_R": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "db2f0d2fd7f4fab63aa43097083bc214fc091ec8839ce18ea6bbf8df123a3160"
+    },
+    "particle_stress": {
+      "dtype": "float32",
+      "shape": [
+        171553,
+        3,
+        3
+      ],
+      "sha256": "d14e12a64996e429ef20b4cd8a4141630ee6e593d87dc534c32cf49251ece2d1"
+    },
+    "particle_mass": {
+      "dtype": "float32",
+      "shape": [
+        171553
+      ],
+      "sha256": "85e40447e2f767e332907fd1674d47fb3ac3101fe7bfe94f9f6d8edecf317974"
+    },
+    "particle_vol": {
+      "dtype": "float32",
+      "shape": [
+        171553
+      ],
+      "sha256": "943fba96568619bacef64362dc6f85d749e8b748463fecc4c5b3b1981b8425fd"
+    },
+    "particle_density": {
+      "dtype": "float32",
+      "shape": [
+        171553
+      ],
+      "sha256": "4f3097b9b6f47878d141f08bd6900488ad3a98f5ad6eeae76a2217c7a54c358c"
+    }
+  },
+  "unprofiled_frame_summary": {
+    "samples": 1,
+    "median_ms": 383.30796,
+    "p95_ms": 383.30796,
+    "p95_method": "nearest_rank",
+    "mean_ms": 383.30796
+  },
+  "stage_host_records": [
+    {
+      "frame": null,
+      "phase": "startup.package_imports",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 8897,
+      "end_ns": 2065621385,
+      "host_elapsed_ms": 2065.612488
+    },
+    {
+      "frame": null,
+      "phase": "startup.seed_driver_init",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 2065642796,
+      "end_ns": 2335549552,
+      "host_elapsed_ms": 269.906756
+    },
+    {
+      "frame": null,
+      "phase": "instrumentation.profiler_tool_setup",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 2335579578,
+      "end_ns": 2902315860,
+      "host_elapsed_ms": 566.736282
+    },
+    {
+      "frame": null,
+      "phase": "instrumentation.trace_start",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 2902648276,
+      "end_ns": 2919645579,
+      "host_elapsed_ms": 16.997303
+    },
+    {
+      "frame": null,
+      "phase": "startup.upstream_imports",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 2919669571,
+      "end_ns": 3618558488,
+      "host_elapsed_ms": 698.888917
+    },
+    {
+      "frame": null,
+      "phase": "startup.framework_init",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3618576572,
+      "end_ns": 4025206329,
+      "host_elapsed_ms": 406.629757
+    },
+    {
+      "frame": null,
+      "phase": "startup.definitions",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4025231553,
+      "end_ns": 4025279283,
+      "host_elapsed_ms": 0.04773
+    },
+    {
+      "frame": null,
+      "phase": "startup.cli_output_setup",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4025285604,
+      "end_ns": 4027988110,
+      "host_elapsed_ms": 2.702506
+    },
+    {
+      "frame": null,
+      "phase": "startup.config_decode",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4028014228,
+      "end_ns": 4028298169,
+      "host_elapsed_ms": 0.283941
+    },
+    {
+      "frame": null,
+      "phase": "startup.model_load",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4028310419,
+      "end_ns": 4366573700,
+      "host_elapsed_ms": 338.263281
+    },
+    {
+      "frame": null,
+      "phase": "startup.gaussian_preprocess",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4366600434,
+      "end_ns": 4502722863,
+      "host_elapsed_ms": 136.122429
+    },
+    {
+      "frame": null,
+      "phase": "startup.particle_fill",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4502841468,
+      "end_ns": 4502952299,
+      "host_elapsed_ms": 0.110831
+    },
+    {
+      "frame": null,
+      "phase": "startup.particle_volume_cov",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4502958348,
+      "end_ns": 4796415370,
+      "host_elapsed_ms": 293.457022
+    },
+    {
+      "frame": null,
+      "phase": "warp.module_first_load",
+      "parent": "startup.solver_material_bc",
+      "status": "COMPLETED",
+      "start_ns": 4824739599,
+      "end_ns": 4828919563,
+      "host_elapsed_ms": 4.179964
+    },
+    {
+      "frame": null,
+      "phase": "warp.module_first_load",
+      "parent": "startup.solver_material_bc",
+      "status": "COMPLETED",
+      "start_ns": 4830381972,
+      "end_ns": 5085436559,
+      "host_elapsed_ms": 255.054587
+    },
+    {
+      "frame": null,
+      "phase": "startup.solver_material_bc",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4796437301,
+      "end_ns": 5092096118,
+      "host_elapsed_ms": 295.658817
+    },
+    {
+      "frame": null,
+      "phase": "startup.camera_basis",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5092110422,
+      "end_ns": 5096597792,
+      "host_elapsed_ms": 4.48737
+    },
+    {
+      "frame": null,
+      "phase": "startup.frame_setup",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5096611598,
+      "end_ns": 5096629535,
+      "host_elapsed_ms": 0.017937
+    },
+    {
+      "frame": null,
+      "phase": "startup.ready_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5096659588,
+      "end_ns": 5096857987,
+      "host_elapsed_ms": 0.198399
+    },
+    {
+      "frame": 0,
+      "phase": "camera",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5385471403,
+      "end_ns": 5411218745,
+      "host_elapsed_ms": 25.747342
+    },
+    {
+      "frame": 0,
+      "phase": "warp.module_first_load",
+      "parent": "mpm",
+      "status": "COMPLETED",
+      "start_ns": 5411492488,
+      "end_ns": 5415076868,
+      "host_elapsed_ms": 3.58438
+    },
+    {
+      "frame": 0,
+      "phase": "mpm",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5411236538,
+      "end_ns": 5727083005,
+      "host_elapsed_ms": 315.846467
+    },
+    {
+      "frame": 0,
+      "phase": "simulation_output",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5727099046,
+      "end_ns": 5727106351,
+      "host_elapsed_ms": 0.007305
+    },
+    {
+      "frame": 0,
+      "phase": "mpm_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5727111214,
+      "end_ns": 5840569095,
+      "host_elapsed_ms": 113.457881
+    },
+    {
+      "frame": 0,
+      "phase": "derived_state_export",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5840587491,
+      "end_ns": 5842134805,
+      "host_elapsed_ms": 1.547314
+    },
+    {
+      "frame": 0,
+      "phase": "derived_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5842180090,
+      "end_ns": 5842448340,
+      "host_elapsed_ms": 0.26825
+    },
+    {
+      "frame": 0,
+      "phase": "geometry_transform",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5842461548,
+      "end_ns": 5844947273,
+      "host_elapsed_ms": 2.485725
+    },
+    {
+      "frame": 0,
+      "phase": "sh_colors",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5844969539,
+      "end_ns": 5887734533,
+      "host_elapsed_ms": 42.764994
+    },
+    {
+      "frame": 0,
+      "phase": "rasterizer",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5887754744,
+      "end_ns": 5889402394,
+      "host_elapsed_ms": 1.64765
+    },
+    {
+      "frame": 0,
+      "phase": "image_d2h",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5889415953,
+      "end_ns": 5895365746,
+      "host_elapsed_ms": 5.949793
+    },
+    {
+      "frame": 0,
+      "phase": "image_cpu_format",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5895378596,
+      "end_ns": 5905122188,
+      "host_elapsed_ms": 9.743592
+    },
+    {
+      "frame": 0,
+      "phase": "png_write",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5905136663,
+      "end_ns": 5917661354,
+      "host_elapsed_ms": 12.524691
+    },
+    {
+      "frame": 0,
+      "phase": "frame_drain",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5917677582,
+      "end_ns": 5917819207,
+      "host_elapsed_ms": 0.141625
+    },
+    {
+      "frame": 1,
+      "phase": "camera",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5919023402,
+      "end_ns": 5925406302,
+      "host_elapsed_ms": 6.3829
+    },
+    {
+      "frame": 1,
+      "phase": "mpm",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5925419500,
+      "end_ns": 6167953084,
+      "host_elapsed_ms": 242.533584
+    },
+    {
+      "frame": 1,
+      "phase": "simulation_output",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6167971328,
+      "end_ns": 6167992476,
+      "host_elapsed_ms": 0.021148
+    },
+    {
+      "frame": 1,
+      "phase": "mpm_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6167997567,
+      "end_ns": 6282126009,
+      "host_elapsed_ms": 114.128442
+    },
+    {
+      "frame": 1,
+      "phase": "derived_state_export",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6282140040,
+      "end_ns": 6282529883,
+      "host_elapsed_ms": 0.389843
+    },
+    {
+      "frame": 1,
+      "phase": "derived_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6282539913,
+      "end_ns": 6282653284,
+      "host_elapsed_ms": 0.113371
+    },
+    {
+      "frame": 1,
+      "phase": "geometry_transform",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6282658304,
+      "end_ns": 6284452260,
+      "host_elapsed_ms": 1.793956
+    },
+    {
+      "frame": 1,
+      "phase": "sh_colors",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6284466234,
+      "end_ns": 6288251131,
+      "host_elapsed_ms": 3.784897
+    },
+    {
+      "frame": 1,
+      "phase": "rasterizer",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6288264110,
+      "end_ns": 6289169845,
+      "host_elapsed_ms": 0.905735
+    },
+    {
+      "frame": 1,
+      "phase": "image_d2h",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6289180780,
+      "end_ns": 6295047750,
+      "host_elapsed_ms": 5.86697
+    },
+    {
+      "frame": 1,
+      "phase": "image_cpu_format",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6295059719,
+      "end_ns": 6300996799,
+      "host_elapsed_ms": 5.93708
+    },
+    {
+      "frame": 1,
+      "phase": "png_write",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6301008336,
+      "end_ns": 6313643936,
+      "host_elapsed_ms": 12.6356
+    },
+    {
+      "frame": 1,
+      "phase": "frame_drain",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6313655726,
+      "end_ns": 6313791101,
+      "host_elapsed_ms": 0.135375
+    },
+    {
+      "frame": 2,
+      "phase": "camera",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6724880319,
+      "end_ns": 6730025786,
+      "host_elapsed_ms": 5.145467
+    },
+    {
+      "frame": 2,
+      "phase": "mpm",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6730039909,
+      "end_ns": 6969828736,
+      "host_elapsed_ms": 239.788827
+    },
+    {
+      "frame": 2,
+      "phase": "simulation_output",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6969846296,
+      "end_ns": 6969852400,
+      "host_elapsed_ms": 0.006104
+    },
+    {
+      "frame": 2,
+      "phase": "mpm_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6969856682,
+      "end_ns": 7083018416,
+      "host_elapsed_ms": 113.161734
+    },
+    {
+      "frame": 2,
+      "phase": "derived_state_export",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7083027484,
+      "end_ns": 7083359667,
+      "host_elapsed_ms": 0.332183
+    },
+    {
+      "frame": 2,
+      "phase": "derived_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7083368102,
+      "end_ns": 7083428937,
+      "host_elapsed_ms": 0.060835
+    },
+    {
+      "frame": 2,
+      "phase": "geometry_transform",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7083433051,
+      "end_ns": 7084538365,
+      "host_elapsed_ms": 1.105314
+    },
+    {
+      "frame": 2,
+      "phase": "sh_colors",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7084551152,
+      "end_ns": 7086272419,
+      "host_elapsed_ms": 1.721267
+    },
+    {
+      "frame": 2,
+      "phase": "rasterizer",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7086284338,
+      "end_ns": 7086927531,
+      "host_elapsed_ms": 0.643193
+    },
+    {
+      "frame": 2,
+      "phase": "image_d2h",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7086937572,
+      "end_ns": 7089424683,
+      "host_elapsed_ms": 2.487111
+    },
+    {
+      "frame": 2,
+      "phase": "image_cpu_format",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7089435413,
+      "end_ns": 7095409782,
+      "host_elapsed_ms": 5.974369
+    },
+    {
+      "frame": 2,
+      "phase": "png_write",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7095420749,
+      "end_ns": 7108031277,
+      "host_elapsed_ms": 12.610528
+    },
+    {
+      "frame": 2,
+      "phase": "frame_drain",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7108044818,
+      "end_ns": 7108166981,
+      "host_elapsed_ms": 0.122163
+    },
+    {
+      "frame": null,
+      "phase": "shutdown.video",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 7324995802,
+      "end_ns": 7325015920,
+      "host_elapsed_ms": 0.020118
+    }
+  ],
+  "wait_records": [
+    {
+      "frame": null,
+      "parent_phase": "startup.ready_wait",
+      "reason": "startup_complete",
+      "host_wait_ms": 0.185484
+    },
+    {
+      "frame": 0,
+      "parent_phase": null,
+      "reason": "before_frame_excluded",
+      "host_wait_ms": 0.176396
+    },
+    {
+      "frame": 0,
+      "parent_phase": "mpm_dependency_wait",
+      "reason": "mpm_to_export",
+      "host_wait_ms": 113.441578
+    },
+    {
+      "frame": 0,
+      "parent_phase": "derived_dependency_wait",
+      "reason": "exports_to_torch",
+      "host_wait_ms": 0.254286
+    },
+    {
+      "frame": 0,
+      "parent_phase": "frame_drain",
+      "reason": "frame_end",
+      "host_wait_ms": 0.134181
+    },
+    {
+      "frame": 1,
+      "parent_phase": null,
+      "reason": "before_frame_excluded",
+      "host_wait_ms": 0.028525
+    },
+    {
+      "frame": 1,
+      "parent_phase": "mpm_dependency_wait",
+      "reason": "mpm_to_export",
+      "host_wait_ms": 114.11218
+    },
+    {
+      "frame": 1,
+      "parent_phase": "derived_dependency_wait",
+      "reason": "exports_to_torch",
+      "host_wait_ms": 0.10029
+    },
+    {
+      "frame": 1,
+      "parent_phase": "frame_drain",
+      "reason": "frame_end",
+      "host_wait_ms": 0.119832
+    },
+    {
+      "frame": 2,
+      "parent_phase": null,
+      "reason": "before_frame_excluded",
+      "host_wait_ms": 0.152001
+    },
+    {
+      "frame": 2,
+      "parent_phase": "mpm_dependency_wait",
+      "reason": "mpm_to_export",
+      "host_wait_ms": 113.154127
+    },
+    {
+      "frame": 2,
+      "parent_phase": "derived_dependency_wait",
+      "reason": "exports_to_torch",
+      "host_wait_ms": 0.056105
+    },
+    {
+      "frame": 2,
+      "parent_phase": "frame_drain",
+      "reason": "frame_end",
+      "host_wait_ms": 0.115239
+    }
+  ],
+  "wait_warning": "Wait records are nested within host stages except explicitly excluded before-frame waits; do not add them again."
+}

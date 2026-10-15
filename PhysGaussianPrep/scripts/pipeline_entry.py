@@ -84,6 +84,11 @@ def main():
             torch.cuda.synchronize()
         recorder.synchronize = synchronize
         recorder.isolated = args.clock_mode == 'isolated'
+        profiler_factory = None
+        if args.trace_startup or trace_frames:
+            with recorder.scope('instrumentation.profiler_tool_setup'):
+                from cupti_session import collector_factory
+                profiler_factory = collector_factory()
         original_ti_init = ti.init
         def ti_init(*a, **kw):
             kw['device_memory_GB'] = 4.0
@@ -115,9 +120,10 @@ def main():
         wp_build.build_cuda = build
         def start_profile():
             nonlocal active_profiler
-            active_profiler = torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA])
+            synchronize()
+            active_profiler = profiler_factory()
             active_profiler.__enter__()
-            recorder.annotation = torch.profiler.record_function
+            recorder.annotation = active_profiler.annotation
         def finish_profile(label):
             nonlocal active_profiler
             recorder.annotation = None
@@ -167,7 +173,7 @@ def main():
             recorder.sync('before_frame_excluded')
             if frame in trace_frames:
                 start_profile()
-            frame_annotation = torch.profiler.record_function(f'budget_frame|frame={frame}') if active_profiler else nullcontext()
+            frame_annotation = active_profiler.annotation(f'budget_frame|frame={frame}') if active_profiler else nullcontext()
             frame_annotation.__enter__()
             report['_frame_start'] = recorder.clock()
         def end(frame, env):
@@ -191,7 +197,8 @@ def main():
         context = {'__name__': '__main__', '__file__': str(source / 'gs_simulation.py'), '__budget_scope': recorder.scope,
                    '__budget_sync': recorder.sync, '__budget_frame_begin': begin, '__budget_frame_end': end}
         if args.trace_startup:
-            start_profile()
+            with recorder.scope('instrumentation.trace_start'):
+                start_profile()
         exec(code, context)
         measured = [r['host_frame_ms'] for r in report['frames'] if not r['warmup'] and not r['profiled']]
         report['unprofiled_frame_summary'] = {**summary(measured), 'mean_ms': sum(measured) / len(measured)} if measured else None

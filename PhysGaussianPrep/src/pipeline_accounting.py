@@ -72,11 +72,15 @@ class Recorder:
 
 def analyze_trace(trace):
     events = [e for e in trace['traceEvents'] if e.get('ph') == 'X' and 'dur' in e]
-    stages = [e for e in events if e.get('cat') == 'user_annotation' and e.get('name', '').startswith('budget|')
+    stages = [e for e in events if e.get('cat') in {'user_annotation', 'cpu_op'} and e.get('name', '').startswith('budget|')
               and '|phase=wait:' not in e['name'] and '|phase=warp.' not in e['name']]
     cpu = [e for e in events if e.get('cat') in {'cpu_op', 'user_annotation', 'cuda_runtime', 'cuda_driver'}]
     external = defaultdict(list)
     correlation = defaultdict(list)
+    verified_links = defaultdict(set)
+    for link in trace.get('budget_external_correlations', []):
+        if link['external_kind'] == 5:  # CUDA 11.8 CUSTOM2, our explicitly recorded scope stack.
+            verified_links[link['correlation_id']].add(link['external_id'])
     for e in cpu:
         args = e.get('args', {})
         if 'External id' in args:
@@ -96,7 +100,15 @@ def analyze_trace(trace):
         if category == 'kernel':
             kernels[e['name']] += e['dur']
         args = e.get('args', {})
-        candidates = correlation.get(args.get('correlation'), []) or external.get(args.get('External id'), [])
+        linked_ids = verified_links.get(args.get('correlation'), set())
+        candidates = [source for identity in linked_ids for source in external.get(identity, [])]
+        if not candidates:
+            candidates = correlation.get(args.get('correlation'), [])
+        # Kineto can export the CUDA correlation id as "External id" when no
+        # external-correlation link was recorded. Those two id namespaces may
+        # collide with an unrelated CPU op; equality is not ancestry evidence.
+        if not candidates and ('correlation' not in args or args.get('External id') != args['correlation']):
+            candidates = external.get(args.get('External id'), [])
         labels = set()
         for source in candidates:
             containing = [s for s in stages if s.get('pid') == source.get('pid') and s.get('tid') == source.get('tid')
@@ -120,11 +132,15 @@ def analyze_trace(trace):
     inside = [(max(a, c), min(b, d)) for a, b in all_gpu for c, d in frame_spans if max(a, c) < min(b, d)]
     frame_wall = union_us(frame_spans)
     inside_union = union_us(inside)
+    collector = trace.get('collector', {})
+    collector_valid = not (collector.get('dropped_records', 0) or collector.get('invalid_timestamps', 0) or collector.get('errors'))
     return {'scope': 'CUDA activities assigned by CPU launch/correlation or external-id ancestry, not by GPU timestamp overlap or guessed kernel names.',
             'gpu_activity_sum_ms': total / 1000, 'gpu_busy_union_ms': union_us(all_gpu) / 1000,
             'gpu_overlap_ms': (total - union_us(all_gpu)) / 1000,
             'attributed_duration_pct': (total - unknown) / total * 100 if total else 0,
-            'status': 'ATTRIBUTION_READY' if total > 0 and unknown / total <= 0.01 and frames else 'INCOMPLETE_ATTRIBUTION',
+            'status': 'ATTRIBUTION_READY' if total > 0 and unknown / total <= 0.01 and frames and collector_valid else 'INCOMPLETE_ATTRIBUTION',
+            'collector': collector, 'collector_valid': collector_valid,
+            'verified_external_link_count': sum(len(v) for v in verified_links.values()),
             'stage_gpu_activities': dict(groups), 'activity_kind_us': dict(kinds),
             'runtime_api_host_us': dict(runtime), 'kernel_duration_sum_us': dict(kernels),
             'frame_annotation_count': len(frames),
