@@ -1,0 +1,24 @@
+name: Verify PhysGaussian preservation (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: physgaussian-preservation-20261015
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch only verifier source, then stream and verify release payload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python -m pip install --quiet --disable-pip-version-check requests==2.32.3
+          gh api 'repos/Epigone-of-Hestia/embodied-rl-reproductions/contents/PhysGaussianPrep/results/release_backup_20261015/cloud_release_backup.py?ref=d88ff99d4a2b604a65ec13906d2dd9682a606693' --jq '.content' | base64 --decode > cloud_release_backup.py
+          gh api "repos/Epigone-of-Hestia/embodied-rl-reproductions/contents/PhysGaussianPrep/results/release_backup_20261015/verify_on_github.py?ref=$GITHUB_SHA" --jq '.content' | base64 --decode > verify_on_github.py
+          python -u verify_on_github.py
