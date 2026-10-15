@@ -1,0 +1,121 @@
+{
+  "utc": "2026-10-15T06:13:03.042152+00:00",
+  "scope": "CPU validation only, no official GPU execution or local GPU dependency installation",
+  "python": "3.9.25 (main, Nov  3 2025, 22:33:05) \n[GCC 11.2.0]",
+  "packages": {
+    "numpy": "1.24.1",
+    "matplotlib": null
+  },
+  "checks": [
+    {
+      "check": "all_python_ast",
+      "files": 56,
+      "returncode": 0
+    },
+    {
+      "check": "bootstrap_pipeline_new_cloud.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "download_model_relay_cloud.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "download_torch_wheels_cloud.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "fetch_source.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "finish_pipeline_new_cloud.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "prepare_pipeline_cloud.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "run_pipeline_campaign_cloud.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "setup_cloud.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "check": "unit_tests",
+      "returncode": 0,
+      "expected_count": 50,
+      "observed_50": true
+    }
+  ],
+  "python_file_sha256": {
+    "scripts/analyze_benchmark.py": "aed0e179828ae7b1ad35a13939ddb7ec2e02cbd9de166ca0b86dcef3e7cf50cd",
+    "scripts/analyze_followup.py": "f8b68f79faa3c24f2c0f4eb99e0bbff99c1454c86cf5825425a50e249f66a157",
+    "scripts/analyze_pipeline.py": "f9a0f64059f120c49c2994896c761bf2fb2deafa813b9c7dd88821fe886b113d",
+    "scripts/archive_to_github.py": "675426b6b488121c9610a4c3ca434c01cd3f0656f467d024d5a77085ee0c15d5",
+    "scripts/audit_pipeline_transfers.py": "239959b7b882bf53abf79854026c0176a49582a69169a08f3ce5dd3bca49197a",
+    "scripts/audit_upstream.py": "1013a1d499fa5ab6a03d86ab9f235a18ddd08f447a86e2e3975c777fe56ae3d6",
+    "scripts/benchmark_entry.py": "bccac1fc0e985c4da9a8d89b1f4716bc4060ebc500ae84400860da2c08fab4c5",
+    "scripts/capture_followup_provenance.py": "1a88d01b53f3d39b59ea15b7a81328d195b06c57680667b006ee674138771137",
+    "scripts/check_source.py": "cd92f41e7b2cd2569231fdf8cd366dcf0b18f0067f184ef1c23e77b085b14104",
+    "scripts/cleanup_cloud_stage.py": "89e760fe6c1ca19eccea1f1f07b8dc3a70530239393ec156441d82b424626c74",
+    "scripts/derive_followup.py": "c80688b1ef9ec5c723742e71086aefbe3c51610eb0555339c7dab6acb49459e6",
+    "scripts/diagnose_grid64.py": "2fe9b29fa42d932a68a87518ccbb139dae1ef8b87df17bf246175f9f29635c2e",
+    "scripts/export_benchmark_evidence.py": "b1659f4071e0585a975febf00c3143108fedd849b2aa1f3e98392873b2266fb7",
+    "scripts/export_followup.py": "b75038884e7a5bd9651f3205e3654e8ce5833b2e6827d026c9205b7ac477327e",
+    "scripts/export_pipeline_evidence.py": "70c1b6f201f47e1cbe085e03ed267082561657c335868725c0409a4aba11fc72",
+    "scripts/fetch_model.py": "11270175c20cd19b41897e506f58a15ebe7bc464d8bae691885ee1192891d914",
+    "scripts/followup_entry.py": "b6b696c4e6d54bf258f17a60e7b7661b94e8a61681a7a5dfe8b8031fc265c40e",
+    "scripts/followup_micro.py": "6e85589e4755321d2f1db650fa0fba47d22b8705549cb04d5cb203509e689efa",
+    "scripts/followup_profile.py": "b6275e5db5ec0f408b406d3b887e1da2121042d3d602d67cf4a82c20769abc93",
+    "scripts/followup_queue.py": "32413277f66f1b10d2ffdcad66171a537dd2a39961428c2f43de46eeeb0a4e8e",
+    "scripts/followup_remaining.py": "4c0fd278062a9e6323aa7e246ef7f1e40b25cae7fdcfbf228931cb517ac8e86b",
+    "scripts/followup_scaling.py": "e23f3f9f3787af05f23501430b8068c9e4941260d86852234b93f46b1deac435",
+    "scripts/followup_trace_queue.py": "4de3445fdc717c67b19338eb83c193b9b057f3da57b02f4f7803d5edd9156638",
+    "scripts/gpu_entry.py": "f950746d194f74fb9b73193b1a7503027b527dcbc6d536ca522a44660bcebbd5",
+    "scripts/ingest_verified_model.py": "c1543f03b600e8886d9c419d0948113bea4765a1e8e46c9013d3cd1e11d3ae8f",
+    "scripts/make_manifest.py": "2e9287ad1acebc507929f79b9a7ebccc31b3ab5faba775535a79b19f6cd82d59",
+    "scripts/monitor_followup_clocks.py": "6ce60eabe0e06d912d6e701590d9c887aa4d1354a8654ca3384aa57b682aa224",
+    "scripts/package_verified_archive.py": "17563012f476d3362d3aac7c343a533e7dc59ba91f4ed375d4adc1e5b49f6caa",
+    "scripts/pipeline_entry.py": "0e1eb2a5b43f59deeabdfc615a1455f57969924a809ed6e0d07492937e99cbb4",
+    "scripts/plot_followup.py": "42dc0b7df7dcffab1971d4d0f1c0dd4c7cb98558d5a740047692bf1d0e3df006",
+    "scripts/preflight.py": "0360fdfc3e2dec8f67a236bc580b82fac91f877df7fcd2f064a620876d35d766",
+    "scripts/probe_cupti_correlation.py": "bf043d11e6c0cb42072f52c0c2efa8f98897654cb19e6800737a38d088adcb7f",
+    "scripts/probe_driver_correlation.py": "634d5bb918f1ed95b9ed95606f068fbdf017202734420b70777f103b1edae191",
+    "scripts/queue_grid64_diagnostic.py": "8b243203eed09bc9b6e6a005b1c2ab3a314b608786c098697f44eb84e7bb4190",
+    "scripts/run_benchmark_suite.py": "f5e8f3d1ccafeeae3d209728a192b9d4bb35cb45a4a4d27dbb5b452868088d24",
+    "scripts/run_cloud.py": "823f96c525a5377bdbcece7e1984d243aa14390d60a903455c3be3afb993d2d7",
+    "scripts/run_pipeline_suite.py": "fb309afbe51956ec37a200e6cd4c321f8908477a1fcd2994da912342928af9c8",
+    "scripts/summarize_pipeline_evidence.py": "8eee2d880e86aa844fb9e365c3710911db5c3b3c6cb1389307afc0e30886fcf3",
+    "scripts/validate_followup_local.py": "3ea2dafa95340dc01e578ca2055fcb3711a50145236f1205de9f9e879f035589",
+    "scripts/validate_local.py": "70ccfe05a6c3435a7232ea730c61a53f6de230c3b2bf63f3b7aa5864128cf46a",
+    "scripts/validate_pipeline_local.py": "e80166677d619f64f2eefef4238d3d597e9d01f17d273fbfc348b8f690ac7770",
+    "src/benchmark_transform.py": "350d522049b6dfefb07c88c13866dba7c9eabf25a28557981b04858244a69d2a",
+    "src/cupti_session.py": "82aedb28d738996fd604a55746504248bc1dd40e5cd10b8cf97581c42f89112b",
+    "src/pipeline_accounting.py": "3d0fa306512ebc0c6a00aca41aaa197aeed3b9e0e4801a6b8cf03e99470a5cec",
+    "src/pipeline_transform.py": "5d1305c056b71383019fab8ee8ef3f5301a375d51a1351dcd0fb3db896c82f04",
+    "src/reference.py": "355bc6f9e6cf20ecd3312db759e07020558be6d1cb904cb81387928486326d81",
+    "src/scope_extension.py": "3aa0e75056f3b80a555fba0b2deae20bcad177429e35096d4ca532efb1ca42d1",
+    "src/timing.py": "b6ce19514e8bafef11ec9b2e62a40062676a68f964247d6bf003579d3008fd52",
+    "tests/test_asset_reuse.py": "dce14663155a8ecdd6cefc075aed361798dd1fd1f1130f39ea68ef57d58f0b55",
+    "tests/test_benchmark_transform.py": "608b25100cb08536addcc88479a612eea0b030eda797ae383b2a0c37eeebebc4",
+    "tests/test_followup.py": "d151aa8f4ee31872d7c7287352aac26ca1cec23a0f25022112e7575983920232",
+    "tests/test_followup_micro.py": "85d31a79ba301e2e0e872e1649a236f579edc1fa34af864535cf943b2b7594b1",
+    "tests/test_followup_profile.py": "f2cb64cac026283ff2e81cfe469e1b54ff6042b87bfd257e732ca812f3180035",
+    "tests/test_pipeline.py": "cdd64139befd4b8e1aef9c92168510a1485b96955afc7d1ad2329c0cb45bba71",
+    "tests/test_preparation.py": "c8327cf2eecb24eea28f461118331aa7761895c9d67edcf73c2081e3c6f28a21",
+    "tests/test_transfer_audit.py": "5977a43693c81db450cf99d8561060457d2e0deec202dc5460dba8e684f613df"
+  },
+  "status": "PASS_CPU_CHECKS"
+}

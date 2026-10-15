@@ -1,0 +1,79 @@
+{
+  "utc_time": "2026-10-15T05:55:04.543232+00:00",
+  "python": "3.9.25 (main, Nov  3 2025, 22:33:05) \n[GCC 11.2.0]",
+  "platform": "Linux-5.4.0-182-generic-x86_64-with-glibc2.31",
+  "packages": {
+    "torch": "2.0.0+cu118",
+    "torchvision": "0.15.1+cu118",
+    "warp-lang": "0.10.1",
+    "taichi": "1.5.0",
+    "numpy": "1.24.1"
+  },
+  "allowlisted_execution_environment": {
+    "OMP_NUM_THREADS": "4",
+    "MAX_JOBS": null,
+    "CUDA_HOME": null
+  },
+  "source": {
+    "command": [
+      "/root/autodl-tmp/conda-envs/physgaussian/bin/python",
+      "/root/autodl-tmp/PhysGaussianPrep/scripts/check_source.py",
+      "/root/autodl-tmp/PhysGaussianPrep/runtime/PhysGaussian"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"repository\": \"https://github.com/XPandora/PhysGaussian.git\",\n  \"commit\": \"8339ed6aa2cd5d50e1001a254a3d95aea678a956\",\n  \"submodules\": {\n    \"gaussian-splatting\": \"d9fad7b3450bf4bd29316315032d57157e23a515\",\n    \"gaussian-splatting/submodules/diff-gaussian-rasterization\": \"59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d\",\n    \"gaussian-splatting/submodules/diff-gaussian-rasterization/third_party/glm\": \"5c46b9c07008ae65cb81ab79cd677ecc1934b903\",\n    \"gaussian-splatting/submodules/simple-knn\": \"44f764299fa305faf6ec5ebd99939e0508331503\"\n  },\n  \"excluded_optional_submodule\": \"gaussian-splatting/SIBR_viewers\",\n  \"model\": {\n    \"source\": \"official download_sample_model.sh at pinned commit\",\n    \"google_drive_id\": \"1zic8PNxUsYESyrVZ8Ywy-FxpmQ01PGpe\",\n    \"archive_name\": \"ficus_whitebg-trained.zip\",\n    \"directory\": \"ficus_whitebg-trained\",\n    \"expected_sha256\": null,\n    \"status\": \"NOT_DOWNLOADED; first observed hash is provenance, not publisher verification\"\n  }\n}\n",
+    "stderr": ""
+  },
+  "gpu_observation": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,uuid,driver_version,memory.total,pstate,clocks.sm,clocks.mem,power.limit,temperature.gpu",
+      "--format=csv"
+    ],
+    "returncode": 0,
+    "stdout": "name, uuid, driver_version, memory.total [MiB], pstate, clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W], temperature.gpu\nNVIDIA GeForce RTX 2080 Ti, GPU-6aa6efa3-bf11-c951-07ea-0ec640cb0419, 580.105.08, 11264 MiB, P8, 300 MHz, 405 MHz, 250.00 W, 35\n",
+    "stderr": ""
+  },
+  "nvcc": {
+    "command": [
+      "/usr/local/cuda-11.8/bin/nvcc",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2022 NVIDIA Corporation\nBuilt on Wed_Sep_21_10:33:58_PDT_2022\nCuda compilation tools, release 11.8, V11.8.89\nBuild cuda_11.8.r11.8/compiler.31833905_0\n",
+    "stderr": ""
+  },
+  "cpu": {
+    "command": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                       x86_64\nCPU op-mode(s):                     32-bit, 64-bit\nByte Order:                         Little Endian\nAddress sizes:                      46 bits physical, 48 bits virtual\nCPU(s):                             96\nOn-line CPU(s) list:                0-95\nThread(s) per core:                 2\nCore(s) per socket:                 24\nSocket(s):                          2\nNUMA node(s):                       2\nVendor ID:                          GenuineIntel\nCPU family:                         6\nModel:                              85\nModel name:                         Intel(R) Xeon(R) Platinum 8255C CPU @ 2.50GHz\nStepping:                           7\nFrequency boost:                    enabled\nCPU MHz:                            3100.013\nCPU max MHz:                        2501.0000\nCPU min MHz:                        1000.0000\nBogoMIPS:                           5000.00\nVirtualization:                     VT-x\nL1d cache:                          1.5 MiB\nL1i cache:                          1.5 MiB\nL2 cache:                           48 MiB\nL3 cache:                           71.5 MiB\nNUMA node0 CPU(s):                  0-23,48-71\nNUMA node1 CPU(s):                  24-47,72-95\nVulnerability Gather data sampling: Mitigation; Microcode\nVulnerability Itlb multihit:        KVM: Mitigation: Split huge pages\nVulnerability L1tf:                 Not affected\nVulnerability Mds:                  Not affected\nVulnerability Meltdown:             Not affected\nVulnerability Mmio stale data:      Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Retbleed:             Mitigation; Enhanced IBRS\nVulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl and seccomp\nVulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:           Mitigation; Enhanced IBRS, IBPB conditional, RSB filling, PBRSB-eIBRS SW sequence\nVulnerability Srbds:                Not affected\nVulnerability Tsx async abort:      Mitigation; TSX disabled\nFlags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 invpcid_single intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts pku ospke avx512_vnni md_clear flush_l1d arch_capabilities\n",
+    "stderr": ""
+  },
+  "execution_notes": [
+    "No model downloaded locally; existing frozen cloud asset bytes reverified True before this capture.",
+    "Common seed42, Taichi4GiB resource shim; bare has exact official statements and no frame/state hooks, not an untouched launcher.",
+    "Fresh processes, caches retained. Single experimental GPU queue. System Jupyter/TensorBoard present, no other compute process observed initially.",
+    "Frame window excludes frame-budget reduction, JSON serialization and snapshots; external process timer includes them.",
+    "P2G input fixed bytewise within each captured state/process; late cross-process trajectory states may differ.",
+    "Raster resolution scaling preserves FOV/pose/projection; unused camera placeholder allocation remains 800x800.",
+    "Power operations NONE. No automatic shutdown/reboot/release or cloud input/raw cleanup.",
+    "Waiting controller43292 replaced by45804 before any GPU child to tolerate partial upstream JSON reads; old status historical, not an active experiment."
+  ],
+  "scripts": {
+    "scripts/followup_entry.py": "b6b696c4e6d54bf258f17a60e7b7661b94e8a61681a7a5dfe8b8031fc265c40e",
+    "scripts/followup_queue.py": "32413277f66f1b10d2ffdcad66171a537dd2a39961428c2f43de46eeeb0a4e8e",
+    "scripts/followup_micro.py": "6e85589e4755321d2f1db650fa0fba47d22b8705549cb04d5cb203509e689efa",
+    "scripts/followup_scaling.py": "e23f3f9f3787af05f23501430b8068c9e4941260d86852234b93f46b1deac435",
+    "scripts/analyze_followup.py": "f8b68f79faa3c24f2c0f4eb99e0bbff99c1454c86cf5825425a50e249f66a157",
+    "scripts/followup_remaining.py": "4c0fd278062a9e6323aa7e246ef7f1e40b25cae7fdcfbf228931cb517ac8e86b",
+    "scripts/followup_profile.py": "b6275e5db5ec0f408b406d3b887e1da2121042d3d602d67cf4a82c20769abc93",
+    "scripts/followup_trace_queue.py": "4de3445fdc717c67b19338eb83c193b9b057f3da57b02f4f7803d5edd9156638",
+    "scripts/export_followup.py": "b75038884e7a5bd9651f3205e3654e8ce5833b2e6827d026c9205b7ac477327e",
+    "scripts/plot_followup.py": "679fad338f43de28f69855a1aa67315d351371b4af6f0bda6a014d624d7a95c9",
+    "scripts/capture_followup_provenance.py": "1a88d01b53f3d39b59ea15b7a81328d195b06c57680667b006ee674138771137",
+    "scripts/monitor_followup_clocks.py": "6ce60eabe0e06d912d6e701590d9c887aa4d1354a8654ca3384aa57b682aa224"
+  },
+  "asset_manifest_sha256": "56a9768a540b6b549dcbee3950b9fd95bbce1c22564ac3370d6d8363147c527a"
+}

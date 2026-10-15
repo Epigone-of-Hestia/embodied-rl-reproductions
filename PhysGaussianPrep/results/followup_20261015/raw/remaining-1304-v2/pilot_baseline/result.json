@@ -1,0 +1,908 @@
+{
+  "status": "COMPLETED_FINITE_REVIEW_REQUIRED",
+  "mode": "full",
+  "variant": "diagnostics-off",
+  "source_sha256": "7c4651e66b6f5162b51a243f00e7b13f53152048ebddf1d193b311bbb091f7e8",
+  "driver_sha256": "b6b696c4e6d54bf258f17a60e7b7661b94e8a61681a7a5dfe8b8031fc265c40e",
+  "config": {
+    "opacity_threshold": 0.02,
+    "rotation_degree": [
+      0.0
+    ],
+    "rotation_axis": [
+      0
+    ],
+    "substep_dt": 0.0001,
+    "frame_dt": 0.04,
+    "frame_num": 3,
+    "nu": 0.4,
+    "E": 2000000.0,
+    "material": "jelly",
+    "density": 200,
+    "g": [
+      0,
+      0,
+      0
+    ],
+    "grid_v_damping_scale": 0.9999,
+    "rpic_damping": 0.0,
+    "boundary_conditions": [
+      {
+        "type": "cuboid",
+        "point": [
+          1,
+          1,
+          0.5
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.28
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "start_time": 0,
+        "end_time": 1000.0,
+        "reset": 1
+      },
+      {
+        "type": "particle_impulse",
+        "force": [
+          -0.18,
+          0.0,
+          0.0
+        ],
+        "num_dt": 1,
+        "start_time": 0
+      }
+    ],
+    "additional_material_params": [
+      {
+        "point": [
+          1.0,
+          1.0,
+          1.5
+        ],
+        "size": [
+          1.0,
+          1.0,
+          0.5
+        ],
+        "nu": 0.4,
+        "E": 2000000.0,
+        "density": 70
+      }
+    ],
+    "mpm_space_vertical_upward_axis": [
+      0,
+      0,
+      1
+    ],
+    "mpm_space_viewpoint_center": [
+      0.95,
+      1.07,
+      1
+    ],
+    "default_camera_index": -1,
+    "show_hint": false,
+    "init_azimuthm": -36.7,
+    "init_elevation": 8.96,
+    "init_radius": 4.11,
+    "move_camera": true,
+    "delta_a": 0.4,
+    "delta_e": 0.0,
+    "delta_r": 0.0
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "host_frame_ms": 493.020912,
+      "stage_host_sum_ms": 492.86533699999995,
+      "stage_host_union_ms": 492.86533700000217,
+      "outside_stage_ms": 0.15557499999783886,
+      "stage_overlap_ms": -2.2168933355715126e-12,
+      "closure_residual_ms": 2.2168933355715126e-12,
+      "warmup": true,
+      "snapshot_frame": false,
+      "after_snapshot": false,
+      "micro_frame": false
+    },
+    {
+      "frame": 1,
+      "host_frame_ms": 388.885998,
+      "stage_host_sum_ms": 388.753871,
+      "stage_host_union_ms": 388.7538710000031,
+      "outside_stage_ms": 0.13212699999689903,
+      "stage_overlap_ms": -3.069544618483633e-12,
+      "closure_residual_ms": 3.069544618483633e-12,
+      "warmup": true,
+      "snapshot_frame": false,
+      "after_snapshot": false,
+      "micro_frame": false
+    },
+    {
+      "frame": 2,
+      "host_frame_ms": 386.145397,
+      "stage_host_sum_ms": 386.01505099999997,
+      "stage_host_union_ms": 386.01505099999906,
+      "outside_stage_ms": 0.13034600000094088,
+      "stage_overlap_ms": 9.094947017729282e-13,
+      "closure_residual_ms": -9.094947017729282e-13,
+      "warmup": true,
+      "snapshot_frame": false,
+      "after_snapshot": false,
+      "micro_frame": false
+    }
+  ],
+  "snapshots": {
+    "initial": {
+      "arrays": {
+        "particle_x": {
+          "sha256": "577c42259467702206b616bc136d0db1946dbf4816cb42b1628bc9b590adc712",
+          "shape": [
+            171553,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_v": {
+          "sha256": "8b4f42caf8acf6a0f6021c35cc16bfb1a5ecd9ace64b0a31047230ccbf0d7ecb",
+          "shape": [
+            171553,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_F": {
+          "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_F_trial": {
+          "sha256": "02408f82bfbed5108babe93b1ee1df762162ebd6ce290ddc99e2eff02fa30fa1",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_C": {
+          "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_cov": {
+          "sha256": "d9a60d6195fd9f97500ec6c0697cbc349380c4143f2f0b43dd30f86652b34579",
+          "shape": [
+            1029318
+          ],
+          "dtype": "float32"
+        },
+        "particle_R": {
+          "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_stress": {
+          "sha256": "691e9c1bfdbee560d1435eadafb42d9d458e80681728a49c27b7c0537eac186d",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_mass": {
+          "sha256": "85e40447e2f767e332907fd1674d47fb3ac3101fe7bfe94f9f6d8edecf317974",
+          "shape": [
+            171553
+          ],
+          "dtype": "float32"
+        },
+        "particle_vol": {
+          "sha256": "943fba96568619bacef64362dc6f85d749e8b748463fecc4c5b3b1981b8425fd",
+          "shape": [
+            171553
+          ],
+          "dtype": "float32"
+        },
+        "particle_density": {
+          "sha256": "4f3097b9b6f47878d141f08bd6900488ad3a98f5ad6eeae76a2217c7a54c358c",
+          "shape": [
+            171553
+          ],
+          "dtype": "float32"
+        }
+      },
+      "mass_sum": 7.873920070634085,
+      "file_sha256": "ed286f8161bdb1b850c9d90739977081ba60a2c50caf706f9e592934209e3774",
+      "bytes": 41175562,
+      "excluded_ms": 337.92832866311073
+    },
+    "frame_0002": {
+      "arrays": {
+        "particle_x": {
+          "sha256": "324978b4814d95d1a1381a44bec99212ca79c178df22eb4964576c73725ff406",
+          "shape": [
+            171553,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_v": {
+          "sha256": "12905787007ed308078af50438e146c5936dac95d67e8d9ab6c21de046e816ee",
+          "shape": [
+            171553,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_F": {
+          "sha256": "5183975df6f2115f4854731ab008877eaab3ddfcd3294cd6e3d73cc162c1c616",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_F_trial": {
+          "sha256": "627a512e37d575b93bce43cd7c6de665bc9ffac6950d878a742a868272e08787",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_C": {
+          "sha256": "f3568377f6bcd860be7f0b4b13855710a64935ca88f9ff29175e6acdb2f373b4",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_cov": {
+          "sha256": "aa7b1ff11edf95cbfeea621076dd97b08d9375c61b7555d915516c66806a460d",
+          "shape": [
+            1029318
+          ],
+          "dtype": "float32"
+        },
+        "particle_R": {
+          "sha256": "6f9cfbcc098691e50a24b95319bd048ede7ce0cdd11b3b1de1334f58305d19b2",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_stress": {
+          "sha256": "37885da83c22476e658fe5a86bbaa09d4934283bc5675b13b3a6573c9d760abe",
+          "shape": [
+            171553,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "particle_mass": {
+          "sha256": "85e40447e2f767e332907fd1674d47fb3ac3101fe7bfe94f9f6d8edecf317974",
+          "shape": [
+            171553
+          ],
+          "dtype": "float32"
+        },
+        "particle_vol": {
+          "sha256": "943fba96568619bacef64362dc6f85d749e8b748463fecc4c5b3b1981b8425fd",
+          "shape": [
+            171553
+          ],
+          "dtype": "float32"
+        },
+        "particle_density": {
+          "sha256": "4f3097b9b6f47878d141f08bd6900488ad3a98f5ad6eeae76a2217c7a54c358c",
+          "shape": [
+            171553
+          ],
+          "dtype": "float32"
+        },
+        "image": {
+          "sha256": "2582d03635029bad5e005d9a648bef186bc93d26b21e21f5dbbf84eef63b2e92",
+          "shape": [
+            3,
+            800,
+            800
+          ],
+          "dtype": "float32"
+        }
+      },
+      "mass_sum": 7.873920070634085,
+      "file_sha256": "27fc379822f137644d6aaaa7ad2108d25b467196731e9829bf2e4ef757a94c9b",
+      "bytes": 48855804,
+      "excluded_ms": 382.1996860206127
+    }
+  },
+  "common_adapter": "Seed 42, Taichi allocation 4 GiB; official statements unchanged in bare; no frame timers/snapshots there.",
+  "cache_policy": "Fresh process, existing driver/Warp caches retained",
+  "snapshot_boundary": "After simulation, derived covariance/rotation exports, rendering and frame completion; snapshot outside frame timing",
+  "device": {
+    "name": "NVIDIA GeForce RTX 2080 Ti",
+    "torch": "2.0.0+cu118",
+    "python": "3.9.25 (main, Nov  3 2025, 22:33:05) \n[GCC 11.2.0]",
+    "torch_stream": 0,
+    "warp_stream": 122129760
+  },
+  "actual": {
+    "particles": 171553,
+    "grid": 50,
+    "dx": 0.04,
+    "grid_shape": [
+      50,
+      50,
+      50
+    ],
+    "substeps": 400,
+    "dt": 0.0001,
+    "resolution": [
+      3,
+      800,
+      800
+    ],
+    "torch_peak_allocated_bytes": 390198784
+  },
+  "output_check": {
+    "png_count": 3,
+    "last_shape": [
+      800,
+      800,
+      3
+    ],
+    "last_std": 46.75633262548936
+  },
+  "stages": [
+    {
+      "frame": null,
+      "phase": "startup.upstream_imports",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 2186818945,
+      "end_ns": 2680415519,
+      "host_elapsed_ms": 493.596574
+    },
+    {
+      "frame": null,
+      "phase": "startup.framework_init",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 2680427068,
+      "end_ns": 3074613878,
+      "host_elapsed_ms": 394.18681
+    },
+    {
+      "frame": null,
+      "phase": "startup.definitions",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3074638876,
+      "end_ns": 3074682479,
+      "host_elapsed_ms": 0.043603
+    },
+    {
+      "frame": null,
+      "phase": "startup.cli_output_setup",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3074688071,
+      "end_ns": 3076701683,
+      "host_elapsed_ms": 2.013612
+    },
+    {
+      "frame": null,
+      "phase": "startup.config_decode",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3076714985,
+      "end_ns": 3076888063,
+      "host_elapsed_ms": 0.173078
+    },
+    {
+      "frame": null,
+      "phase": "startup.model_load",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3076894790,
+      "end_ns": 3389227569,
+      "host_elapsed_ms": 312.332779
+    },
+    {
+      "frame": null,
+      "phase": "startup.gaussian_preprocess",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3389246892,
+      "end_ns": 3492740493,
+      "host_elapsed_ms": 103.493601
+    },
+    {
+      "frame": null,
+      "phase": "startup.particle_fill",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3492761454,
+      "end_ns": 3492781436,
+      "host_elapsed_ms": 0.019982
+    },
+    {
+      "frame": null,
+      "phase": "startup.particle_volume_cov",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3492786444,
+      "end_ns": 3769209520,
+      "host_elapsed_ms": 276.423076
+    },
+    {
+      "frame": null,
+      "phase": "startup.solver_material_bc",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 3769227641,
+      "end_ns": 4054199738,
+      "host_elapsed_ms": 284.972097
+    },
+    {
+      "frame": null,
+      "phase": "startup.camera_basis",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4054212931,
+      "end_ns": 4056607226,
+      "host_elapsed_ms": 2.394295
+    },
+    {
+      "frame": null,
+      "phase": "startup.frame_setup",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4056620216,
+      "end_ns": 4056627884,
+      "host_elapsed_ms": 0.007668
+    },
+    {
+      "frame": 0,
+      "phase": "camera",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4394823497,
+      "end_ns": 4414763950,
+      "host_elapsed_ms": 19.940453
+    },
+    {
+      "frame": 0,
+      "phase": "mpm",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4414781640,
+      "end_ns": 4720490275,
+      "host_elapsed_ms": 305.708635
+    },
+    {
+      "frame": 0,
+      "phase": "simulation_output",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4720506783,
+      "end_ns": 4720514621,
+      "host_elapsed_ms": 0.007838
+    },
+    {
+      "frame": 0,
+      "phase": "mpm_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4720519150,
+      "end_ns": 4834730318,
+      "host_elapsed_ms": 114.211168
+    },
+    {
+      "frame": 0,
+      "phase": "derived_state_export",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4834736397,
+      "end_ns": 4835182481,
+      "host_elapsed_ms": 0.446084
+    },
+    {
+      "frame": 0,
+      "phase": "derived_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4835190969,
+      "end_ns": 4835239166,
+      "host_elapsed_ms": 0.048197
+    },
+    {
+      "frame": 0,
+      "phase": "geometry_transform",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4835243636,
+      "end_ns": 4836503466,
+      "host_elapsed_ms": 1.25983
+    },
+    {
+      "frame": 0,
+      "phase": "sh_colors",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4836514795,
+      "end_ns": 4857176179,
+      "host_elapsed_ms": 20.661384
+    },
+    {
+      "frame": 0,
+      "phase": "rasterizer",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4857190743,
+      "end_ns": 4858513813,
+      "host_elapsed_ms": 1.32307
+    },
+    {
+      "frame": 0,
+      "phase": "image_d2h",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4858525206,
+      "end_ns": 4864608849,
+      "host_elapsed_ms": 6.083643
+    },
+    {
+      "frame": 0,
+      "phase": "image_cpu_format",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4864619879,
+      "end_ns": 4874743689,
+      "host_elapsed_ms": 10.12381
+    },
+    {
+      "frame": 0,
+      "phase": "png_write",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4874759033,
+      "end_ns": 4887695139,
+      "host_elapsed_ms": 12.936106
+    },
+    {
+      "frame": 0,
+      "phase": "frame_drain",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4887711005,
+      "end_ns": 4887826124,
+      "host_elapsed_ms": 0.115119
+    },
+    {
+      "frame": 1,
+      "phase": "camera",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4888113834,
+      "end_ns": 4894508752,
+      "host_elapsed_ms": 6.394918
+    },
+    {
+      "frame": 1,
+      "phase": "mpm",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 4894520267,
+      "end_ns": 5135668093,
+      "host_elapsed_ms": 241.147826
+    },
+    {
+      "frame": 1,
+      "phase": "simulation_output",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5135683572,
+      "end_ns": 5135689778,
+      "host_elapsed_ms": 0.006206
+    },
+    {
+      "frame": 1,
+      "phase": "mpm_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5135694109,
+      "end_ns": 5250213556,
+      "host_elapsed_ms": 114.519447
+    },
+    {
+      "frame": 1,
+      "phase": "derived_state_export",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5250222282,
+      "end_ns": 5250526136,
+      "host_elapsed_ms": 0.303854
+    },
+    {
+      "frame": 1,
+      "phase": "derived_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5250533295,
+      "end_ns": 5250581473,
+      "host_elapsed_ms": 0.048178
+    },
+    {
+      "frame": 1,
+      "phase": "geometry_transform",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5250585576,
+      "end_ns": 5252015294,
+      "host_elapsed_ms": 1.429718
+    },
+    {
+      "frame": 1,
+      "phase": "sh_colors",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5252027487,
+      "end_ns": 5254934115,
+      "host_elapsed_ms": 2.906628
+    },
+    {
+      "frame": 1,
+      "phase": "rasterizer",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5254945378,
+      "end_ns": 5255714497,
+      "host_elapsed_ms": 0.769119
+    },
+    {
+      "frame": 1,
+      "phase": "image_d2h",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5255724648,
+      "end_ns": 5258290081,
+      "host_elapsed_ms": 2.565433
+    },
+    {
+      "frame": 1,
+      "phase": "image_cpu_format",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5258299851,
+      "end_ns": 5264206520,
+      "host_elapsed_ms": 5.906669
+    },
+    {
+      "frame": 1,
+      "phase": "png_write",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5264218698,
+      "end_ns": 5276875723,
+      "host_elapsed_ms": 12.657025
+    },
+    {
+      "frame": 1,
+      "phase": "frame_drain",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5276889522,
+      "end_ns": 5276988372,
+      "host_elapsed_ms": 0.09885
+    },
+    {
+      "frame": 2,
+      "phase": "camera",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5277275957,
+      "end_ns": 5284082473,
+      "host_elapsed_ms": 6.806516
+    },
+    {
+      "frame": 2,
+      "phase": "mpm",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5284092959,
+      "end_ns": 5524335191,
+      "host_elapsed_ms": 240.242232
+    },
+    {
+      "frame": 2,
+      "phase": "simulation_output",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5524351572,
+      "end_ns": 5524360238,
+      "host_elapsed_ms": 0.008666
+    },
+    {
+      "frame": 2,
+      "phase": "mpm_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5524365204,
+      "end_ns": 5638847796,
+      "host_elapsed_ms": 114.482592
+    },
+    {
+      "frame": 2,
+      "phase": "derived_state_export",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5638856060,
+      "end_ns": 5639202970,
+      "host_elapsed_ms": 0.34691
+    },
+    {
+      "frame": 2,
+      "phase": "derived_dependency_wait",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5639211417,
+      "end_ns": 5639267839,
+      "host_elapsed_ms": 0.056422
+    },
+    {
+      "frame": 2,
+      "phase": "geometry_transform",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5639271938,
+      "end_ns": 5640251091,
+      "host_elapsed_ms": 0.979153
+    },
+    {
+      "frame": 2,
+      "phase": "sh_colors",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5640263268,
+      "end_ns": 5641569794,
+      "host_elapsed_ms": 1.306526
+    },
+    {
+      "frame": 2,
+      "phase": "rasterizer",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5641580867,
+      "end_ns": 5642114960,
+      "host_elapsed_ms": 0.534093
+    },
+    {
+      "frame": 2,
+      "phase": "image_d2h",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5642125932,
+      "end_ns": 5644732358,
+      "host_elapsed_ms": 2.606426
+    },
+    {
+      "frame": 2,
+      "phase": "image_cpu_format",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5644742300,
+      "end_ns": 5650661952,
+      "host_elapsed_ms": 5.919652
+    },
+    {
+      "frame": 2,
+      "phase": "png_write",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5650673308,
+      "end_ns": 5663310107,
+      "host_elapsed_ms": 12.636799
+    },
+    {
+      "frame": 2,
+      "phase": "frame_drain",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 5663323816,
+      "end_ns": 5663412880,
+      "host_elapsed_ms": 0.089064
+    },
+    {
+      "frame": 2,
+      "phase": "shutdown.video",
+      "parent": null,
+      "status": "COMPLETED",
+      "start_ns": 6048968800,
+      "end_ns": 6049063339,
+      "host_elapsed_ms": 0.094539
+    }
+  ],
+  "waits": [
+    {
+      "frame": 0,
+      "parent_phase": "mpm_dependency_wait",
+      "reason": "mpm_to_export",
+      "host_wait_ms": 114.202132
+    },
+    {
+      "frame": 0,
+      "parent_phase": "derived_dependency_wait",
+      "reason": "exports_to_torch",
+      "host_wait_ms": 0.043746
+    },
+    {
+      "frame": 0,
+      "parent_phase": "frame_drain",
+      "reason": "frame_end",
+      "host_wait_ms": 0.108803
+    },
+    {
+      "frame": 1,
+      "parent_phase": "mpm_dependency_wait",
+      "reason": "mpm_to_export",
+      "host_wait_ms": 114.511178
+    },
+    {
+      "frame": 1,
+      "parent_phase": "derived_dependency_wait",
+      "reason": "exports_to_torch",
+      "host_wait_ms": 0.043808
+    },
+    {
+      "frame": 1,
+      "parent_phase": "frame_drain",
+      "reason": "frame_end",
+      "host_wait_ms": 0.092387
+    },
+    {
+      "frame": 2,
+      "parent_phase": "mpm_dependency_wait",
+      "reason": "mpm_to_export",
+      "host_wait_ms": 114.475295
+    },
+    {
+      "frame": 2,
+      "parent_phase": "derived_dependency_wait",
+      "reason": "exports_to_torch",
+      "host_wait_ms": 0.05154
+    },
+    {
+      "frame": 2,
+      "parent_phase": "frame_drain",
+      "reason": "frame_end",
+      "host_wait_ms": 0.082794
+    }
+  ]
+}

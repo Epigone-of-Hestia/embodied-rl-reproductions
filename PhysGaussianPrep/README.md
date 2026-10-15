@@ -1,5 +1,11 @@
 # PhysGaussian：MPM + 3DGS 云 GPU 复现准备包
 
+最新阶段（2026-10-15后续四项）：[开销扰动 多时刻质量 P2G与规模报告](results/followup_20261015/report.zh-CN.md)。40个开销进程、10条125帧质量轨迹、5进程×3入口P2G恢复基准完成；规模7个pilot中64³数值发散/越界失败，另6组各5正式进程完成。主队列98进程97成功1失败，完成5067轨迹帧；另1个保护诊断在子步索引13拦截危险P2G。两代表CUPTI均100%归因、无丢记录。基准389.742ms/帧、MPM及等待91.83%；没有实施新算子或硬件优化。
+
+本轮安全full/minimal帧窗口比0.9911–1.0055，不称零开销；原版组内末态stress相对L2中位4.6037%，跨组4.5947%。C第96帧相对误差高于末态，须同时看绝对误差与多时点。验收规则见`configs/followup_protocol.json`，所有配对、输入清单/哈希、失败和云端raw索引在`results/followup_20261015`。模型与完整NPZ不在本机或Git，云端输入/raw、源码/独立环境保留，禁止自动关机、重启、释放或清理。
+
+以下早上流程和10月14日记录是历史阶段，不能代替上述新增任务。
+
 阶段更新（2026-10-14）：RTX 2080 Ti 独立环境和官方三帧 GPU 功能验收已通过；进一步完成独立进程重复基准、诊断同步开销改动和 CUDA kernel profiling。正式结果与质量边界见 `results/baseline_20261014/README.md`；早期环境/验收见 [云端阶段记录](results/cloud_20261014/README.md)。本阶段是官方 ficus 前向实验，不是完整论文复现。
 
 最新结果（2026-10-15）：[完整流程开销与长轨迹报告](results/pipeline_20261015/README.md)。直接CUPTI归因修复已通过，8组pilot、40次正式进程测量、两条125帧长轨迹均完成且分析无失败；10段启动/代表帧活动100%归因，无丢记录/无效时间戳。关闭诊断后async无I/O375.986ms、含I/O395.976ms；同批帧MPM调用和依赖等待占壁钟91.95%。长轨迹应力相对L2差4.584%，不称完全物理一致。服务器与原始结果保留，不自动关机。
@@ -10,7 +16,7 @@
 
 - 固定 PhysGaussian 和必需子模块的完整 SHA；核对 6 个官方小文件及模型下载 ID。
 - CPU 标准库参考算例：二次 B-spline 的 27 点插值、PIC P2G/G2P、协方差变换、前向透明度混合。不是完整 MPM/APIC 求解器或 3DGS rasterizer。
-- 40 个 CPU 单元测试（测量阶段39项，后处理新增传输/清零区分1项），覆盖数值性质、异常输入、ZIP路径安全、计时同步顺序、配置边界、受保护AST插桩、区间并集、GPU归因、编号碰撞负向检查和同步扰动配对。
+- 50 个 CPU 单元测试（早上40项，新增AST/相机、恢复控制和profile边界10项），覆盖数值性质、异常输入、ZIP路径安全、计时同步顺序、配置边界、受保护AST插桩、区间并集、GPU归因、编号碰撞负向检查和同步扰动配对。CPU模拟不替代真实GPU pilot。
 - 云端下载、独立环境安装、预检、三帧功能检查、阶段诊断及固定状态渲染计时入口。
 - 轻量测试证据和 SHA256 manifest；不归档论文、模型、上游完整源码、密码或令牌。
 
@@ -62,7 +68,9 @@ python scripts/make_manifest.py
 python scripts/make_manifest.py --verify
 ```
 
-本次本机 Python 3.12 只用于标准库准备工具，既不代表官方支持 Python 3.12，也没有安装 Torch/CUDA/模型。上游小文件审计可运行 `python scripts/audit_upstream.py`（需要已认证 gh；只读公开上游）。测试结果在 `results/`。
+本机 Python3.12只用于准备、CPU控制逻辑测试及轻量后处理，不代表官方支持该Python版本。本轮使用已有NumPy2.4.4／Matplotlib；未在本机安装GPU依赖、下载模型或执行GPU计算。新增AST测试需要固定官方小源码，可先运行 `python scripts/audit_upstream.py`（已认证gh，只读公开上游，不下载模型），测试会读取`runtime/upstream-reference/gs_simulation.py`；云端也可直接读取已恢复的官方树。测试结果在`results/`。
+
+后续四项的控制器是本次campaign的冻结版本，保留历史run-id依赖，不应原样重跑或覆盖既有目录。新一轮须明确新tag、恢复基准配置及源/资产、重新pilot再冻结身份。若是全新恢复目录，可将已归档的`results/followup_20261015/raw/overhead-1255-v1/external_bare_025_00_config.json`恢复为控制器所读取的`runtime/runs/pipeline-formal-cupti-20261015-001/config.json`；这只是冻结输入配置，不表示旧GPU进程在运行。不要为此重装已有独立环境。
 
 ## 下一阶段验收和失败记录
 

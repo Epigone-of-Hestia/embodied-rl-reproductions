@@ -1,0 +1,205 @@
+test_escape_path_is_never_reused (test_asset_reuse.AssetReuseTests.test_escape_path_is_never_reused) ... ERROR
+test_only_verified_matching_bytes_are_reused (test_asset_reuse.AssetReuseTests.test_only_verified_matching_bytes_are_reused) ... ERROR
+test_all_modes_compile (test_benchmark_transform.TransformTests.test_all_modes_compile) ... ok
+test_ambiguous_loop_rejected (test_benchmark_transform.TransformTests.test_ambiguous_loop_rejected) ... ok
+test_hash_must_match (test_benchmark_transform.TransformTests.test_hash_must_match) ... ok
+test_missing_io_anchor_rejected (test_benchmark_transform.TransformTests.test_missing_io_anchor_rejected) ... ok
+test_semantics_and_fences (test_benchmark_transform.TransformTests.test_semantics_and_fences) ... ok
+test_unknown_mode (test_benchmark_transform.TransformTests.test_unknown_mode) ... ok
+test_both_safe_paths_compile (test_followup.FollowupTests.test_both_safe_paths_compile) ... ok
+test_camera_keeps_fov_and_pose (test_followup.FollowupTests.test_camera_keeps_fov_and_pose) ... ok
+test_minimal_removes_stage_contexts_only (test_followup.FollowupTests.test_minimal_removes_stage_contexts_only) ... ok
+test_pinned_source (test_followup.FollowupTests.test_pinned_source) ... ok
+test_scaling_checked_anchors (test_followup.FollowupTests.test_scaling_checked_anchors) ... ok
+test_source_hash_guard (test_followup.FollowupTests.test_source_hash_guard) ... ok
+test_computational_order_and_substep_count (test_pipeline.PipelineTests.test_computational_order_and_substep_count) ... ok
+test_exception_is_not_completed (test_pipeline.PipelineTests.test_exception_is_not_completed) ... ok
+test_external_annotation_attribution (test_pipeline.PipelineTests.test_external_annotation_attribution) ... ok
+test_gpu_launch_not_gpu_timestamp_attribution (test_pipeline.PipelineTests.test_gpu_launch_not_gpu_timestamp_attribution) ... ok
+test_hash_guard (test_pipeline.PipelineTests.test_hash_guard) ... ok
+test_host_partition_nested_not_double_counted (test_pipeline.PipelineTests.test_host_partition_nested_not_double_counted) ... ok
+test_isolation_pairing_not_independent_medians (test_pipeline.PipelineTests.test_isolation_pairing_not_independent_medians) ... ok
+test_missing_export_guard (test_pipeline.PipelineTests.test_missing_export_guard) ... ok
+test_plan_counts_and_reversal (test_pipeline.PipelineTests.test_plan_counts_and_reversal) ... ok
+test_unassigned_is_not_pass (test_pipeline.PipelineTests.test_unassigned_is_not_pass) ... ok
+test_union_not_sum (test_pipeline.PipelineTests.test_union_not_sum) ... ok
+test_unlinked_correlation_id_collision_is_not_external_ancestry (test_pipeline.PipelineTests.test_unlinked_correlation_id_collision_is_not_external_ancestry) ... ok
+test_verified_cupti_link_is_not_an_id_guess (test_pipeline.PipelineTests.test_verified_cupti_link_is_not_an_id_guess) ... ok
+test_archive_accepts_model (test_preparation.InfrastructureTests.test_archive_accepts_model) ... ERROR
+test_archive_rejects_traversal (test_preparation.InfrastructureTests.test_archive_rejects_traversal) ... ERROR
+test_cpu_preflight_does_not_import_gpu_packages (test_preparation.InfrastructureTests.test_cpu_preflight_does_not_import_gpu_packages) ... ok
+test_fixed_repeats (test_preparation.InfrastructureTests.test_fixed_repeats) ... ok
+test_nearest_rank_summary (test_preparation.InfrastructureTests.test_nearest_rank_summary) ... ok
+test_no_fabricated_gpu_metrics (test_preparation.InfrastructureTests.test_no_fabricated_gpu_metrics) ... ok
+test_smoke_config_only_shortens_duration (test_preparation.InfrastructureTests.test_smoke_config_only_shortens_duration) ... ok
+test_source_lock (test_preparation.InfrastructureTests.test_source_lock) ... ok
+test_timer_synchronizes_before_and_after (test_preparation.InfrastructureTests.test_timer_synchronizes_before_and_after) ... ok
+test_alpha_blend (test_preparation.ReferenceTests.test_alpha_blend) ... ok
+test_alpha_order_matters (test_preparation.ReferenceTests.test_alpha_order_matters) ... ok
+test_constant_velocity_round_trip (test_preparation.ReferenceTests.test_constant_velocity_round_trip) ... ok
+test_covariance_rotation (test_preparation.ReferenceTests.test_covariance_rotation) ... ok
+test_covariance_scale (test_preparation.ReferenceTests.test_covariance_scale) ... ok
+test_invalid_input (test_preparation.ReferenceTests.test_invalid_input) ... ok
+test_p2g_mass_momentum (test_preparation.ReferenceTests.test_p2g_mass_momentum) ... ok
+test_partition_unity_and_linear_reproduction (test_preparation.ReferenceTests.test_partition_unity_and_linear_reproduction) ... ok
+test_pic_dissipation_not_energy_conservation (test_preparation.ReferenceTests.test_pic_dissipation_not_energy_conservation) ... ok
+test_device_initialization_is_not_a_copy (test_transfer_audit.TransferAuditTests.test_device_initialization_is_not_a_copy) ... ok
+
+======================================================================
+ERROR: test_escape_path_is_never_reused (test_asset_reuse.AssetReuseTests.test_escape_path_is_never_reused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ChatGPT������\�����������Ķ�\3DGS+VLA\���������\������֤_20261015\PhysGaussianPrep\tests\test_asset_reuse.py", line 33, in test_escape_path_is_never_reused
+    (base / 'asset_manifest.json').write_text(json.dumps(expected))
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpcw6gq3e_\\asset_manifest.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpcw6gq3e_'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ChatGPT������\�����������Ķ�\3DGS+VLA\���������\������֤_20261015\PhysGaussianPrep\tests\test_asset_reuse.py", line 30, in test_escape_path_is_never_reused
+    with tempfile.TemporaryDirectory() as folder:
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpcw6gq3e_'
+
+======================================================================
+ERROR: test_only_verified_matching_bytes_are_reused (test_asset_reuse.AssetReuseTests.test_only_verified_matching_bytes_are_reused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ChatGPT������\�����������Ķ�\3DGS+VLA\���������\������֤_20261015\PhysGaussianPrep\tests\test_asset_reuse.py", line 17, in test_only_verified_matching_bytes_are_reused
+    data.write_bytes(b'fixed bytes')
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpdk_k5l6q\\model.ply'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpdk_k5l6q'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ChatGPT������\�����������Ķ�\3DGS+VLA\���������\������֤_20261015\PhysGaussianPrep\tests\test_asset_reuse.py", line 14, in test_only_verified_matching_bytes_are_reused
+    with tempfile.TemporaryDirectory() as folder:
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpdk_k5l6q'
+
+======================================================================
+ERROR: test_archive_accepts_model (test_preparation.InfrastructureTests.test_archive_accepts_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpkkok0y6d'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ChatGPT������\�����������Ķ�\3DGS+VLA\���������\������֤_20261015\PhysGaussianPrep\tests\test_preparation.py", line 117, in test_archive_accepts_model
+    with zipfile.ZipFile(buffer) as zf, tempfile.TemporaryDirectory() as temp:
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpkkok0y6d'
+
+======================================================================
+ERROR: test_archive_rejects_traversal (test_preparation.InfrastructureTests.test_archive_rejects_traversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpi_mwd50c'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ChatGPT������\�����������Ķ�\3DGS+VLA\���������\������֤_20261015\PhysGaussianPrep\tests\test_preparation.py", line 109, in test_archive_rejects_traversal
+    with zipfile.ZipFile(buffer) as zf, tempfile.TemporaryDirectory() as temp:
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\Aroma\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\Aroma\\AppData\\Local\\Packages\\sandbox.{a555cd52-a848-4b7c-93b8-26248690417a}\\AC\\Temp\\tmpi_mwd50c'
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.462s
+
+FAILED (errors=4)
