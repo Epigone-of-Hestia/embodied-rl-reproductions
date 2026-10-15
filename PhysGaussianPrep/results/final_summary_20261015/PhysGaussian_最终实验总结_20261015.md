@@ -2,6 +2,8 @@
 
 实验日期：2026年10月14日至15日。用途：组内汇报与下一阶段优化立项。
 
+归档说明：本独立版的配图与核验资料指向私有 GitHub 固定版本，访问需要仓库权限；离线阅读请完整解压同名汇报资料包，包内文稿保留相对配图路径。两版实验正文相同。
+
 ## 一 汇报结论
 
 本轮完成了 PhysGaussian 官方预训练 ficus 场景的物理仿真与渲染前向复现，建立了可追溯的完整流程计时、GPU 活动归因、长轨迹质量对照和固定输入算子基准。**目前解决的是“流程是否跑通、时间花在哪里、哪些改动已有证据、下一步应优化什么”，不是完成整篇论文评测或实现新硬件加速器。**
@@ -32,7 +34,7 @@
 
 ### 算法执行流程
 
-![PhysGaussian前向流程与MPM子步依赖](PhysGaussian_最终实验总结_配图_20261015/01_实验流程.png)
+![PhysGaussian前向流程与MPM子步依赖](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/raw/86fd08c45d84bc317882b12ec727801b39b07542/PhysGaussianPrep/results/final_summary_20261015/PhysGaussian_最终实验总结_配图_20261015/01_实验流程.png)
 
 图1为本项目按固定源码整理的执行流程，不是论文原图。初始化只执行一次；相机准备之后，每帧先进行400个物理子步，再导出高斯所需状态，完成坐标、协方差和球谐颜色处理，最后渲染并输出图片。
 
@@ -96,7 +98,7 @@ A 的10段已记录 GPU 活动均100%归因，丢记录、无效时间戳和收�
 
 MPM调用与后继等待合计 **362.924 ms，占91.95%**。116.699 ms等待主要承接先前提交的设备工作，不能作为“删除同步即可省去的CPU浪费”。图像回传、CPU格式及PNG合计 **21.757 ms，占5.51%**；其中PNG项也不等于SSD持久化延迟。
 
-![主机壁钟与GPU活动各自分账](PhysGaussian_最终实验总结_配图_20261015/02_主机与GPU开销.png)
+![主机壁钟与GPU活动各自分账](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/raw/86fd08c45d84bc317882b12ec727801b39b07542/PhysGaussianPrep/results/final_summary_20261015/PhysGaussian_最终实验总结_配图_20261015/02_主机与GPU开销.png)
 
 图2的上图来自100个正式帧，下图来自独立剖析的第65帧。两者各自归一化为100%，不能相加，也不能把下图某个占比直接解释为上图同百分比的整帧收益。
 
@@ -182,7 +184,7 @@ B 在5个独立进程中，各捕获第1、65、125帧首子步的精确 P2G 入
 
 ### 规模变化揭示趋势但不等于质量等价优化
 
-![单因素规模变化与独立进程波动](PhysGaussian_最终实验总结_配图_20261015/03_规模与负载.png)
+![单因素规模变化与独立进程波动](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/raw/86fd08c45d84bc317882b12ec727801b39b07542/PhysGaussianPrep/results/final_summary_20261015/PhysGaussian_最终实验总结_配图_20261015/03_规模与负载.png)
 
 | 配置 | 实际规模 | 帧均值 ± 进程样本标准差 ms | MPM及等待占同批壁钟 |
 | --- | --- | ---: | ---: |
@@ -307,7 +309,7 @@ CUDA Graph降低重复工作流的CPU发射成本，但本环境仍是CUDA11.8�
 | 完整流程批次A | [固定版本报告](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/016390323960149e46bf752f89bee937415f6d00/PhysGaussianPrep/results/pipeline_20261015/README.md)，主机/GPU/启动/传输及长轨迹证据 |
 | 后续验证批次B | [固定版本报告](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c707e004e79a8d60cbd899053944c72b806c7872/PhysGaussianPrep/results/followup_20261015/report.zh-CN.md)，配对质量、固定状态、规模与失败分支 |
 | 早期历史基线 | [固定版本报告](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/882ebeabb4fe84099675232b22153afc4b5cb2a4/PhysGaussianPrep/results/baseline_20261014/README.md)，旧节点诊断开销优化，不与新节点混算 |
-| 本总结的算术与图 | [计算与来源](PhysGaussian_最终实验总结_配图_20261015/计算与来源.json)，保存原报告/统计文件身份及绘图数据；[核对回执](PhysGaussian_最终实验总结_配图_20261015/核对回执.json) |
+| 本总结的算术与图 | [计算与来源](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/86fd08c45d84bc317882b12ec727801b39b07542/PhysGaussianPrep/results/final_summary_20261015/PhysGaussian_最终实验总结_配图_20261015/计算与来源.json)，保存原报告/统计文件身份及绘图数据；[核对回执](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/86fd08c45d84bc317882b12ec727801b39b07542/PhysGaussianPrep/results/final_summary_20261015/PhysGaussian_最终实验总结_配图_20261015/核对回执.json) |
 | 全量数据 | [GitHub Release](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-cloud-preservation-20261015)，9卷压缩载荷及清单、恢复器和回执 |
 
 证据仓库为私有，组员访问需具备仓库权限。原始三份报告作为历史证据保持不改；图1至图3是本总结新绘制的实验图，表中推算均与实测分开。
