@@ -368,6 +368,21 @@ def finalize():
                "actions_used": False, "old_server_contacted": False,
                "cleanup_status": "NOT_YET_DONE", "verification_location": "Control workstation memory; no readback payload file written."}
     save(HERE / "VERIFICATION.json", receipt)
+    publish_verified_archive()
+
+
+def publish_verified_archive():
+    state = json.loads(STATE.read_text(encoding="utf8"))
+    receipt = json.loads((HERE / "VERIFICATION.json").read_text(encoding="utf8"))
+    assert receipt["status"] == "VERIFIED_GIT_AND_FULL_RELEASE_READBACK_BEFORE_CLEANUP"
+    assert len(receipt["assets"]) == 4 and all(x["full_readback"] for x in receipt["assets"])
+    assert receipt["release_id"] == state["release_id"] and receipt["final_commit"] == state["final_git"]["commit"]
+    release = api("GET", API + f"/releases/{state['release_id']}")
+    report_bytes = (SOURCE / REPORT).read_bytes()
+    current_assets = {x["id"]: x for x in api("GET", API + f"/releases/{state['release_id']}/assets?per_page=100")}
+    for item in receipt["assets"]:
+        current = current_assets[item["asset_id"]]
+        assert current["digest"] == "sha256:" + item["sha256"] and current["size"] == item["bytes"]
     state["verification_git"] = git_publish({PREFIX + "/VERIFICATION.json": (HERE / "VERIFICATION.json").read_bytes()},
                                             "Record full archive readback verification before local cleanup")
     save(STATE, state)
@@ -385,7 +400,7 @@ def finalize():
                       "final_commit": state["final_git"]["commit"],
                       "receipt_commit": state["verification_git"]["commit"],
                       "report_sha256": state["report_sha256"], "report_bytes": len(report_bytes),
-                      "snapshot_files": state["archived_files"], "release_assets": len(verified) + 1}), flush=True)
+                      "snapshot_files": state["archived_files"], "release_assets": len(receipt["assets"]) + 1}), flush=True)
 
 
 def receipt():
@@ -416,6 +431,6 @@ def receipt():
 
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
-    args.add_argument("phase", choices=["preflight", "finalize", "receipt"])
+    args.add_argument("phase", choices=["preflight", "finalize", "publish", "receipt"])
     phase = args.parse_args().phase
-    {"preflight": preflight, "finalize": finalize, "receipt": receipt}[phase]()
+    {"preflight": preflight, "finalize": finalize, "publish": publish_verified_archive, "receipt": receipt}[phase]()
