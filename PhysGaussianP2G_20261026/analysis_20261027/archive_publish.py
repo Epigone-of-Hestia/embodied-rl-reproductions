@@ -9,7 +9,10 @@ def api(path,body=None,method=None,raw=False):
     cmd=['gh','api',f'repos/{REPO}/{path}'.rstrip('/')];data=None
     if raw:cmd+=['-H','Accept: application/octet-stream']
     if body is not None:cmd+=['--method',method or 'POST','--input','-'];data=json.dumps(body,ensure_ascii=False).encode()
-    p=subprocess.run(cmd,input=data,capture_output=True,timeout=180)
+    for attempt in range(3 if body is None else 1):
+        p=subprocess.run(cmd,input=data,capture_output=True,timeout=180)
+        if p.returncode==0:break
+        if body is None and attempt<2:time.sleep(1+attempt)
     if p.returncode:raise RuntimeError('GitHub API failed '+path.split('?')[0])
     return p.stdout if raw else json.loads(p.stdout)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -53,7 +56,7 @@ def core_files():
     for p in (ROOT/'优化实现').glob('*'):
         if p.is_file() and p.suffix in ['.py','.cu']:add(p,'src/'+p.name)
     for p in (ROOT/'数值分析_20261027').glob('*'):
-        if p.is_file() and p.name!='mpm_utils_pinned.py' and p.suffix in ['.py','.json']:add(p,'analysis_20261027/'+p.name)
+        if p.is_file() and p.name!='mpm_utils_pinned.py' and p.suffix in ['.py','.json','.ps1','.md']:add(p,'analysis_20261027/'+p.name)
     for name in ['PhysGaussian_P2G优化实测报告_20261026.pdf','PhysGaussian_P2G优化实测报告_20261026.md','P2G数值偏差分析_20261027.md']:
         add(ROOT/name,'reports/'+name)
     for p in (ROOT/'实测证据/campaign-v4b-20261026-evidence').glob('campaign-v4b-20261026/quality_*_00/**/*.png'):

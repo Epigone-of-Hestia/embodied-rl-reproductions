@@ -10,7 +10,7 @@ class Handler(BaseHTTPRequestHandler):
             Handler.credential_used=True
             value=subprocess.check_output(['gh','auth','token'],stderr=subprocess.DEVNULL,timeout=15).strip()
             self.send_response(200);self.send_header('Content-Length',str(len(value)));self.end_headers();self.wfile.write(value);del value;return
-        match=re.fullmatch('/asset/(\d+)',self.path)
+        match=re.fullmatch(r'/asset/(\d+)',self.path)
         if not match:return self.send_error(404)
         p=subprocess.run(['gh','api',f'repos/{REPO}/releases/424506868'],capture_output=True,timeout=30)
         if p.returncode:return self.send_error(502)

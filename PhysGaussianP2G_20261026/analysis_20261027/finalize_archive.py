@@ -34,13 +34,34 @@ def receipts():
     archive.write('FINAL_RECEIPT_PUBLICATION.json',proof);print(json.dumps({'commit':proof['commit'],'receipts':len(proof['files'])}))
 def small_assets():
     assets=archive.api(f'releases/{archive.RELEASE}/assets?per_page=100');proof=[]
+    cloud=json.loads((OUT/'CLOUD_VERIFICATION.json').read_text(encoding='utf-8'))
+    cloud_tree=archive.tree(cloud['metadata_commit'])
     for a in assets:
         if a['name'].startswith('payload.tar.gz.part'):continue
         data=archive.api(f'releases/assets/{a["id"]}?download=1&nonce={time.time_ns()}',raw=True)
         if len(data)!=a['size']:raise RuntimeError('small asset size mismatch')
         digest=archive.sha(data)
         if a.get('digest') and a['digest']!='sha256:'+digest:raise RuntimeError('small asset server digest mismatch')
-        proof.append({'name':a['name'],'asset_id':a['id'],'bytes':len(data),'sha256':digest})
+        expected_path=PREFIX+'archive/'+a['name']
+        if expected_path in cloud_tree:
+            expected=base64.b64decode(archive.api('git/blobs/'+cloud_tree[expected_path]['sha'])['content'])
+            if data!=expected:raise RuntimeError('Release/Git metadata mismatch '+a['name'])
+            expected_source='verified immutable cloud metadata commit'
+        elif a['name']=='VERIFICATION.json':
+            if data!=(OUT/'CLOUD_VERIFICATION.json').read_bytes():raise RuntimeError('cloud proof asset mismatch')
+            expected_source='cloud full-readback receipt'
+        elif (OUT/a['name']).is_file():
+            if data!=(OUT/a['name']).read_bytes():raise RuntimeError('local metadata asset mismatch')
+            expected_source='local stage source'
+        elif a['name']=='PhysGaussian_P2G_results_20261026.zip':
+            if digest!=archive.sha((ROOT/'PhysGaussian_P2G优化实测资料包_20261026.zip').read_bytes()):raise RuntimeError('report ZIP mismatch')
+            expected_source='original reviewed report ZIP'
+        elif a['name']=='PhysGaussian_MPM_meeting_delivery_20261026.zip':
+            path=ROOT.parent.parent/'会议与计划/20261026_MPM组会交付/PhysGaussian_MPM_组会交付包_20261026.zip'
+            if digest!=archive.sha(path.read_bytes()):raise RuntimeError('meeting delivery ZIP mismatch')
+            expected_source='original reviewed MPM group meeting delivery ZIP'
+        else:raise RuntimeError('unexpected small asset requires source comparison '+a['name'])
+        proof.append({'name':a['name'],'asset_id':a['id'],'bytes':len(data),'sha256':digest,'expected_source':expected_source})
     archive.write('RELEASE_SMALL_ASSET_VERIFICATION.json',{'status':'VERIFIED_ALL_SMALL_ASSETS_FULL_READBACK','assets':proof})
     print(json.dumps({'small_assets_read_back':len(proof)}))
 if __name__=='__main__':
