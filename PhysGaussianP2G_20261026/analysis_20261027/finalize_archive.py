@@ -1,0 +1,48 @@
+"""Publish final deltas and receipts without touching unrelated Git paths."""
+from pathlib import Path
+import argparse,base64,hashlib,json,datetime,time
+import archive_publish as archive
+OUT=archive.OUT;ROOT=archive.ROOT;PREFIX=archive.PREFIX
+def put(contents,message):
+    before=archive.tree(archive.api('git/ref/heads/main')['object']['sha']);entries=[]
+    for path,b in contents.items():
+        if not path.startswith(PREFIX):raise RuntimeError('outside allowed Git prefix')
+        identity=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+        if before.get(path,{}).get('sha')!=identity:
+            result=archive.api('git/blobs',{'content':base64.b64encode(b).decode(),'encoding':'base64'})
+            if result['sha']!=identity:raise RuntimeError('blob hash mismatch')
+            entries.append({'path':path,'mode':'100644','type':'blob','sha':identity})
+    if entries:commit,tree=archive.commit_entries(entries,message)
+    else:commit=archive.api('git/ref/heads/main')['object']['sha'];tree=archive.tree(commit)
+    proof={}
+    for path,b in contents.items():
+        remote=archive.api('git/blobs/'+tree[path]['sha']);got=base64.b64decode(remote['content'])
+        if got!=b:raise RuntimeError('final readback mismatch '+path)
+        proof[path]={'bytes':len(b),'sha256':archive.sha(b),'git_blob':tree[path]['sha']}
+    return {'status':'VERIFIED_REMOTE_FINAL_FILES','commit':commit,'files':proof,'time_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+def core():
+    proof=put(archive.core_files(),'Update P2G numerical diagnosis, recovery tests and final archival control code')
+    archive.write('FINAL_CORE_VERIFICATION.json',proof);print(json.dumps({'commit':proof['commit'],'files':len(proof['files'])}))
+def receipts():
+    required=['CLOUD_VERIFICATION.json','LOCAL_REMOTE_VERIFICATION.json','FINAL_CORE_VERIFICATION.json']
+    for n in required:
+        d=json.loads((OUT/n).read_text(encoding='utf-8'))
+        if not d['status'].startswith('VERIFIED'):raise RuntimeError('not verified '+n)
+    contents={PREFIX+'verification/'+p.name:p.read_bytes() for p in OUT.iterdir() if p.is_file() and p.suffix in ['.json','.md'] and p.name not in ['FINAL_RECEIPT_PUBLICATION.json']}
+    contents[PREFIX+'verification/PROJECT_STATUS.md']=(ROOT.parent.parent/'CURRENT_STATUS.md').read_bytes()
+    proof=put(contents,'Record complete P2G cloud/local readback verification and cleanup/power receipts')
+    archive.write('FINAL_RECEIPT_PUBLICATION.json',proof);print(json.dumps({'commit':proof['commit'],'receipts':len(proof['files'])}))
+def small_assets():
+    assets=archive.api(f'releases/{archive.RELEASE}/assets?per_page=100');proof=[]
+    for a in assets:
+        if a['name'].startswith('payload.tar.gz.part'):continue
+        data=archive.api(f'releases/assets/{a["id"]}?download=1&nonce={time.time_ns()}',raw=True)
+        if len(data)!=a['size']:raise RuntimeError('small asset size mismatch')
+        digest=archive.sha(data)
+        if a.get('digest') and a['digest']!='sha256:'+digest:raise RuntimeError('small asset server digest mismatch')
+        proof.append({'name':a['name'],'asset_id':a['id'],'bytes':len(data),'sha256':digest})
+    archive.write('RELEASE_SMALL_ASSET_VERIFICATION.json',{'status':'VERIFIED_ALL_SMALL_ASSETS_FULL_READBACK','assets':proof})
+    print(json.dumps({'small_assets_read_back':len(proof)}))
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['core','receipts','small']);a=p.parse_args()
+    {'core':core,'receipts':receipts,'small':small_assets}[a.phase]()

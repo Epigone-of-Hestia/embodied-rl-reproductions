@@ -111,7 +111,7 @@ def publish_core():
 def upload_local():
     archive=OUT/'PhysGaussian_P2G_local_stage_20261027.zip'
     assets=api(f'releases/{RELEASE}/assets?per_page=100')
-    expected=json.loads((OUT/'LOCAL_STAGE.json').read_text())
+    expected=json.loads((OUT/'LOCAL_STAGE.json').read_text(encoding='utf-8'))
     match=next((r for r in assets if r['name']==archive.name),None)
     if match is None:
         subprocess.run(['gh','release','upload',TAG,str(archive),str(OUT/'LOCAL_MANIFEST.json'),str(OUT/'LOCAL_STAGE.json'),'--repo',REPO],check=True)
@@ -119,7 +119,7 @@ def upload_local():
     if match['size']!=expected['bytes']:raise RuntimeError('local-stage asset size mismatch')
     data=api(f'releases/assets/{match["id"]}?download=1&nonce={time.time_ns()}',raw=True)
     if len(data)!=expected['bytes'] or sha(data)!=expected['sha256']:raise RuntimeError('remote stage archive hash mismatch')
-    manifest=json.loads((OUT/'LOCAL_MANIFEST.json').read_text())['files']
+    manifest=json.loads((OUT/'LOCAL_MANIFEST.json').read_text(encoding='utf-8'))['files']
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         if z.testzip():raise RuntimeError('remote CRC mismatch')
         if set(z.namelist())!=set(manifest)|{'LOCAL_MANIFEST.json'}:raise RuntimeError('remote archive member mismatch')

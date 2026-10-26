@@ -1,0 +1,26 @@
+{
+  "status": "PLANNED_NOT_GPU_EXECUTED",
+  "preserve_original_gates": true,
+  "first_tasks": [
+    {
+      "name": "constant_velocity_invariant",
+      "setup": "interior particles, identical velocity, C=0, stress=0, no gravity/collision",
+      "check": "grid momentum/mass equals prescribed velocity where mass>0; G2P preserves velocity and C remains near zero",
+      "purpose": "separate mass/momentum accumulation consistency from nonlinear elasticity"
+    },
+    {
+      "name": "same_input_phase_differences",
+      "setup": "restore identical full state for C0/G1 before every comparison",
+      "outputs": ["grid_m", "grid_v_in", "grid_v_out", "particle_v", "particle_C", "particle_F_trial", "particle_stress"],
+      "summaries": ["errors by node-mass bins", "conservation residuals", "first divergent phase", "negative/cancelling contribution count"],
+      "purpose": "do not infer normalized-velocity accuracy solely from the old absolute P2G gate"
+    }
+  ],
+  "candidate_matrix": {
+    "group_size": [1, 2, 4, 8],
+    "local_accumulation": ["FP32 current", "FP64 diagnostic", "compensated diagnostic"],
+    "sort_reuse_substeps": [1, 16]
+  },
+  "run_order": "short invariant/phase diagnosis first; reject incorrect candidates before 5x125-frame quality and 5-process full-frame timing",
+  "no_predeclared_speed_or_quality_outcome": true
+}
