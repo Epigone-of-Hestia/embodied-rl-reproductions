@@ -1,0 +1,33 @@
+{
+  "status": "VERIFIED_SHUTDOWN",
+  "instance_uuid": "rml149b1gp-8b0e78f7",
+  "host": "autodl-container-rml149b1gp-8b0e78f7",
+  "gpu": "RTX 3080 Ti",
+  "authorization": "User explicitly permitted shutdown after confirming no remaining runs on 2026-10-26",
+  "preflight": {
+    "time": "2026-10-26T23:50:04+08:00",
+    "active_experiment_tasks": [],
+    "gpu_utilization_percent": 0,
+    "gpu_memory_used_mib": 1,
+    "primary_status": "COMPLETED_ANALYSIS_REQUIRED; analysis completed in followup",
+    "followup_extra_finish_status": "COMPLETED_REVIEW_REQUIRED"
+  },
+  "execution": {
+    "command": "/bin/bash /usr/bin/shutdown",
+    "wrapper_exit_code": 0,
+    "initial_exec_failure": "Direct Python exec returned ENOEXEC before executing the script; invoked the official shell wrapper through bash afterward",
+    "instance_released": false,
+    "instance_initialized": false,
+    "data_deleted": false
+  },
+  "verification": {
+    "source": "AutoDL authenticated read-only instance query",
+    "queried_at": "2026-10-26T23:53:08+08:00",
+    "platform_status": "shutdown",
+    "platform_stopped_at": "2026-10-26T23:52:46+08:00",
+    "local_watcher_config_mode": "inventory_only",
+    "local_watcher_worker_active": false,
+    "local_watcher_stop_marker_created": true
+  },
+  "retention": "Instance and existing environment/data retained; this is not a new GitHub backup and no current GPU reservation remains"
+}

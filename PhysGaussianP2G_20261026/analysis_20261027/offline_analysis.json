@@ -1,0 +1,444 @@
+{
+  "status": "PASS_CPU_AUDIT",
+  "exact_membership_cases": 12960,
+  "group_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "claim_scope": "CPU semantic model of current-key segmentation and shuffle membership, not a GPU execution/compilation test",
+  "numerical_examples": [
+    {
+      "input": [
+        100000000.0,
+        -100000000.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "exact_sum_of_float32_inputs": 6.0,
+      "serial_fp32": 6.0,
+      "shuffle_style_fp32": 0.0,
+      "scope": "illustration only; GPU global atomic order is nondeterministic and not assumed serial"
+    },
+    {
+      "input": [
+        100000000.0,
+        1.0,
+        1.0,
+        1.0,
+        -100000000.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "exact_sum_of_float32_inputs": 6.0,
+      "serial_fp32": 3.0,
+      "shuffle_style_fp32": 6.0,
+      "scope": "illustration only; GPU global atomic order is nondeterministic and not assumed serial"
+    }
+  ],
+  "frozen_gate_curves": [
+    {
+      "variant": "S1",
+      "frame": 1,
+      "field": "particle_stress",
+      "excess_mean": 1.6042643775684982e-05,
+      "upper": 2.4921027585418556e-05,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 1,
+      "field": "particle_C",
+      "excess_mean": -3.401328683769368e-06,
+      "upper": 3.0168143225504686e-06,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 6,
+      "field": "particle_stress",
+      "excess_mean": 1.0707145917183189e-05,
+      "upper": 1.9439718237303313e-05,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 6,
+      "field": "particle_C",
+      "excess_mean": -1.554982272709614e-05,
+      "upper": 1.1497049625061498e-05,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 32,
+      "field": "particle_stress",
+      "excess_mean": 7.911863915927645e-05,
+      "upper": 0.0001168532539757492,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 32,
+      "field": "particle_C",
+      "excess_mean": 4.2902950478180364e-05,
+      "upper": 6.613273327879218e-05,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 65,
+      "field": "particle_stress",
+      "excess_mean": 0.00014308294864776998,
+      "upper": 0.00024013036352335884,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 65,
+      "field": "particle_C",
+      "excess_mean": 1.7677714110469817e-05,
+      "upper": 9.071024584326928e-05,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 96,
+      "field": "particle_stress",
+      "excess_mean": 0.00019733565965062843,
+      "upper": 0.000327863584351229,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 96,
+      "field": "particle_C",
+      "excess_mean": -0.00022894817613004146,
+      "upper": 0.000980024526640364,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 125,
+      "field": "particle_stress",
+      "excess_mean": 0.00018320753431911584,
+      "upper": 0.0005269987575773613,
+      "pass": true
+    },
+    {
+      "variant": "S1",
+      "frame": 125,
+      "field": "particle_C",
+      "excess_mean": -3.3759436730914155e-05,
+      "upper": 0.0004945455512840068,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 1,
+      "field": "particle_stress",
+      "excess_mean": 1.5571945558324683e-05,
+      "upper": 2.7006579299165226e-05,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 1,
+      "field": "particle_C",
+      "excess_mean": 4.964015144192288e-06,
+      "upper": 1.0705734449823094e-05,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 6,
+      "field": "particle_stress",
+      "excess_mean": 1.469526503590432e-05,
+      "upper": 2.912395303726091e-05,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 6,
+      "field": "particle_C",
+      "excess_mean": -2.1433925756710222e-05,
+      "upper": 1.1349706453565237e-05,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 32,
+      "field": "particle_stress",
+      "excess_mean": 0.00013188138726953727,
+      "upper": 0.00017694001515867233,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 32,
+      "field": "particle_C",
+      "excess_mean": 4.528990742787746e-05,
+      "upper": 6.784282526154005e-05,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 65,
+      "field": "particle_stress",
+      "excess_mean": 0.00022343532953710484,
+      "upper": 0.0003387957836450212,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 65,
+      "field": "particle_C",
+      "excess_mean": 3.584993432465774e-05,
+      "upper": 6.442458863811064e-05,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 96,
+      "field": "particle_stress",
+      "excess_mean": 0.00034805412529956975,
+      "upper": 0.0006306969176937321,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 96,
+      "field": "particle_C",
+      "excess_mean": -0.00043663397401806495,
+      "upper": 0.0009616598121658805,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 125,
+      "field": "particle_stress",
+      "excess_mean": 0.0005530653079262676,
+      "upper": 0.0009564626919904923,
+      "pass": true
+    },
+    {
+      "variant": "C0",
+      "frame": 125,
+      "field": "particle_C",
+      "excess_mean": 5.551956200665863e-06,
+      "upper": 0.0003900551755136983,
+      "pass": true
+    },
+    {
+      "variant": "G1",
+      "frame": 1,
+      "field": "particle_stress",
+      "excess_mean": 5.468178779173714e-05,
+      "upper": 6.629633704374264e-05,
+      "pass": true
+    },
+    {
+      "variant": "G1",
+      "frame": 1,
+      "field": "particle_C",
+      "excess_mean": 7.083787048871059e-05,
+      "upper": 7.738222881751805e-05,
+      "pass": true
+    },
+    {
+      "variant": "G1",
+      "frame": 6,
+      "field": "particle_stress",
+      "excess_mean": 0.0006343391141125232,
+      "upper": 0.0006431263017911818,
+      "pass": true
+    },
+    {
+      "variant": "G1",
+      "frame": 6,
+      "field": "particle_C",
+      "excess_mean": 0.000944159756386939,
+      "upper": 0.0009809804270697023,
+      "pass": true
+    },
+    {
+      "variant": "G1",
+      "frame": 32,
+      "field": "particle_stress",
+      "excess_mean": 0.009236481193117287,
+      "upper": 0.009286749975982136,
+      "pass": false
+    },
+    {
+      "variant": "G1",
+      "frame": 32,
+      "field": "particle_C",
+      "excess_mean": 0.00169303732187455,
+      "upper": 0.0017290423980815296,
+      "pass": false
+    },
+    {
+      "variant": "G1",
+      "frame": 65,
+      "field": "particle_stress",
+      "excess_mean": 0.01749135560206805,
+      "upper": 0.017624416954634545,
+      "pass": false
+    },
+    {
+      "variant": "G1",
+      "frame": 65,
+      "field": "particle_C",
+      "excess_mean": 0.0031079866584630468,
+      "upper": 0.003143051811192,
+      "pass": false
+    },
+    {
+      "variant": "G1",
+      "frame": 96,
+      "field": "particle_stress",
+      "excess_mean": 0.027869744090537624,
+      "upper": 0.02804002846032795,
+      "pass": false
+    },
+    {
+      "variant": "G1",
+      "frame": 96,
+      "field": "particle_C",
+      "excess_mean": 0.00039717259504955943,
+      "upper": 0.002550140416349474,
+      "pass": false
+    },
+    {
+      "variant": "G1",
+      "frame": 125,
+      "field": "particle_stress",
+      "excess_mean": 0.032856625237879425,
+      "upper": 0.03319764795733869,
+      "pass": false
+    },
+    {
+      "variant": "G1",
+      "frame": 125,
+      "field": "particle_C",
+      "excess_mean": 0.0024247255924076763,
+      "upper": 0.0029143445272344875,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 1,
+      "field": "particle_stress",
+      "excess_mean": 5.862046039617364e-05,
+      "upper": 6.666908014635355e-05,
+      "pass": true
+    },
+    {
+      "variant": "G2",
+      "frame": 1,
+      "field": "particle_C",
+      "excess_mean": 6.896428262155374e-05,
+      "upper": 7.702628988715184e-05,
+      "pass": true
+    },
+    {
+      "variant": "G2",
+      "frame": 6,
+      "field": "particle_stress",
+      "excess_mean": 0.000624781126729752,
+      "upper": 0.0006320889008095363,
+      "pass": true
+    },
+    {
+      "variant": "G2",
+      "frame": 6,
+      "field": "particle_C",
+      "excess_mean": 0.0009230300887514128,
+      "upper": 0.000960732180346369,
+      "pass": true
+    },
+    {
+      "variant": "G2",
+      "frame": 32,
+      "field": "particle_stress",
+      "excess_mean": 0.009091809544901372,
+      "upper": 0.009201144397329039,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 32,
+      "field": "particle_C",
+      "excess_mean": 0.0016713221776733119,
+      "upper": 0.0017244417169412763,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 65,
+      "field": "particle_stress",
+      "excess_mean": 0.017293877117532393,
+      "upper": 0.01740271182677054,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 65,
+      "field": "particle_C",
+      "excess_mean": 0.0030584046507845055,
+      "upper": 0.0031062794466384658,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 96,
+      "field": "particle_stress",
+      "excess_mean": 0.027358305600833167,
+      "upper": 0.02756330580138952,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 96,
+      "field": "particle_C",
+      "excess_mean": 0.0012108353139593298,
+      "upper": 0.0030077025740293667,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 125,
+      "field": "particle_stress",
+      "excess_mean": 0.03208961253062985,
+      "upper": 0.03233335157684062,
+      "pass": false
+    },
+    {
+      "variant": "G2",
+      "frame": 125,
+      "field": "particle_C",
+      "excess_mean": 0.0024334796487986707,
+      "upper": 0.00302841509006547,
+      "pass": false
+    }
+  ],
+  "confirmed_facts": [
+    "G1 and G2 first fail among stored checkpoints at frame32; crossing may occur between frames7 and32",
+    "G1 also fails with sort every substep, so reusing sort order is not a necessary cause",
+    "S1/C0 pass current long gates; grouped momentum path is the primary differential to investigate",
+    "same single-step tolerance can hide sensitive low-mass-node velocity errors; raw per-node analysis remains needed"
+  ],
+  "not_proven": [
+    "floating-point order is the sole cause",
+    "G1/G2 is less physically accurate than B0",
+    "FP64 local sums will restore the original trajectory"
+  ]
+}
