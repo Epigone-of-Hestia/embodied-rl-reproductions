@@ -1,0 +1,110 @@
+{
+  "group_size": 8,
+  "variants": [
+    "GLOBAL64"
+  ],
+  "precision": "FP32; grouped momentum, direct per-particle mass",
+  "formal_timing": {
+    "trials": 5,
+    "warmup_frames": 5,
+    "measured_frames": 20,
+    "metric": "completed full frame with PNG and key/sort/merge costs",
+    "order": "forward/reverse alternating"
+  },
+  "quality": {
+    "trials": 5,
+    "frames": 125,
+    "checkpoints": [
+      0,
+      5,
+      31,
+      64,
+      95,
+      124
+    ],
+    "camera": "fixed",
+    "x": {
+      "max": 0.001,
+      "rmse": 0.0001
+    },
+    "v": {
+      "max": 0.01,
+      "rmse": 0.001
+    },
+    "F": {
+      "max": 0.01,
+      "rmse": 0.001
+    },
+    "image": {
+      "psnr_min": 40,
+      "mae_max": 0.005
+    },
+    "mass": "identical",
+    "stress_C": {
+      "gate": "paired excess relative-L2 against independent B0 repetition control",
+      "excess_margin": 0.001,
+      "bootstrap": 10000,
+      "seed": 20261026,
+      "upper_quantile": 0.9958333333333333,
+      "scope": "engineering noninferiority; not published physics tolerance; failure/inconclusive is retained"
+    }
+  },
+  "performance_gate": {
+    "paired_median_min": 1.05,
+    "bootstrap_95_lower_gt": 1.0,
+    "bootstrap": 10000,
+    "seed": 20261026
+  },
+  "no_threshold_relaxation_after_results": true,
+  "selected": {
+    "DIRECT": [
+      "--direct",
+      "--backend",
+      "loop128",
+      "--order",
+      "original"
+    ],
+    "MATCHED": [
+      "--group",
+      "2",
+      "--group-mass"
+    ]
+  },
+  "controls": "fresh independent five B0 references, not previous-day calibration",
+  "diagnostic_trace": false,
+  "reference_campaign": "/root/autodl-tmp/physgaussian-p2g-20261026/numerical-repair-20261027/formal-v1",
+  "precision_scope": "FP32 particle contributions; FP64 global mass/momentum; final FP32 state; original 1e-15f cutoff unchanged",
+  "short_cases": [
+    [
+      "L32_R64",
+      [
+        "--group-mass"
+      ]
+    ],
+    [
+      "L64_R64",
+      [
+        "--group-mass",
+        "--accumulation",
+        "fp64"
+      ]
+    ],
+    [
+      "L32_R32",
+      [
+        "--group-mass",
+        "--ratio32"
+      ]
+    ]
+  ],
+  "selected_global": {
+    "candidate": "L64_R64",
+    "args": [
+      "--group-mass",
+      "--accumulation",
+      "fp64"
+    ],
+    "stress_excess": 0.0037076365223125303,
+    "C_excess": 0.0006618949723838709
+  }
+}
