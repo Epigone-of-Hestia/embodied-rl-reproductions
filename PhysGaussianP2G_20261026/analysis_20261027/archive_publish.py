@@ -9,10 +9,14 @@ def api(path,body=None,method=None,raw=False):
     cmd=['gh','api',f'repos/{REPO}/{path}'.rstrip('/')];data=None
     if raw:cmd+=['-H','Accept: application/octet-stream']
     if body is not None:cmd+=['--method',method or 'POST','--input','-'];data=json.dumps(body,ensure_ascii=False).encode()
-    for attempt in range(3 if body is None else 1):
-        p=subprocess.run(cmd,input=data,capture_output=True,timeout=180)
+    safe_retry=body is None or path in ['git/blobs','git/trees']
+    for attempt in range(3 if safe_retry else 1):
+        try:p=subprocess.run(cmd,input=data,capture_output=True,timeout=60)
+        except subprocess.TimeoutExpired:
+            if safe_retry and attempt<2:continue
+            raise RuntimeError('bounded GitHub timeout '+path.split('?')[0]) from None
         if p.returncode==0:break
-        if body is None and attempt<2:time.sleep(1+attempt)
+        if safe_retry and attempt<2:time.sleep(1+attempt)
     if p.returncode:raise RuntimeError('GitHub API failed '+path.split('?')[0])
     return p.stdout if raw else json.loads(p.stdout)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -90,7 +94,10 @@ def commit_entries(entries,message):
         created=api('git/trees',{'base_tree':base,'tree':entries})
         commit=api('git/commits',{'message':message,'tree':created['sha'],'parents':[parent]})['sha']
         if api('git/ref/heads/main')['object']['sha']!=parent:continue
-        api('git/refs/heads/main',{'sha':commit,'force':False},'PATCH')
+        try:api('git/refs/heads/main',{'sha':commit,'force':False},'PATCH')
+        except RuntimeError:
+            # A dropped mutation response must be reconciled, never blindly replayed.
+            if api('git/ref/heads/main')['object']['sha']!=commit:raise
         after=tree(commit);allowed={e['path'] for e in entries}
         if any(after.get(n,{}).get('sha')!=r['sha'] for n,r in before.items() if n not in allowed):raise RuntimeError('unrelated content changed')
         return commit,after

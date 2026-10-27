@@ -27,21 +27,14 @@ def verify(part):
         if d['sha256']==part['sha256'] and d['asset_id']==asset['id']:return d
         raise RuntimeError('conflicting existing proof')
     for attempt in range(3):
-        count=0;h=hashlib.sha256();start=time.monotonic();next_mark=256*1024*1024
+        count=0;h=hashlib.sha256();start=time.monotonic();next_mark=64*1024*1024
         try:
-            proc=subprocess.Popen(['gh','api',f'repos/{archive.REPO}/releases/assets/{asset["id"]}?download=1&nonce={time.time_ns()}','-H','Accept: application/octet-stream'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
-            watchdog=threading.Timer(600,proc.kill);watchdog.start()
             print('RAM_STREAM_STARTED',part['name'],flush=True)
-            try:
-                for block in iter(lambda:proc.stdout.read(1024*1024),b''):
+            with download(asset) as response:
+                for block in iter(lambda:response.read(1024*1024),b''):
                     h.update(block);count+=len(block)
                     if count>=next_mark:
-                        print('RAM_STREAM',part['name'],count,flush=True);next_mark+=256*1024*1024
-                if proc.wait():raise RuntimeError('bounded gh asset stream failed')
-            finally:
-                watchdog.cancel()
-                if proc.poll() is None:proc.kill()
-                proc.stdout.close();proc.wait()
+                        print('RAM_STREAM',part['name'],count,flush=True);next_mark+=64*1024*1024
             if count!=part['bytes'] or h.hexdigest()!=part['sha256']:raise RuntimeError('readback content mismatch')
             proof={**part,'asset_id':asset['id'],'verified':True,'verification_location':'control workstation bounded RAM streaming; no raw payload file created',
                    'seconds':time.monotonic()-start,'finished_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
