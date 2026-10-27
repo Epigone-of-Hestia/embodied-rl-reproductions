@@ -2452,3 +2452,30 @@
 
 ### Next steps
 - 上传并回读最终清理/关机/恢复回执和当前日志，记录真实最终提交；以后先按恢复说明取代码/所需数据，需要GPU再按当次授权恢复或抢卡。
+
+## 2026-10-27 10:11 - 最终归档凭据回读完成
+
+### User request
+- 继续完成本轮分析、GitHub存档核验和本机清理的收尾。
+
+### Actions taken
+- 检查上轮收尾进程已退出，读取新生成的最终凭据；23项最终文档/清理/关机/恢复等回执均完成固定Git blob回读，commit2000cc1a833965b550407bd19467e9c33a27b180。
+- 独立查询Release424506868，确认draft=false、23个附件（10个原始分卷和13个小附件）。未再次启动实例、上传原始数据、运行GPU/Actions或重复清理。
+- 更新当前状态，并将最终凭据与本条完成记录增量存Git；不为记录本身循环生成重复归档。
+
+### File changes
+- Added: 归档与核验_20261027/FINAL_RECEIPT_PUBLICATION.json；最终完成提交回读记录保存为ARCHIVE_COMPLETION_PUBLICATION.json。
+- Modified: CURRENT_STATUS.md、WORK_LOG.md。
+
+### Results and evidence
+- 本轮原始数据、代码/报告、恢复材料、核验/清理/关机回执均已归档并完成各自回读。原始分卷无本机磁盘副本；324个临时文件已清理，保留可读成果和必要小文件。
+- 无卡源于10:00:25平台确认shutdown；实例尚未释放，云端原件未删。
+
+### Decisions and rationale
+- 本次归档完成。数值研究的完成程度另行说明：G2约1.13倍速度仍未通过全部内部状态门槛，不称优化合格。
+
+### Incomplete work and risks
+- 恒速不变量、逐阶段首次分叉与高精度/组大小等后续GPU诊断仍待下一轮；归档清理无剩余项。
+
+### Next steps
+- 先阅读P2G数值偏差分析_20261027.md；需要继续GPU实验时按恢复说明恢复，并核对当次实例与授权。

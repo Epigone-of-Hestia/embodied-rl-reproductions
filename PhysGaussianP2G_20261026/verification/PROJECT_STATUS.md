@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-10-27 10:05 Asia/Shanghai
+Updated: 2026-10-27 10:11 Asia/Shanghai
 
 ## Current goal
 用户要求继续数值分析，并把本轮复现/测试完整存档GitHub、核验后清理本机。已完成CPU诊断、原始数据与本机材料的GitHub核验发布、本机临时文件清理；无卡源10:00:25已按授权关闭。下一轮先按恒速/逐阶段协议定位首次分叉，未获得新质量合格加速版本。
@@ -8,7 +8,7 @@ Updated: 2026-10-27 10:05 Asia/Shanghai
 ## Completed
 - 本轮原始Release已发布：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026 ，ID424506868，私有，未改旧Release。
 - 云端载荷6320文件/19107462109字节，10卷/9835793400字节。每个GitHub附件完整网络RAM回读SHA均匹配；相同有序分卷已在云端独立解压，全部文件内容SHA通过；与固定Git清单和源审计SHA绑定。原始分卷没有写入本机磁盘。
-- 清单固定commit2d9c642e43feb696c6d94e0c9b27e262e693a95f；最新核心代码/测试/报告62文件回读commit62978900c45d2010640411d87364ae5c8fc3335c。最终元数据/清理关机回执提交见归档与核验_20261027/FINAL_RECEIPT_PUBLICATION.json。
+- 清单固定commit2d9c642e43feb696c6d94e0c9b27e262e693a95f；最新核心代码/测试/报告62文件回读commit62978900c45d2010640411d87364ae5c8fc3335c。最终元数据/清理关机等23项回执全回读commit2000cc1a833965b550407bd19467e9c33a27b180，证明见归档与核验_20261027/FINAL_RECEIPT_PUBLICATION.json。本轮归档/核验/清理/关机均已完成。
 - 本机阶段快照374文件/16528593字节，Release资产PhysGaussian_P2G_local_stage_20261027.zip（SHA1eb26fe8b3f408fd426dd9d5f5b2996a92f718245c971ff7213465af786b2720），ZIP及每个成员全量回读；快照后修改的小脚本和诊断另在Git。
 - 13个小附件全回读并对照固定Git/本机源；实测资料包和此前MPM组会方案包均已备份。git clone不含Release附件，恢复需下载所有分卷并按RESTORE.py核对。
 - 本机清理324文件/38396423字节，零失败；逐文件预检路径/大小/SHA后删除，仅移除清空目录，未递归删除。保留PDF/MD/ZIP、数值说明、6张正文PNG、小脚本和回执；原件/论文/笔记/其他项目/旧被策略拦截目录均未碰。
