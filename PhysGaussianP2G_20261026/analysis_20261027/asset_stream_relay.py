@@ -1,6 +1,6 @@
 """Private release readback over loopback/SSH; streams bytes, never saves payload."""
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import json,subprocess,threading,re,time
+import json,subprocess,threading,re,time,urllib.request,urllib.error,urllib.parse
 REPO='Epigone-of-Hestia/embodied-rl-reproductions';TAG='physgaussian-p2g-tests-20261026'
 class Handler(BaseHTTPRequestHandler):
     credential_used=False
@@ -16,20 +16,34 @@ class Handler(BaseHTTPRequestHandler):
         if p.returncode:return self.send_error(502)
         asset=next((a for a in json.loads(p.stdout)['assets'] if str(a['id'])==match[1]),None)
         if not asset:return self.send_error(403)
-        cmd=['gh','api',f'repos/{REPO}/releases/assets/{asset["id"]}?download=1&nonce={time.time_ns()}','-H','Accept: application/octet-stream']
-        proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,*args,**kwargs):return None
+        response=None
         try:
-            first=proc.stdout.read(65536)
+            secret=subprocess.check_output(['gh','auth','token'],stderr=subprocess.DEVNULL,timeout=15).decode().strip()
+            request=urllib.request.Request(f'https://api.github.com/repos/{REPO}/releases/assets/{asset["id"]}?download=1&nonce={time.time_ns()}',headers={'Authorization':'Bearer '+secret,'Accept':'application/octet-stream','User-Agent':'PhysGaussian-verified-relay'})
+            try:response=urllib.request.build_opener(NoRedirect).open(request,timeout=40)
+            except urllib.error.HTTPError as redirect:
+                if redirect.code not in [301,302,303,307,308]:raise
+                location=redirect.headers.get('Location','');redirect.close()
+                host=urllib.parse.urlparse(location).hostname or ''
+                if not (host.endswith('.githubusercontent.com') or host.endswith('.github.com')):raise RuntimeError('unexpected asset host')
+                # Signed redirect is fetched without sending the GitHub token.
+                response=urllib.request.urlopen(location,timeout=45)
+            del secret,request
+            first=response.read(65536)
             if not first:return self.send_error(502)
             self.send_response(200);self.send_header('Content-Type','application/octet-stream');self.send_header('Content-Length',str(asset['size']));self.end_headers()
             self.wfile.write(first)
             while True:
-                chunk=proc.stdout.read(1024*1024)
+                chunk=response.read(1024*1024)
                 if not chunk:break
                 self.wfile.write(chunk)
-            proc.wait()
         except (BrokenPipeError,ConnectionResetError):pass
+        except Exception:
+            # No URLs, headers, secrets or exception text in output.
+            try:self.send_error(502,'asset stream unavailable')
+            except Exception:pass
         finally:
-            if proc.poll() is None:proc.terminate()
-            proc.stdout.close();proc.wait()
+            if response:response.close()
 ThreadingHTTPServer(('127.0.0.1',18767),Handler).serve_forever()
