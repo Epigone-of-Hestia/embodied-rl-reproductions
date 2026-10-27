@@ -11,6 +11,7 @@
   ],
   "command_template": "python trajectory_entry.py --root <existing-cloud-project> --output <NEW-output> --frames 32 --trace-steps 2400,3200,4800,6400,8000,9600,11200,12400 <extra_args>",
   "followup": "If a late phase is implicated, freeze its complete input and replay C0/current/matched on identical state; inspect per-node m, q, q/m and recomputed contribution sums before changing the kernel.",
+  "node_priority": "Inspect both low-mass nodes and high-contribution nodes. In initial input repeat0, worst G8 nodes had mass around 0.0035 to 0.0051; do not assume tiny mass is the dominant cause. Count contributions per node and inspect signed cancellation.",
   "formal_claim": false,
   "formal_gates_source": "protocol.json",
   "do_not_autorun_or_power_manage": true

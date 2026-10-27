@@ -2513,3 +2513,33 @@
 
 ### Next steps
 - 阅读新说明与结果；按late_window_plan准备后半段观测。继续操作云端无需重配旧环境，但不自动关机/释放，保留新原始状态。
+
+## 2026-10-27 14:24 - 数值诊断资料交付与小文件Git核验
+
+### User request
+- 延续本机准备和已授权GPU诊断，保存可交接成果，遵守不擅自关机和大数据不落本机的要求。
+
+### Actions taken
+- 用回取的真实JSON核对报告数字：144次旧实现回放、150次同输入运行、300项分支检查、30次贡献和对照，以及6条32帧轨迹均对应完成凭据。生成RESULTS_VERIFICATION.json。
+- 将说明、源码、统计、CPU测试及可恢复传输历史共63项存入Git并固定回读commit81feb394e2d144c3f9c27002e2c1abb76eef799f，GITHUB_ARCHIVE_VERIFICATION.json状态VERIFIED_REMOTE_FINAL_FILES。不是云端832853371字节原始状态的上传。
+- 逐份比对Git证明的字节数/SHA后，删除本轮根目录10份小型传输tar；留下可读成果、源码、准备ZIP与小统计。删除回执TRANSFER_CLEANUP_RECEIPT.json，未递归删除、未碰其他项目。
+- 收尾再次查询GPU计算进程为空，原p2g_cuda.cu与p2g_optimization.py双SHA未变，退出SSH连接；未执行电源API或关机命令。更新当前入口README，避免把10:00的历史关机误当当前状态。
+
+### File changes
+- Added: 新目录GITHUB_ARCHIVE_VERIFICATION.json、RESULTS_VERIFICATION.json、TRANSFER_CLEANUP_RECEIPT.json、P2G数值诊断准备包_20261027.zip及23份小统计。
+- Modified: 本轮诊断结果.md补充高质量节点观察、late_window_plan.json、父README、CURRENT_STATUS、WORK_LOG。
+- Deleted: 10份已验证Git存档的临时传输tar；原始状态仍在云端。
+
+### Results and evidence
+- 一致质量/动量的应力额外差异较当前G8减少50.32%，单步q/m相对高精度贡献和误差减少约59%；均不能冒充正式质量通过或净加速。
+- 首份输入repeat0的大质量节点组中质量误差项仍较大；最差G8节点质量约.0035～.0051，故下一轮不能只查极低质量节点，还要统计贡献数量及正负抵消。
+- 核验后最后补充文稿/清理回执另作增量，实际提交与全回读凭据保存GITHUB_FINAL_RECEIPT.json，不循环生成凭据自身备份。
+
+### Decisions and rationale
+- 本机准备与本轮第一阶段GPU诊断交付完成，尚未执行后半段窗口计划；保持原质量门槛，不启动正式长轨迹或性能比较来掩盖剩余问题。
+
+### Incomplete work and risks
+- 当前GPU实例仍运行，但本轮计算已结束；无本轮关机/释放授权。新541文件/832853371字节原始记录尚未上传Release，释放前需另备份。小文件已存Git不能替代原始状态备份。
+
+### Next steps
+- 优先执行late_window_plan的后半段窗口，再冻结关键小步重放；下一次继续前先读本目录两份说明和回执。
