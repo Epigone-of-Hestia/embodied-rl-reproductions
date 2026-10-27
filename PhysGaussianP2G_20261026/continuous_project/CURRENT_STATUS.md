@@ -1,11 +1,12 @@
 # Current status
 
-Updated: 2026-10-27 17:36 Asia/Shanghai
+Updated: 2026-10-27 19:54 Asia/Shanghai
 
 ## Current goal
-用户授权持续完成3080Ti明确用途的诊断/修复/验收，无需逐轮请示；全部GPU工作结束、原件直接云端备份并全核验后关机。仅关机，不释放/初始化/删除云端原件。本轮GPU任务、原件备份/发布和关机流程提交均结束；最后处理本机报告/资料包Git存档与临时文件清理。
+本轮GPU工作、备份核验、报告交付和临时文件清理均结束。用户随后明确确认“GPU已经关机了”，关机收尾已获用户确认。没有重新开机、释放/初始化或删除云端原件。
 
 ## Completed
+- 19:54补充：用户直接确认GPU已关机，来源为本聊天用户消息；POWER_STATE_EVIDENCE状态已更新USER_CONFIRMED_GPU_POWERED_OFF。此前未能自动查询控制台是历史核验限制，不再当作关机待办；不额外推断准确关机时间或账单金额。
 - 最终交付MD/PDF/ZIP、代码、统计与临时证据154文件已Git完整回读，核心提交c1dfcab1c89292e16141e7c237409e778303f4dc。总结PDF 5页/1159871字节，资料包135文件/2821298字节。临时清理16文件/2570138字节，逐文件按核心Git SHA/大小/受控绝对路径预检后删除；报告/ZIP/源码/小统计保留，未递归删除、未动其他项目。
 - 当前实例rml149b1gp-8b0e78f7，RTX3080Ti12GB/sm86。全部GPU和云端上传任务已结束。原SSH入口connect.bjb2.seetacloud.com:46634现三次拒绝连接；不要再盲目发关机/开机请求。
 - late-window-v2完成4条32帧及8完整state/model重放输入；阶段8192粒抽样/全网格。168次后期同输入重放；最大节点8313粒贡献。单步误差近C0自控，不证明公式错误或舍入唯一根因。
@@ -20,8 +21,8 @@ Updated: 2026-10-27 17:36 Asia/Shanghai
 - GitHub内完整回读6卷、解包逐文件SHA通过；本机回读验证证明并核对run/head/assetID/元数据/计数。VERIFICATION SHA d590dd4b0b23a2123e12b76595a33d7bd2e44ca4d3454268190b05907d8fad2f。原始数组没有落PC。
 - 本机urllib TLS失败，官方gh部分内存回读慢，已停止该部分回读器及精确子进程，不宣称本机全回读。云端慢速只读16MiB探测也停止，不作为证明。完整证明来自上述成功Actions。
 - 关机prepare于17:19:46通过所有备份/任务/GPU空检查，精确supervisord PID774/start8313923；随后提交官方停机核心命令，SSH立即远端关闭，未收到signal成功ACK。17:21:12/17/22入口三次ConnectionRefused。未释放/初始化/删原件。
-- 电脑控制台状态核验此前被自动审批拒绝（无法可靠确认Windows浏览器网址）；本轮禁止重试CUA/Sky。平台电源/计费状态未独立确认，最终必须明确，不可把SSH断开写成平台查询已关机。
-- 中文总结MD/PDF已重建，5页视觉QA通过，含结果表、三张统计图、真实四行三列帧拼图和CPU追加分析；最终构建/ZIP/Git/清理仍需收尾。
+- 电脑控制台自动核验此前被审批拒绝（无法可靠确认Windows浏览器网址），未取得独立API电源/计费查询；随后用户已确认关机，不能混淆两种证据来源。
+- 中文总结MD/PDF及ZIP已交付、Git回读与本机清理均完成；最终收尾增量提交01b9166fb5c0cb7ecdb112f426ac38010d5ed497核验通过。
 
 ## Current conclusions
 - 没有合格的新加速方案；图片接近、单步快、原子次数减少或高精度均不等于长期状态一致或物理真值。有限GPU计划结束，不无限扩展研究任务。
@@ -29,7 +30,7 @@ Updated: 2026-10-27 17:36 Asia/Shanghai
 - ncu缺失，未测实际DRAM/原子停顿/PPA；Warp0.10.1公开launch无block调参接口。不能虚构硬件收益。
 
 ## Pending
-- 无剩余GPU计算任务。最终日志/清理/核心证明的增量结果见连续验收_20261027/CONTINUOUS_RECEIPT_GIT_VERIFICATION.json；该文件若为VERIFIED_REMOTE_FINAL_FILES则收尾完成，可直接交付，无需重租/重开GPU。
+- 无剩余GPU或关机待办。原收尾证明见CONTINUOUS_RECEIPT_GIT_VERIFICATION.json；本次用户关机确认的Git增量证明见USER_POWER_CONFIRMATION_GIT_VERIFICATION.json。不得为此重新开机或租机。
 
 ## Key files
 - 复现与代码/PhysGaussian_P2G优化_20261026/P2G连续优化与正式验收总结_20261027.md/.pdf，计划新P2G连续优化汇报资料包_20261027.zip。

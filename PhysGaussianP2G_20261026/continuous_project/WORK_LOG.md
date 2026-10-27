@@ -2697,3 +2697,30 @@
 
 ### Next steps
 - 向用户交付报告、资料包、GitHub地址及实际关机证据范围；无需重新开机。
+
+## 2026-10-27 19:54 - 用户确认GPU已关机
+
+### User request
+- 用户直接告知：“GPU已经关机了。”
+
+### Actions taken
+- 将现有POWER_STATE_EVIDENCE更新为USER_CONFIRMED_GPU_POWERED_OFF，保留此前命令/端口及自动核验限制的历史证据，增加用户确认来源与记录时间。
+- 更新项目当前状态和阅读入口，将关机从待确认状态收尾；将本次小型记录同步GitHub并回读，实际提交见USER_POWER_CONFIRMATION_GIT_VERIFICATION.json。
+- 未连接云端、未重新开机、未新增计费任务。已交付PDF和ZIP保留当时快照，最新运行状态以当前回执和项目日志为准。
+
+### File changes
+- Modified: CURRENT_STATUS.md、WORK_LOG.md、项目README.md、shutdown/POWER_STATE_EVIDENCE.json。
+- Added: USER_POWER_CONFIRMATION_GIT_VERIFICATION.json（Git增量回读证明）。
+
+### Results and evidence
+- 用户提供的直接确认：GPU已经关机。自动化独立查询仍未取得，未将用户确认伪装成API查询；也未推断准确关机时刻或账单金额。
+- 先前最终6文件增量提交01b9166fb5c0cb7ecdb112f426ac38010d5ed497已回读通过，报告/资料包清理后SHA仍与核心归档一致。
+
+### Decisions and rationale
+- 用户明确确认足以关闭关机状态待办，无须为再次验证而连接或启动实例。
+
+### Incomplete work and risks
+- 无剩余GPU或关机待办。本次确认记录的Git同步结果以同名回读证明为准。
+
+### Next steps
+- 后续具体研究另行安排，本轮保持实例关机。
