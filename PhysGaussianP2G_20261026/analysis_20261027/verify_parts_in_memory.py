@@ -1,6 +1,6 @@
 """Stream GitHub parts through workstation RAM only; raw bytes never saved."""
 from pathlib import Path
-import concurrent.futures,hashlib,json,time,subprocess,urllib.request,urllib.error,urllib.parse,threading
+import concurrent.futures,hashlib,json,time,subprocess,urllib.request,urllib.error,urllib.parse,threading,os
 import archive_publish as archive
 OUT=archive.OUT;proofdir=OUT/'remote_part_proofs';proofdir.mkdir(exist_ok=True)
 metadata='2d9c642e43feb696c6d94e0c9b27e262e693a95f'
@@ -43,6 +43,12 @@ def verify(part):
             print('RETRY',part['name'],attempt+1,type(error).__name__,flush=True)
             if attempt==2:raise RuntimeError('bounded remote part verification failed '+part['name']) from None
             time.sleep(2)
+requested=os.environ.get('P2G_VERIFY_ONLY','')
+if requested:
+    names=set(requested.split(','));selected=[p for p in parts if p['name'] in names]
+    if len(selected)!=len(names):raise RuntimeError('unknown requested part')
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(verify,selected))
+    print('REQUESTED_EXTRA_PARTS_VERIFIED',flush=True);raise SystemExit(0)
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:proofs=list(pool.map(verify,parts))
 archive.write('REMOTE_PARTS_VERIFICATION.json',{'status':'VERIFIED_EVERY_REMOTE_PART_FULL_READBACK','parts':proofs,'metadata_commit':metadata,'payload_written_to_workstation_disk':False,'compressed_bytes':sum(p['bytes'] for p in parts)})
 print('ALL_REMOTE_PARTS_RAM_READBACK_VERIFIED',flush=True)
