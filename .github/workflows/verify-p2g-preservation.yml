@@ -1,0 +1,24 @@
+name: Verify P2G archive 20261026 (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: physgaussian-p2g-preservation-20261026
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Full download and every-file SHA256 verification
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python -m pip install --quiet --disable-pip-version-check requests==2.32.3
+          gh api 'repos/Epigone-of-Hestia/embodied-rl-reproductions/contents/PhysGaussianP2G_20261026/archive/preservation_engine_20261015.py?ref=2d9c642e43feb696c6d94e0c9b27e262e693a95f' --jq '.content' | base64 --decode > preservation_engine_20261015.py
+          gh api "repos/Epigone-of-Hestia/embodied-rl-reproductions/contents/PhysGaussianP2G_20261026/analysis_20261027/verify_on_github.py?ref=$GITHUB_SHA" --jq '.content' | base64 --decode > verify_on_github.py
+          python -u verify_on_github.py
