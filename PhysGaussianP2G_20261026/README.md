@@ -1,15 +1,19 @@
-# PhysGaussian P2G experiment archive 2026-10-26
+# PhysGaussian P2G 实测与连续数值诊断
 
-Full-frame G2 speedup is about 1.134x, but G1/G2 fail the predeclared stress/C noninferiority gate. No candidate qualifies as both faster and quality-accepted. Numerical diagnosis added 2026-10-27 is CPU-only and does not change the gates.
+2026-10-27连续GPU工作完成。三个候选都没有通过全部长期内部状态门槛，目前没有合格的新加速结论。原件已完整备份核验；关机命令已提交、SSH入口三次拒绝连接，平台电源与计费状态尚未独立确认。
 
-Read reports/ for the measured report and follow-up numerical explanation, src/ for implementation/tests, analysis_20261027/ for CPU diagnostics, monitor/ for the single-instance tool. The monitor config is read-only; no token/runtime state is archived.
+先读 [最新总结PDF](reports/P2G连续优化与正式验收总结_20261027.pdf)、[可编辑正文](reports/P2G连续优化与正式验收总结_20261027.md) 或下载 [汇报资料包](reports/P2G连续优化汇报资料包_20261027.zip)。五页总结含结果表、计算流程、三条路线、25条正式长轨迹、真实帧、误差分析及证据局限。资料包约2.82MB/135文件，不含原始模型或数组。
 
-Release: https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026
+- [源码与小统计](continuous_preparation_20261027/)
+- [原件固定元数据](continuous_archive_20261027/)
+- [核心Git回读与清理回执](continuous_closeout_20261027/)
+- [项目当前状态和工作日志](continuous_project/)
+- [本轮新增原件Release](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-numerical-repair-20261027)
 
-The release contains all selected raw cloud experiment files in split archives and the complete local-stage ZIP. See archive/MANIFEST.json, PARTS.json, RESTORE.py, VERIFICATION.json and local_archive/ for exact inventories and hashes. Clone alone does not fetch Release assets. Pinned upstream code/model dependencies are retained in the verified 20261015 preservation release. No conda binaries or download caches are required.
+新增原件4807文件/11905958212字节，六卷6422245441字节；云端独立逐文件审计与GitHub内完整回读/独立解包逐文件SHA均通过。唯一一次已获准15分钟核验 [Actions40479391661](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/actions/runs/40479391661) 成功，固定元数据commit b7b05381a763c583df4f083275ec3c615fc62974。原始数组从未落本机。
 
-The prior GPU was shut down by user authorization. A CPU-only instance is temporarily used for archive/readback, then will be shut down after verification; check latest verification/power receipt rather than historical report status.
+恢复原件需下载全部分卷和元数据，按PARTS.json校验后使用RESTORE.py恢复到一个不存在的新目录；git clone不下载Release附件。官方源码/模型依赖在physgaussian-cloud-preservation-20261015，旧驱动/N15在physgaussian-p2g-tests-20261026。失败试验和无效版本保留，依status/protocol/code_identity辨认，不能用global-v1推导验收结果。
 
-## Subsequent numerical diagnosis 2026-10-27
+10/26历史实验：G2完整帧约1.134倍速度，但内部状态未全部通过，不能宣布合格加速。旧6320文件/19.1GB另存[10/26 Release](https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026)，不要混淆两批原件。原有src、analysis、monitor、verification和旧报告保留为历史；最新状态见上述连续工作入口。
 
-User restarted the original 3080 Ti. The first follow-up diagnosis has completed: 24 CPU tests, 300 GPU branch checks, 150 same-input runs, a contribution-sum reference and six 32-frame trajectories. Matched mass/momentum grouping reduced descriptive stress excess by about half but no formally accepted repair or new speedup has been established. See [preparation and results](numerical_repair_20261027/). The instance remains running with no current GPU task. New raw records (541 files, 832853371 bytes) remain cloud-only and are NOT included in the old release; small code/reports/statistics are archived here. Do not release the current instance before separately backing up the new raw records.
+本机只删除按已核验Git SHA预检的16个临时tar/排版预览，共2570138字节。最终文稿、资料包、源码和小型证据保留；没有释放/初始化实例或删除云端原件。

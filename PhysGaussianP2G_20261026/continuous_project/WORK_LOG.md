@@ -2666,3 +2666,34 @@
 
 ### Next steps
 - 重建ZIP→Git核心全回读→逐文件预检清理临时tar/QA→保存清理与最后日志回执，交付。
+
+## 2026-10-27 17:36 - 最终交付核验与临时文件清理
+
+### User request
+- 完成本轮研究与归档清理，留下适合组会阅读的最终资料，不继续占用GPU进行未定义任务。
+
+### Actions taken
+- 最终报告5页PDF和可编辑MD、135文件/2821298字节资料包生成并逐ZIP成员CRC/大小/SHA自检。图表与真实输出均来自实际结果；所有5页PDF已渲染目检，三个官网HTTPS来源无本机绝对路径。
+- 报告/资料包/代码/小统计/备份和关机回执/临时证据共154文件，在GitHub逐字节回读验证；核心commit c1dfcab1c89292e16141e7c237409e778303f4dc，完整映射保存在CONTINUOUS_FINAL_GIT_VERIFICATION.json。
+- 对本机10个临时tar和6张PDF排版预览，先逐一核对核心Git blob大小/SHA与受控项目绝对路径，再逐文件删除；16文件/2570138字节全部删除，空QA目录仅rmdir，无递归删除。
+- 保留最终PDF/MD/ZIP、源码、小统计/图表/真实帧、原件恢复与回执；原始数组从未落盘PC，故本轮只释放约2.57MB临时文件，未虚报清理GB。
+- 更新本机项目README与CURRENT_STATUS，消除旧“新增原件未备份/实例保持开机”的过时入口；旧实验报告保留为历史结果。最后日志、清理回执和核心Git证明作为收尾增量存档。
+
+### File changes
+- Modified: README.md、CURRENT_STATUS.md、WORK_LOG.md。
+- Added: CONTINUOUS_FINAL_GIT_VERIFICATION.json、CONTINUOUS_CLEANUP_RECEIPT.json；最终增量核验保存CONTINUOUS_RECEIPT_GIT_VERIFICATION.json。
+- Removed: 经Git全回读核验的16个临时文件，逐项明细与SHA在清理回执中；论文/笔记/其他项目/旧被拦截目录未动。
+
+### Results and evidence
+- PDF SHA 52bf8b7f6bc941d3ec51fd646ae58af0b49b07c67d268142b6929431de9c9ae6；资料包SHA d3de89e8b4a80b4f72fa2e1d894303768be6ac0aa285fdb214643ce340106a74。两者与核心Git证明一致，清理后仍存在。
+- CPU最终29项通过，质量负结果如实保留。新增4807原件已发布且托管全量独立解包逐文件核验，Actions仅运行获准的一次。
+- 关机命令已提交、入口三次拒绝连接；成功ACK及平台电源/计费查询未取得。自动审批拒绝控制台核验的限制已写入报告和交接，未冒充平台状态已确认。
+
+### Decisions and rationale
+- 不再把未通过的P2G归约包装成合格加速，不继续无限盲试GPU；后续研究需新具体协议。原件、负结果与复跑身份足以支持下一阶段。
+
+### Incomplete work and risks
+- 无剩余GPU计算任务。最终日志/清理增量的实际Git回读结果以CONTINUOUS_RECEIPT_GIT_VERIFICATION.json为准；平台电源/计费状态未独立确认这一限制保留。
+
+### Next steps
+- 向用户交付报告、资料包、GitHub地址及实际关机证据范围；无需重新开机。
