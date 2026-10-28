@@ -1,11 +1,13 @@
 # Current status
 
-Updated: 2026-10-27 19:54 Asia/Shanghai
+Updated: 2026-10-29 00:49 Asia/Shanghai
 
 ## Current goal
-本轮GPU工作、备份核验、报告交付和临时文件清理均结束。用户随后明确确认“GPU已经关机了”，关机收尾已获用户确认。没有重新开机、释放/初始化或删除云端原件。
+GPU工作、备份和关机收尾已结束，用户明确确认关机。10/29按用户要求制作可直接展示的组会报告：7页主报告、2页隐藏备查，提供PPTX、PDF备份、逐页讲稿与问答。未重新连接或启动GPU，未增加实验或Actions作业。
 
 ## Completed
+- 10/29组会报告已生成：会议与计划/20261029_MPM组会实测汇报/交付/。PPTX 9页，其中1–7为主报告、8–9隐藏；4张原生数据图表、4份嵌入工作簿、3张原生表格、9页备注均在文件中。所有最终幻灯片经重新导入并逐页查看，PDF9页嵌入像素与最终幻灯片完全一致。
+- 新讲稿使用完整自然语言解释因果和页间衔接，保留MPM/P2G/G2P/SPEC/FIFO/RTL/PPA等术语并解释含义。两批实验与计时分母分开，三新候选仍未全质量通过，不宣传合格加速或未测PPA。
 - 19:54补充：用户直接确认GPU已关机，来源为本聊天用户消息；POWER_STATE_EVIDENCE状态已更新USER_CONFIRMED_GPU_POWERED_OFF。此前未能自动查询控制台是历史核验限制，不再当作关机待办；不额外推断准确关机时间或账单金额。
 - 最终交付MD/PDF/ZIP、代码、统计与临时证据154文件已Git完整回读，核心提交c1dfcab1c89292e16141e7c237409e778303f4dc。总结PDF 5页/1159871字节，资料包135文件/2821298字节。临时清理16文件/2570138字节，逐文件按核心Git SHA/大小/受控绝对路径预检后删除；报告/ZIP/源码/小统计保留，未递归删除、未动其他项目。
 - 当前实例rml149b1gp-8b0e78f7，RTX3080Ti12GB/sm86。全部GPU和云端上传任务已结束。原SSH入口connect.bjb2.seetacloud.com:46634现三次拒绝连接；不要再盲目发关机/开机请求。
@@ -31,8 +33,10 @@ Updated: 2026-10-27 19:54 Asia/Shanghai
 
 ## Pending
 - 无剩余GPU或关机待办。原收尾证明见CONTINUOUS_RECEIPT_GIT_VERIFICATION.json；本次用户关机确认的Git增量证明见USER_POWER_CONFIRMATION_GIT_VERIFICATION.json。不得为此重新开机或租机。
+- 本次展示稿的GitHub回读证明见会议与计划/20261029_MPM组会实测汇报/归档核验.json；该文件为VERIFIED_REMOTE_FINAL_FILES时可直接交付，不再安排GPU任务。
 
 ## Key files
+- 最新展示：会议与计划/20261029_MPM组会实测汇报/交付/PhysGaussian_P2G_组会汇报_20261029.pptx、同名.pdf、逐页讲稿与问答_20261029.md、00_使用说明.md。
 - 复现与代码/PhysGaussian_P2G优化_20261026/P2G连续优化与正式验收总结_20261027.md/.pdf，计划新P2G连续优化汇报资料包_20261027.zip。
 - 同目录数值修复准备_20261027/：实现/运行/分析/报告/备份/安全关机源码；连续验收_20261027/：formal/global统计、图表/真实帧、metadata/VERIFICATION与RELEASE_PUBLICATION、HOSTED_VERIFICATION_ADOPTION、shutdown/POWER_STATE_EVIDENCE、SHUTDOWN_INTENT。
 - 旧PhysGaussian_P2G优化实测报告_20261026.pdf/.md、旧资料包、P2G数值偏差分析与6图保持；旧Release physgaussian-p2g-tests-20261026 ID424506868已另存6320文件19.1GB，不能与本轮混为一份。

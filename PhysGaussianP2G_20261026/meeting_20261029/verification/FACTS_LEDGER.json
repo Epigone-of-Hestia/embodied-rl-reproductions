@@ -1,0 +1,55 @@
+{
+  "status": "VERIFIED_SLIDE_FACTS_AGAINST_PROJECT_RECORDS",
+  "experiment_dates": [
+    "2026-10-26",
+    "2026-10-27"
+  ],
+  "report_date": "2026-10-29",
+  "hotspot": {
+    "P2G": 81.4,
+    "material_stress": 7.06,
+    "G2P": 6.63,
+    "other": 4.91,
+    "denominator": "GPU activity duration sum, original B0 frame65 on 3080Ti",
+    "not_end_to_end_fraction": true
+  },
+  "old_G2": {
+    "paired_speedup": 1.134296,
+    "approx_time_reduction_percent": 11.8,
+    "all_quality_passed": false
+  },
+  "new_quality": {
+    "DIRECT": {
+      "primary": true,
+      "all_quality": false,
+      "max_stress": 0.00045792358031230965,
+      "max_C": 0.0023658571396582
+    },
+    "MATCHED": {
+      "primary": true,
+      "all_quality": false,
+      "max_stress": 0.014683812293938503,
+      "max_C": 0.0025509441381881054
+    },
+    "GLOBAL64": {
+      "primary": true,
+      "all_quality": false,
+      "max_stress": 0.017615323465412103,
+      "max_C": 0.003040163248732017
+    }
+  },
+  "new_formal_trajectories": 25,
+  "grid": {
+    "particles": 171553,
+    "neighbor_nodes": 27,
+    "substeps_per_frame": 400,
+    "contributions_per_step": 4631931,
+    "grid_nodes": 125000,
+    "mass_momentum_bytes": 2000000
+  },
+  "uncertainty": [
+    "Original-consistency gates are not independent physical truth",
+    "Higher precision branch uses group8; matched branch group2, so precision is not the only changed factor",
+    "PPA, actual DRAM transactions and atomic stalls remain unmeasured"
+  ]
+}
