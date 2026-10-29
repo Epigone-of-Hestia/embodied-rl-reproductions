@@ -1,0 +1,1155 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Copyright (C) 2020  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details, at
+    Info: https://fpgasoftware.intel.com/eula.
+    Info: Processing started: Thu Oct 29 19:17:26 2026
+Info: Command: quartus_sh --flow compile P:/quartus/p2g_parallel
+Info: Quartus(args): compile P:/quartus/p2g_parallel
+Info: Project Name = P:/quartus/p2g_parallel
+Info: Revision Name = p2g_parallel
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Processing started: Thu Oct 29 19:17:28 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off p2g_parallel -c p2g_parallel
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (12021): Found 1 design units, including 1 entities, in source file /rtl/fp_exec.v
+    Info (12023): Found entity 1: fp_exec File: P:/rtl/fp_exec.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /rtl/p2g_engine.v
+    Info (12023): Found entity 1: p2g_engine File: P:/rtl/p2g_engine.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /rtl/packet_fifo.v
+    Info (12023): Found entity 1: packet_fifo File: P:/rtl/packet_fifo.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file /rtl/grid_accumulator.v
+    Info (12023): Found entity 1: grid_accumulator File: P:/rtl/grid_accumulator.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /rtl/p2g_top.v
+    Info (12023): Found entity 1: p2g_top File: P:/rtl/p2g_top.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file /vendor/adder.v
+    Info (12023): Found entity 1: adder File: P:/vendor/adder.v Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file /vendor/multiplier.v
+    Info (12023): Found entity 1: multiplier File: P:/vendor/multiplier.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /vendor/float_to_int.v
+    Info (12023): Found entity 1: float_to_int File: P:/vendor/float_to_int.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /vendor/int_to_float.v
+    Info (12023): Found entity 1: int_to_float File: P:/vendor/int_to_float.v Line: 4
+Info (12127): Elaborating entity "p2g_top" for the top level hierarchy
+Info (12128): Elaborating entity "p2g_engine" for hierarchy "p2g_engine:engine" File: P:/rtl/p2g_top.v Line: 21
+Warning (10030): Net "rom.data_a" at p2g_engine.v(12) has no driver or initial value, using a default initial value '0' File: P:/rtl/p2g_engine.v Line: 12
+Warning (10030): Net "rom.waddr_a" at p2g_engine.v(12) has no driver or initial value, using a default initial value '0' File: P:/rtl/p2g_engine.v Line: 12
+Warning (10030): Net "rom.we_a" at p2g_engine.v(12) has no driver or initial value, using a default initial value '0' File: P:/rtl/p2g_engine.v Line: 12
+Info (12128): Elaborating entity "fp_exec" for hierarchy "p2g_engine:engine|fp_exec:alu" File: P:/rtl/p2g_engine.v Line: 29
+Info (12128): Elaborating entity "adder" for hierarchy "p2g_engine:engine|fp_exec:alu|adder:u_add" File: P:/rtl/fp_exec.v Line: 19
+Warning (10230): Verilog HDL assignment warning at adder.v(89): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 89
+Warning (10230): Verilog HDL assignment warning at adder.v(90): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 90
+Warning (10230): Verilog HDL assignment warning at adder.v(127): truncated value with size 32 to match size of target (8) File: P:/vendor/adder.v Line: 127
+Warning (10230): Verilog HDL assignment warning at adder.v(128): truncated value with size 24 to match size of target (23) File: P:/vendor/adder.v Line: 128
+Warning (10230): Verilog HDL assignment warning at adder.v(133): truncated value with size 32 to match size of target (8) File: P:/vendor/adder.v Line: 133
+Warning (10230): Verilog HDL assignment warning at adder.v(134): truncated value with size 24 to match size of target (23) File: P:/vendor/adder.v Line: 134
+Warning (10230): Verilog HDL assignment warning at adder.v(139): truncated value with size 32 to match size of target (8) File: P:/vendor/adder.v Line: 139
+Warning (10230): Verilog HDL assignment warning at adder.v(140): truncated value with size 24 to match size of target (23) File: P:/vendor/adder.v Line: 140
+Warning (10230): Verilog HDL assignment warning at adder.v(145): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 145
+Warning (10230): Verilog HDL assignment warning at adder.v(151): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 151
+Warning (10230): Verilog HDL assignment warning at adder.v(162): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 162
+Warning (10230): Verilog HDL assignment warning at adder.v(166): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 166
+Warning (10230): Verilog HDL assignment warning at adder.v(199): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 199
+Warning (10230): Verilog HDL assignment warning at adder.v(212): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 212
+Warning (10230): Verilog HDL assignment warning at adder.v(225): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 225
+Warning (10230): Verilog HDL assignment warning at adder.v(238): truncated value with size 32 to match size of target (24) File: P:/vendor/adder.v Line: 238
+Warning (10230): Verilog HDL assignment warning at adder.v(240): truncated value with size 32 to match size of target (10) File: P:/vendor/adder.v Line: 240
+Warning (10230): Verilog HDL assignment warning at adder.v(249): truncated value with size 32 to match size of target (8) File: P:/vendor/adder.v Line: 249
+Info (12128): Elaborating entity "multiplier" for hierarchy "p2g_engine:engine|fp_exec:alu|multiplier:all_ops.u_mul" File: P:/rtl/fp_exec.v Line: 24
+Warning (10230): Verilog HDL assignment warning at multiplier.v(88): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 88
+Warning (10230): Verilog HDL assignment warning at multiplier.v(89): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 89
+Warning (10230): Verilog HDL assignment warning at multiplier.v(145): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 145
+Warning (10230): Verilog HDL assignment warning at multiplier.v(151): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 151
+Warning (10230): Verilog HDL assignment warning at multiplier.v(165): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 165
+Warning (10230): Verilog HDL assignment warning at multiplier.v(175): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 175
+Warning (10230): Verilog HDL assignment warning at multiplier.v(182): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 182
+Warning (10230): Verilog HDL assignment warning at multiplier.v(199): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 199
+Warning (10230): Verilog HDL assignment warning at multiplier.v(212): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 212
+Warning (10230): Verilog HDL assignment warning at multiplier.v(225): truncated value with size 32 to match size of target (24) File: P:/vendor/multiplier.v Line: 225
+Warning (10230): Verilog HDL assignment warning at multiplier.v(227): truncated value with size 32 to match size of target (10) File: P:/vendor/multiplier.v Line: 227
+Warning (10230): Verilog HDL assignment warning at multiplier.v(236): truncated value with size 32 to match size of target (8) File: P:/vendor/multiplier.v Line: 236
+Info (12128): Elaborating entity "float_to_int" for hierarchy "p2g_engine:engine|fp_exec:alu|float_to_int:all_ops.u_f2i" File: P:/rtl/fp_exec.v Line: 26
+Warning (10230): Verilog HDL assignment warning at float_to_int.v(59): truncated value with size 32 to match size of target (9) File: P:/vendor/float_to_int.v Line: 59
+Warning (10230): Verilog HDL assignment warning at float_to_int.v(80): truncated value with size 32 to match size of target (9) File: P:/vendor/float_to_int.v Line: 80
+Info (12128): Elaborating entity "int_to_float" for hierarchy "p2g_engine:engine|fp_exec:alu|int_to_float:all_ops.u_i2f" File: P:/rtl/fp_exec.v Line: 28
+Warning (10230): Verilog HDL assignment warning at int_to_float.v(66): truncated value with size 32 to match size of target (8) File: P:/vendor/int_to_float.v Line: 66
+Warning (10230): Verilog HDL assignment warning at int_to_float.v(86): truncated value with size 32 to match size of target (8) File: P:/vendor/int_to_float.v Line: 86
+Warning (10230): Verilog HDL assignment warning at int_to_float.v(101): truncated value with size 32 to match size of target (24) File: P:/vendor/int_to_float.v Line: 101
+Warning (10230): Verilog HDL assignment warning at int_to_float.v(103): truncated value with size 32 to match size of target (8) File: P:/vendor/int_to_float.v Line: 103
+Warning (10230): Verilog HDL assignment warning at int_to_float.v(112): truncated value with size 32 to match size of target (8) File: P:/vendor/int_to_float.v Line: 112
+Info (12128): Elaborating entity "packet_fifo" for hierarchy "packet_fifo:fifo" File: P:/rtl/p2g_top.v Line: 23
+Info (10264): Verilog HDL Case Statement information at packet_fifo.v(14): all case item expressions in this case statement are onehot File: P:/rtl/packet_fifo.v Line: 14
+Info (12128): Elaborating entity "grid_accumulator" for hierarchy "grid_accumulator:accum" File: P:/rtl/p2g_top.v Line: 30
+Warning (10230): Verilog HDL assignment warning at grid_accumulator.v(28): truncated value with size 32 to match size of target (2) File: P:/rtl/grid_accumulator.v Line: 28
+Info (12128): Elaborating entity "fp_exec" for hierarchy "grid_accumulator:accum|fp_exec:lanes[0].add" File: P:/rtl/grid_accumulator.v Line: 33
+Warning (276020): Inferred RAM node "packet_fifo:fifo|mem_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+Info (19000): Inferred 2 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "packet_fifo:fifo|mem_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 145
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 145
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "p2g_engine:engine|rom_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to ROM
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 12
+        Info (286033): Parameter NUMWORDS_A set to 4096
+        Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_A set to NONE
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M9K
+        Info (286033): Parameter INIT_FILE set to db/p2g_parallel.ram0_p2g_engine_a8425611.hdl.mif
+Info (278001): Inferred 10 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "p2g_engine:engine|Mod1" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "p2g_engine:engine|Div1" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "p2g_engine:engine|Mod0" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "p2g_engine:engine|Div0" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "p2g_engine:engine|Mult2" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "p2g_engine:engine|Mult3" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "p2g_engine:engine|Mult1" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "p2g_engine:engine|Mult4" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "p2g_engine:engine|Mult0" File: P:/rtl/p2g_engine.v Line: 23
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "p2g_engine:engine|fp_exec:alu|multiplier:all_ops.u_mul|Mult0" File: P:/vendor/multiplier.v Line: 183
+Info (12130): Elaborated megafunction instantiation "packet_fifo:fifo|altsyncram:mem_rtl_0"
+Info (12133): Instantiated megafunction "packet_fifo:fifo|altsyncram:mem_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "145"
+    Info (12134): Parameter "WIDTHAD_A" = "5"
+    Info (12134): Parameter "NUMWORDS_A" = "32"
+    Info (12134): Parameter "WIDTH_B" = "145"
+    Info (12134): Parameter "WIDTHAD_B" = "5"
+    Info (12134): Parameter "NUMWORDS_B" = "32"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_0gc1.tdf
+    Info (12023): Found entity 1: altsyncram_0gc1 File: P:/quartus/db/altsyncram_0gc1.tdf Line: 28
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|altsyncram:rom_rtl_0"
+Info (12133): Instantiated megafunction "p2g_engine:engine|altsyncram:rom_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "ROM"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "12"
+    Info (12134): Parameter "NUMWORDS_A" = "4096"
+    Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "RAM_BLOCK_TYPE" = "M9K"
+    Info (12134): Parameter "INIT_FILE" = "db/p2g_parallel.ram0_p2g_engine_a8425611.hdl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_gh91.tdf
+    Info (12023): Found entity 1: altsyncram_gh91 File: P:/quartus/db/altsyncram_gh91.tdf Line: 28
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_divide:Mod1" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_divide:Mod1" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "2"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_h9m.tdf
+    Info (12023): Found entity 1: lpm_divide_h9m File: P:/quartus/db/lpm_divide_h9m.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_6kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_6kh File: P:/quartus/db/sign_div_unsign_6kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_04f.tdf
+    Info (12023): Found entity 1: alt_u_div_04f File: P:/quartus/db/alt_u_div_04f.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_7pc.tdf
+    Info (12023): Found entity 1: add_sub_7pc File: P:/quartus/db/add_sub_7pc.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_8pc.tdf
+    Info (12023): Found entity 1: add_sub_8pc File: P:/quartus/db/add_sub_8pc.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_divide:Div1" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_divide:Div1" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "2"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ehm.tdf
+    Info (12023): Found entity 1: lpm_divide_ehm File: P:/quartus/db/lpm_divide_ehm.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_divide:Div0" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_divide:Div0" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ghm.tdf
+    Info (12023): Found entity 1: lpm_divide_ghm File: P:/quartus/db/lpm_divide_ghm.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_8kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_8kh File: P:/quartus/db/sign_div_unsign_8kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_44f.tdf
+    Info (12023): Found entity 1: alt_u_div_44f File: P:/quartus/db/alt_u_div_44f.tdf Line: 27
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_mult:Mult2" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHA" = "5"
+    Info (12134): Parameter "LPM_WIDTHB" = "6"
+    Info (12134): Parameter "LPM_WIDTHP" = "11"
+    Info (12134): Parameter "LPM_WIDTHR" = "11"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "YES"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2|multcore:mult_core", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2" File: d:/quartus/quartus/libraries/megafunctions/lpm_mult.tdf Line: 309
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2|multcore:mult_core|mpar_add:padder", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2" File: d:/quartus/quartus/libraries/megafunctions/multcore.tdf Line: 229
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2|multcore:mult_core|mpar_add:padder|lpm_add_sub:adder[0]", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2" File: d:/quartus/quartus/libraries/megafunctions/mpar_add.tdf Line: 78
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_jgh.tdf
+    Info (12023): Found entity 1: add_sub_jgh File: P:/quartus/db/add_sub_jgh.tdf Line: 23
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2|altshift:external_latency_ffs", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult2" File: d:/quartus/quartus/libraries/megafunctions/lpm_mult.tdf Line: 352
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_mult:Mult3" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHA" = "11"
+    Info (12134): Parameter "LPM_WIDTHB" = "6"
+    Info (12134): Parameter "LPM_WIDTHP" = "17"
+    Info (12134): Parameter "LPM_WIDTHR" = "17"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "YES"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "6"
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3|multcore:mult_core", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3" File: d:/quartus/quartus/libraries/megafunctions/lpm_mult.tdf Line: 309
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3|multcore:mult_core|mpar_add:padder", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3" File: d:/quartus/quartus/libraries/megafunctions/multcore.tdf Line: 229
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3|multcore:mult_core|mpar_add:padder|lpm_add_sub:adder[0]", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3" File: d:/quartus/quartus/libraries/megafunctions/mpar_add.tdf Line: 78
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3" File: d:/quartus/quartus/libraries/megafunctions/mpar_add.tdf Line: 138
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add|lpm_add_sub:adder[0]", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3" File: d:/quartus/quartus/libraries/megafunctions/mpar_add.tdf Line: 78
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_ngh.tdf
+    Info (12023): Found entity 1: add_sub_ngh File: P:/quartus/db/add_sub_ngh.tdf Line: 23
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3|altshift:external_latency_ffs", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult3" File: d:/quartus/quartus/libraries/megafunctions/lpm_mult.tdf Line: 352
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult1" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_mult:Mult1" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHA" = "17"
+    Info (12134): Parameter "LPM_WIDTHB" = "6"
+    Info (12134): Parameter "LPM_WIDTHP" = "23"
+    Info (12134): Parameter "LPM_WIDTHR" = "23"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "YES"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_aft.tdf
+    Info (12023): Found entity 1: mult_aft File: P:/quartus/db/mult_aft.tdf Line: 29
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult4" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_mult:Mult4" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHA" = "2"
+    Info (12134): Parameter "LPM_WIDTHB" = "6"
+    Info (12134): Parameter "LPM_WIDTHP" = "8"
+    Info (12134): Parameter "LPM_WIDTHR" = "8"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "YES"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult4|multcore:mult_core", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult4" File: d:/quartus/quartus/libraries/megafunctions/lpm_mult.tdf Line: 309
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult4|multcore:mult_core|mpar_add:padder", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult4" File: d:/quartus/quartus/libraries/megafunctions/multcore.tdf Line: 229
+Info (12131): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult4|altshift:external_latency_ffs", which is child of megafunction instantiation "p2g_engine:engine|lpm_mult:Mult4" File: d:/quartus/quartus/libraries/megafunctions/lpm_mult.tdf Line: 352
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|lpm_mult:Mult0" File: P:/rtl/p2g_engine.v Line: 23
+Info (12133): Instantiated megafunction "p2g_engine:engine|lpm_mult:Mult0" with the following parameter: File: P:/rtl/p2g_engine.v Line: 23
+    Info (12134): Parameter "LPM_WIDTHA" = "17"
+    Info (12134): Parameter "LPM_WIDTHB" = "6"
+    Info (12134): Parameter "LPM_WIDTHP" = "23"
+    Info (12134): Parameter "LPM_WIDTHR" = "23"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "YES"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12130): Elaborated megafunction instantiation "p2g_engine:engine|fp_exec:alu|multiplier:all_ops.u_mul|lpm_mult:Mult0" File: P:/vendor/multiplier.v Line: 183
+Info (12133): Instantiated megafunction "p2g_engine:engine|fp_exec:alu|multiplier:all_ops.u_mul|lpm_mult:Mult0" with the following parameter: File: P:/vendor/multiplier.v Line: 183
+    Info (12134): Parameter "LPM_WIDTHA" = "24"
+    Info (12134): Parameter "LPM_WIDTHB" = "24"
+    Info (12134): Parameter "LPM_WIDTHP" = "48"
+    Info (12134): Parameter "LPM_WIDTHR" = "48"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_bdt.tdf
+    Info (12023): Found entity 1: mult_bdt File: P:/quartus/db/mult_bdt.tdf Line: 31
+Warning (14284): Synthesized away the following node(s):
+    Warning (14285): Synthesized away the following RAM node(s):
+        Warning (14320): Synthesized away node "p2g_engine:engine|altsyncram:rom_rtl_0|altsyncram_gh91:auto_generated|ram_block1a5" File: P:/quartus/db/altsyncram_gh91.tdf Line: 140
+        Warning (14320): Synthesized away node "p2g_engine:engine|altsyncram:rom_rtl_0|altsyncram_gh91:auto_generated|ram_block1a6" File: P:/quartus/db/altsyncram_gh91.tdf Line: 161
+Info (13014): Ignored 128 buffer(s)
+    Info (13019): Ignored 128 SOFT buffer(s)
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "error_code[3]" is stuck at GND File: P:/rtl/p2g_top.v Line: 5
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 45 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file P:/quartus/output_parallel/p2g_parallel.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (15717): Design contains 648 virtual pins; timing numbers associated with paths containing virtual pins are estimates
+    Info (15719): Pin "busy" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "done" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "clear_done" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "error" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "error_code[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "error_code[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "error_code[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "error_code[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 5
+    Info (15719): Pin "particle_cycles[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[4]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[5]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[6]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[7]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[8]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[9]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[10]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[11]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[12]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[13]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[14]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[15]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[16]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[17]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[18]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[19]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[20]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[21]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[22]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[23]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[24]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[25]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[26]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[27]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[28]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[29]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[30]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[31]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[32]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[33]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[34]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[35]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[36]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[37]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[38]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[39]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[40]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[41]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[42]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[43]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[44]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[45]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[46]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[47]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[48]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[49]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[50]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[51]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[52]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[53]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[54]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[55]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[56]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[57]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[58]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[59]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[60]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[61]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[62]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "particle_cycles[63]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[4]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[5]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[6]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[7]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[8]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[9]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[10]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[11]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[12]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[13]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[14]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[15]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[16]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[17]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[18]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[19]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[20]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[21]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[22]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[23]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[24]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[25]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[26]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[27]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[28]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[29]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[30]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[31]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[32]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[33]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[34]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[35]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[36]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[37]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[38]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[39]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[40]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[41]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[42]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[43]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[44]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[45]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[46]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[47]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[48]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[49]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[50]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[51]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[52]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[53]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[54]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[55]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[56]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[57]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[58]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[59]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[60]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[61]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[62]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "packet_count[63]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[4]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[5]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[6]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[7]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[8]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[9]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[10]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[11]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[12]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[13]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[14]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[15]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[16]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[17]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[18]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[19]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[20]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[21]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[22]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[23]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[24]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[25]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[26]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[27]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[28]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[29]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[30]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[31]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[32]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[33]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[34]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[35]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[36]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[37]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[38]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[39]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[40]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[41]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[42]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[43]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[44]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[45]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[46]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[47]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[48]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[49]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[50]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[51]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[52]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[53]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[54]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[55]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[56]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[57]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[58]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[59]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[60]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[61]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[62]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "write_count[63]" is virtual output pin File: P:/rtl/p2g_top.v Line: 6
+    Info (15719): Pin "memory_wait_cycles[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[4]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[5]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[6]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[7]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[8]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[9]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[10]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[11]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[12]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[13]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[14]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[15]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[16]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[17]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[18]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[19]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[20]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[21]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[22]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[23]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[24]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[25]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[26]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[27]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[28]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[29]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[30]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[31]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[32]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[33]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[34]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[35]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[36]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[37]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[38]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[39]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[40]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[41]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[42]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[43]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[44]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[45]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[46]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[47]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[48]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[49]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[50]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[51]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[52]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[53]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[54]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[55]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[56]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[57]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[58]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[59]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[60]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[61]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[62]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "memory_wait_cycles[63]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[4]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[5]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[6]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[7]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[8]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[9]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[10]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[11]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[12]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[13]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[14]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[15]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[16]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[17]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[18]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[19]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[20]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[21]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[22]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[23]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[24]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[25]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[26]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[27]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[28]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[29]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[30]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[31]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[32]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[33]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[34]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[35]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[36]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[37]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[38]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[39]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[40]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[41]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[42]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[43]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[44]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[45]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[46]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[47]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[48]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[49]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[50]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[51]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[52]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[53]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[54]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[55]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[56]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[57]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[58]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[59]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[60]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[61]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[62]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "accumulate_cycles[63]" is virtual output pin File: P:/rtl/p2g_top.v Line: 7
+    Info (15719): Pin "mem_req_valid" is virtual output pin File: P:/rtl/p2g_top.v Line: 8
+    Info (15719): Pin "mem_req_write" is virtual output pin File: P:/rtl/p2g_top.v Line: 8
+    Info (15719): Pin "mem_req_node[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[4]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[5]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[6]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[7]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[8]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[9]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[10]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[11]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[12]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[13]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[14]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[15]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_node[16]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[0]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[1]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[2]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[3]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[4]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[5]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[6]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[7]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[8]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[9]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[10]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[11]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[12]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[13]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[14]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[15]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[16]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[17]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[18]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[19]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[20]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[21]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[22]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[23]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[24]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[25]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[26]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[27]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[28]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[29]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[30]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[31]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[32]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[33]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[34]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[35]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[36]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[37]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[38]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[39]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[40]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[41]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[42]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[43]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[44]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[45]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[46]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[47]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[48]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[49]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[50]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[51]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[52]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[53]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[54]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[55]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[56]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[57]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[58]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[59]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[60]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[61]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[62]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[63]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[64]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[65]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[66]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[67]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[68]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[69]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[70]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[71]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[72]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[73]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[74]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[75]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[76]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[77]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[78]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[79]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[80]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[81]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[82]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[83]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[84]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[85]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[86]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[87]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[88]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[89]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[90]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[91]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[92]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[93]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[94]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[95]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[96]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[97]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[98]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[99]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[100]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[101]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[102]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[103]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[104]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[105]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[106]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[107]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[108]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[109]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[110]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[111]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[112]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[113]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[114]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[115]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[116]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[117]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[118]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[119]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[120]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[121]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[122]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[123]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[124]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[125]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[126]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_req_data[127]" is virtual output pin File: P:/rtl/p2g_top.v Line: 9
+    Info (15719): Pin "mem_rsp_ready" is virtual output pin File: P:/rtl/p2g_top.v Line: 10
+    Info (15718): Pin "start" is virtual input pin File: P:/rtl/p2g_top.v Line: 4
+    Info (15718): Pin "clear_start" is virtual input pin File: P:/rtl/p2g_top.v Line: 4
+    Info (15718): Pin "skip_particle" is virtual input pin File: P:/rtl/p2g_top.v Line: 4
+    Info (15718): Pin "rst" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "mem_rsp_valid" is virtual input pin File: P:/rtl/p2g_top.v Line: 10
+    Info (15718): Pin "mem_req_ready" is virtual input pin File: P:/rtl/p2g_top.v Line: 8
+    Info (15718): Pin "cfg_data[30]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[23]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[24]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[25]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[26]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[27]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[28]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[29]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_addr[3]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_we" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_addr[4]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_addr[1]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_addr[2]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_addr[0]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[0]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[1]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[2]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[3]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[4]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[5]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[6]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[7]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[8]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[9]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[10]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[11]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[12]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[13]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[14]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[15]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[16]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[17]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[18]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[19]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[20]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[21]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[22]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "cfg_data[31]" is virtual input pin File: P:/rtl/p2g_top.v Line: 3
+    Info (15718): Pin "mem_rsp_data[24]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[23]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[25]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[26]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[27]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[30]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[29]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[28]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[0]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[1]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[2]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[3]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[4]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[5]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[6]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[7]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[8]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[9]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[10]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[11]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[12]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[13]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[14]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[15]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[16]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[17]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[18]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[19]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[20]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[21]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[22]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[56]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[55]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[57]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[58]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[59]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[62]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[61]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[60]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[32]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[33]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[34]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[35]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[36]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[37]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[38]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[39]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[40]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[41]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[42]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[43]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[44]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[45]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[46]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[47]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[48]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[49]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[50]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[51]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[52]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[53]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[54]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[88]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[87]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[89]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[90]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[91]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[94]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[93]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[92]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[64]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[65]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[66]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[67]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[68]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[69]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[70]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[71]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[72]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[73]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[74]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[75]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[76]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[77]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[78]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[79]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[80]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[81]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[82]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[83]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[84]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[85]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[86]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[120]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[119]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[121]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[122]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[123]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[126]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[125]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[124]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[96]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[97]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[98]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[99]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[100]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[101]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[102]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[103]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[104]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[105]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[106]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[107]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[108]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[109]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[110]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[111]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[112]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[113]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[114]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[115]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[116]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[117]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[118]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[31]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[63]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[95]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+    Info (15718): Pin "mem_rsp_data[127]" is virtual input pin File: P:/rtl/p2g_top.v Line: 11
+Info (21057): Implemented 17535 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 1 input pins
+    Info (21059): Implemented 0 output pins
+    Info (21061): Implemented 17348 logic cells
+    Info (21064): Implemented 175 RAM segments
+    Info (21062): Implemented 11 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 48 warnings
+    Info: Peak virtual memory: 4894 megabytes
+    Info: Processing ended: Thu Oct 29 19:18:26 2026
+    Info: Elapsed time: 00:00:58
+    Info: Total CPU time (on all processors): 00:01:13
+Info: *******************************************************************
+Info: Running Quartus Prime Fitter
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Processing started: Thu Oct 29 19:18:28 2026
+Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off p2g_parallel -c p2g_parallel
+Info: qfit2_default_script.tcl version: #1
+Info: Project  = p2g_parallel
+Info: Revision = p2g_parallel
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (119006): Selected device EP4CE115F29C7 for design "p2g_parallel"
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (171003): Fitter is performing an Auto Fit compilation, which may decrease Fitter effort to reduce compilation time
+Warning (292013): Feature LogicLock is only available with a valid subscription license. You can purchase a software subscription to gain full access to this feature.
+Info (176444): Device migration not selected. If you intend to use device migration later, you may need to change the pin assignments as they may be incompatible with other devices
+    Info (176445): Device EP4CE40F29C7 is compatible
+    Info (176445): Device EP4CE40F29I7 is compatible
+    Info (176445): Device EP4CE30F29C7 is compatible
+    Info (176445): Device EP4CE30F29I7 is compatible
+    Info (176445): Device EP4CE55F29C7 is compatible
+    Info (176445): Device EP4CE55F29I7 is compatible
+    Info (176445): Device EP4CE75F29C7 is compatible
+    Info (176445): Device EP4CE75F29I7 is compatible
+    Info (176445): Device EP4CE115F29I7 is compatible
+Info (169124): Fitter converted 5 user pins into dedicated programming pins
+    Info (169125): Pin ~ALTERA_ASDO_DATA1~ is reserved at location F4
+    Info (169125): Pin ~ALTERA_FLASH_nCE_nCSO~ is reserved at location E2
+    Info (169125): Pin ~ALTERA_DCLK~ is reserved at location P3
+    Info (169125): Pin ~ALTERA_DATA0~ is reserved at location N7
+    Info (169125): Pin ~ALTERA_nCEO~ is reserved at location P28
+Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+Info (176045): Design uses memory blocks. Violating setup or hold times of memory block address registers for either read or write operations could cause memory contents to be corrupted. Make sure that all memory block address registers meet the setup and hold time requirements.
+Critical Warning (169085): No exact pin location assignment(s) for 1 pins of 1 total pins. For the list of pins please refer to the I/O Assignment Warnings table in the fitter report.
+Info (332104): Reading SDC File: 'core.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332154): The derive_clock_uncertainty command did not apply clock uncertainty to any clock-to-clock transfers.
+Info (332129): Detected timing requirements -- optimizing circuit to achieve only the specified requirements
+Info (332111): Found 1 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111): ======== ============
+    Info (332111):   20.000     core_clk
+Info (176353): Automatically promoted node clk~input (placed in PIN J1 (CLK1, DIFFCLK_0n)) File: P:/rtl/p2g_top.v Line: 3
+    Info (176355): Automatically promoted destinations to use location or clock signal Global Clock CLKCTRL_G2
+Info (176233): Starting register packing
+Info (176235): Finished register packing
+    Extra Info (176218): Packed 17 registers into blocks of type Embedded multiplier block
+    Extra Info (176220): Created 17 register duplicates
+Info (171121): Fitter preparation operations ending: elapsed time is 00:00:22
+Info (14896): Fitter has disabled Advanced Physical Optimization because it is not supported for the current family.
+Info (170189): Fitter placement preparation operations beginning
+Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:11
+Info (170191): Fitter placement operations beginning
+Info (170137): Fitter placement was successful
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:44
+Info (170193): Fitter routing operations beginning
+Info (170089): 4e+03 ns of routing delay (approximately 1.5% of available device routing delay) has been added to meet hold timing. For more information, refer to the Estimated Delay Added for Hold Timing section in the Fitter report.
+Info (170195): Router estimated average interconnect usage is 7% of the available device resources
+    Info (170196): Router estimated peak interconnect usage is 79% of the available device resources in the region that extends from location X81_Y24 to location X91_Y36
+Info (188005): Design requires adding a large amount of routing delay for some signals to meet hold time requirements, and there is an excessive demand for the available routing resources. The Fitter is reducing the routing delays of some signals to help the routing algorithm converge, but doing so may cause hold time failures. For more information, refer to the "Estimated Delay Added for Hold Timing" section in the Fitter report.
+Info (170199): The Fitter performed an Auto Fit compilation.  Optimizations were skipped to reduce compilation time.
+    Info (170201): Optimizations that may affect the design's routability were skipped
+    Info (170200): Optimizations that may affect the design's timing were skipped
+Info (170194): Fitter routing operations ending: elapsed time is 00:04:51
+Info (11888): Total time spent on timing analysis during the Fitter is 11.11 seconds.
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (11218): Fitter post-fit operations ending: elapsed time is 00:00:08
+Info (144001): Generated suppressed messages file P:/quartus/output_parallel/p2g_parallel.fit.smsg
+Info: Quartus Prime Fitter was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 5597 megabytes
+    Info: Processing ended: Thu Oct 29 19:25:05 2026
+    Info: Elapsed time: 00:06:37
+    Info: Total CPU time (on all processors): 00:07:16
+Info: *******************************************************************
+Info: Running Quartus Prime Assembler
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Processing started: Thu Oct 29 19:25:07 2026
+Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off p2g_parallel -c p2g_parallel
+Info (115031): Writing out detailed assembly data for power analysis
+Info (115030): Assembler is generating device programming files
+Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4749 megabytes
+    Info: Processing ended: Thu Oct 29 19:25:13 2026
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:06
+Info (293026): Skipped module Power Analyzer due to the assignment FLOW_ENABLE_POWER_ANALYZER
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Processing started: Thu Oct 29 19:25:15 2026
+Info: Command: quartus_sta p2g_parallel -c p2g_parallel
+Info: qsta_default_script.tcl version: #1
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (332104): Reading SDC File: 'core.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Info (332146): Worst-case setup slack is 2.164
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.164               0.000 core_clk 
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case hold slack is -1.935
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.935              -4.533 core_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.492
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.492               0.000 core_clk 
+Info (332114): Report Metastability: Found 256 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 256
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 33.041 ns
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 3.488
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     3.488               0.000 core_clk 
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case hold slack is -1.766
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.766              -4.203 core_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.530
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.530               0.000 core_clk 
+Info (332114): Report Metastability: Found 256 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 256
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 33.564 ns
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 10.826
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    10.826               0.000 core_clk 
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case hold slack is -1.062
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.062              -2.716 core_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.370
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.370               0.000 core_clk 
+Info (332114): Report Metastability: Found 256 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 256
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 36.536 ns
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 4976 megabytes
+    Info: Processing ended: Thu Oct 29 19:25:25 2026
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:12
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 54 warnings
+Info (23030): Evaluation of Tcl script d:/quartus/quartus/common/tcl/internal/qsh_flow.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 54 warnings
+    Info: Peak virtual memory: 4617 megabytes
+    Info: Processing ended: Thu Oct 29 19:25:26 2026
+    Info: Elapsed time: 00:08:00
+    Info: Total CPU time (on all processors): 00:00:05

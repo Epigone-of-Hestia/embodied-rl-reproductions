@@ -1,11 +1,16 @@
 # Current status
 
-Updated: 2026-10-29 00:49 Asia/Shanghai
+Updated: 2026-10-29 19:35 Asia/Shanghai
 
 ## Current goal
-GPU工作、备份和关机收尾已结束，用户明确确认关机。10/29按用户要求制作可直接展示的组会报告：7页主报告、2页隐藏备查，提供PPTX、PDF备份、逐页讲稿与问答。未重新连接或启动GPU，未增加实验或Actions作业。
+按用户新要求完成P2G Verilog原型、Icarus/ModelSim RTL仿真、Quartus 20.1 Lite综合/布局布线/STA。可交付源码、两个工程、独立参考和自然语言结果报告。接口Hold未闭合，不能宣称整机50MHz可用或GPU加速。此前GPU保持关机，无新云端操作。
 
 ## Completed
+- 10/29硬件原型：复现与代码/P2G_RTL_20261029/。内部完成FP32位置换算、27邻域权重/梯度、C/应力贡献、32深FIFO、外部网格读改写/清零/排空及错误恢复。微程序复用浮点单元，2317指令；不是II=1粒子流水线，不含DDR/PCIe/材料/G2P/渲染。
+- 11392组FPU测试、4组24粒子/648包/243节点P2G、1/4路各160包满队列冲突测试、集成溢出清零恢复均过；ModelSim相同1路测试0错误警告。合成小样本，不是171553粒子或125帧验收；FP32参考独立计算，±0按相等。
+- Quartus目标EP4CE115F29C7，1/4累加器布局后LE11837/14334、寄存器6505/7667、RAM127520bit、9位乘法资源11/11。最差Fmax50.42/56.07MHz；50MHz setup+.168/+2.164ns，但全接口hold-1.577/-1.935ns。内部寄存器slow/fast hold复查正，不得掩盖cfg_data接口失败。
+- 独立累加周期15036→4910（同频3.062倍），24粒子计算/排空970815→970095（仅少.074%），LE多21.1%。上游复用引擎限制吞吐；不能外推GPU收益/功耗/ASIC面积。原网格2MB在外存，未计片上。
+- 新源码/结果91文件资料包610690字节，SHA17b4c7bbaf67da111a0478f228f6207a7339ee66ea26d8e5fa7de78c00bdac78，压缩包已逐文件回读核验。Git上传/回读以该目录归档核验.json为准。
 - 10/29组会报告已生成：会议与计划/20261029_MPM组会实测汇报/交付/。PPTX 9页，其中1–7为主报告、8–9隐藏；4张原生数据图表、4份嵌入工作簿、3张原生表格、9页备注均在文件中。所有最终幻灯片经重新导入并逐页查看，PDF9页嵌入像素与最终幻灯片完全一致。
 - 新讲稿使用完整自然语言解释因果和页间衔接，保留MPM/P2G/G2P/SPEC/FIFO/RTL/PPA等术语并解释含义。两批实验与计时分母分开，三新候选仍未全质量通过，不宣传合格加速或未测PPA。
 - 19:54补充：用户直接确认GPU已关机，来源为本聊天用户消息；POWER_STATE_EVIDENCE状态已更新USER_CONFIRMED_GPU_POWERED_OFF。此前未能自动查询控制台是历史核验限制，不再当作关机待办；不额外推断准确关机时间或账单金额。
@@ -32,10 +37,12 @@ GPU工作、备份和关机收尾已结束，用户明确确认关机。10/29按
 - ncu缺失，未测实际DRAM/原子停顿/PPA；Warp0.10.1公开launch无block调参接口。不能虚构硬件收益。
 
 ## Pending
+- 本轮RTL用户任务已完成。Git回读结果见复现与代码/P2G_RTL_20261029/归档核验.json；后续若做板级集成须确定真实接口约束并修复Hold，不可把工具compile成功当时序闭合。无新GPU需求。
 - 无剩余GPU或关机待办。原收尾证明见CONTINUOUS_RECEIPT_GIT_VERIFICATION.json；本次用户关机确认的Git增量证明见USER_POWER_CONFIRMATION_GIT_VERIFICATION.json。不得为此重新开机或租机。
 - 本次展示稿的GitHub回读证明见会议与计划/20261029_MPM组会实测汇报/归档核验.json；该文件为VERIFIED_REMOTE_FINAL_FILES时可直接交付，不再安排GPU任务。
 
 ## Key files
+- 最新RTL：复现与代码/P2G_RTL_20261029/P2G_RTL_仿真与综合报告.md、README.md、rtl/p2g_top.v、quartus/p2g_serial.qpf、p2g_parallel.qpf、P2G_RTL_源码工程与测试报告_20261029.zip。results/RESULTS.json、QUARTUS_*_RECEIPT.json、SIM_*_RECEIPT.json和internal_*原始证据保留。
 - 最新展示：会议与计划/20261029_MPM组会实测汇报/交付/PhysGaussian_P2G_组会汇报_20261029.pptx、同名.pdf、逐页讲稿与问答_20261029.md、00_使用说明.md。
 - 复现与代码/PhysGaussian_P2G优化_20261026/P2G连续优化与正式验收总结_20261027.md/.pdf，计划新P2G连续优化汇报资料包_20261027.zip。
 - 同目录数值修复准备_20261027/：实现/运行/分析/报告/备份/安全关机源码；连续验收_20261027/：formal/global统计、图表/真实帧、metadata/VERIFICATION与RELEASE_PUBLICATION、HOSTED_VERIFICATION_ADOPTION、shutdown/POWER_STATE_EVIDENCE、SHUTDOWN_INTENT。

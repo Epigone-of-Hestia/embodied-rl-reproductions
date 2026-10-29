@@ -2758,3 +2758,39 @@
 
 ### Next steps
 - 交付PPTX、PDF和讲稿，保持GPU关机。
+
+## 2026-10-29 19:35 - P2G Verilog原型、双仿真器和Quartus实测
+
+### User request
+- 用户要求把此前SPEC写成Verilog，放到Quartus进行仿真综合，查看性能参数。
+
+### Actions taken
+- 使用现有项目SPEC和固定官方P2G公式，创建P2G_RTL_20261029。实现FP32定位、27邻域权重/梯度、旋转阻尼C、应力/质量/动量贡献、32深FIFO、1或4个网格浮点累加器、外存清零/读改写/排空、错误停止与清零恢复。微程序2317指令，粒子运算复用FPU，不是II=1流水线。
+- 读取本机工具，使用Icarus12、Quartus20.1.0 Build711 Lite、附带ModelSim2020.1；目标选本机已安装支持的Cyclone IV E EP4CE115F29C7用于评估，不推断用户拥有这块板。
+- 固定dawsonjon/fpu提交c45d5e0a9f1b7e945e2be6770dbc1203825a05c4，下载5个MIT许可文件并校验Git blob，原文件与许可保留。第一次HTTP下载缺一文件，后改用GitHub API逐文件核验补齐。
+- 独立Python FP32公式和FP64检查生成固定seed20261029合成输入，不读取GPU模型或原始大数组。实际跑11392组FPU、四组P2G、两组FIFO/累加冲突压力、集成异常恢复，并使用ModelSim重复1路无等待的P2G。
+- 初次Quartus因中文目录拒绝工程名；目录junction仍被解析回中文，改为Windows SUBST P盘映射同一项目，未复制源码。初稿ROM未推成块存储，停止该探索性fit，改成无条件寄存读ROM；最终1/4路均全流程完成，并绑定编译前后SHA。额外STA限定寄存器间slow/fast路径复查，不修改原I/O预算。
+- 生成自然语言报告、使用说明、结果JSON及对比图；逐图查看。将91个明确选择的源码/输入/报告打包，ZIP完整回读逐文件SHA通过。所有工具退出后按同文件身份检查撤销自建P映射、按junction目标检查删除自建目录别名；原工程文件保留。
+- 依既有项目约定，将源码、独立输入、原始Fitter/STA和工具回执、资料包及本次项目日志归档私有GitHub；最终回读状态以本目录归档核验.json为准。未连接、租用或启动GPU，没有Actions或额外云计费。
+
+### File changes
+- Added: 复现与代码/P2G_RTL_20261029/下README、P2G_RTL_仿真与综合报告.md、rtl/、vendor/、scripts/、sim/、quartus/、results/、交付文件清单.json及ZIP。
+- Modified: CURRENT_STATUS.md、WORK_LOG.md。
+- Checked but unchanged: 原SPEC、原GPU实测报告与原始统计、已归档的组会PPT/PDF、云端实例。
+
+### Results and evidence
+- Icarus11392组FPU过；24粒子648包、243节点972分量、其余网格零扫描过；1/4累加器×有/无等待四组过。ModelSim同组1路0错误警告。两路各160份贡献压满FIFO，无漏加；溢出不提交错误节点，集成排空/清零/重启后27笔写入通过。
+- FP32与独立FP64公式相对L2差异1.2212265319e-6、质量守恒相对误差6.1501009146e-9，仅合成小样本；±0按数值相等，FPU NaN载荷不作相同比特要求。
+- 最终Fitter：1/4累加器LE11837/14334、寄存器6505/7667、片上127520bit、9位乘法资源11/11。最差Fmax50.42/56.07MHz。50MHz setup+.168/+2.164ns；全接口hold-1.577/-1.935ns，cfg_data入寄存器路径失败。内部slow/fast寄存器间Hold复查最小+.168/+.180ns，不得据此宣称接口也通过。
+- 独立累加15036→4910周期，同频3.062倍；24粒子计算/排空970815→970095周期，仅少.074%，不含配置和清零；LE多21.1%。无等待清零250001周期，有等待875021周期。外存2MB网格/DDR控制器/主机传输未计入片上资源，禁止外推GPU加速/ASIC面积/功耗。
+- 资料包91文件、610690字节，SHA17b4c7bbaf67da111a0478f228f6207a7339ee66ea26d8e5fa7de78c00bdac78。各最终编译回执source_unchanged=true。Quartus原警告（开源代码位宽截断、只读ROM写口、自动时钟脚、I/O Hold等）保留，不把compile返回0当作时序通过。
+
+### Decisions and rationale
+- 优先得到可复查完整P2G核心基线，FP32未换定点。当前吞吐受复用计算引擎限制；后续先提高贡献计算启动频率，并分级控制译码，而非继续堆累加器。
+- 核心外部接口未对接真实板卡，Hold负结果保留，不通过任意调I/O延迟或false path掩盖。未声称上板、门级时序仿真、真实ficus轨迹/长期质量或功耗完成。
+
+### Incomplete work and risks
+- 用户要求的本机RTL仿真与综合评估已完成。原型还不是板级可用加速器：接口Hold/真实DDR或主机接口、实际大规模轨迹与功耗待后续明确板卡和实验范围后开展。Git回读最终结果见本轮归档核验.json。
+
+### Next steps
+- 交付报告、源码和Quartus工程资料包；不用GPU。后续上板必须先建立真实接口约束并修复Hold，再比较吞吐、传输成本和长期数值结果。

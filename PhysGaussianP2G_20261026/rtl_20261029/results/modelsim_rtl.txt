@@ -1,0 +1,42 @@
+# do modelsim.do
+# Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
+# vmap work msim_work 
+# Copying D:/Quartus/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:14:53 on Oct 29,2026
+# vlog -sv "+incdir+." ../rtl/fp_exec.v ../rtl/grid_accumulator.v ../rtl/p2g_engine.v ../rtl/p2g_top.v ../rtl/packet_fifo.v ../vendor/adder.v ../vendor/float_to_int.v ../vendor/int_to_float.v ../vendor/multiplier.v tb_p2g.v 
+# -- Compiling module fp_exec
+# -- Compiling module grid_accumulator
+# -- Compiling module p2g_engine
+# -- Compiling module p2g_top
+# -- Compiling module packet_fifo
+# -- Compiling module adder
+# -- Compiling module float_to_int
+# -- Compiling module int_to_float
+# -- Compiling module multiplier
+# -- Compiling module tb_p2g
+# 
+# Top level modules:
+# 	tb_p2g
+# End time: 19:14:54 on Oct 29,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -t 1ps -voptargs="+acc" work.tb_p2g 
+# Start time: 19:14:54 on Oct 29,2026
+# Loading sv_std.std
+# Loading work.tb_p2g
+# Loading work.p2g_top
+# Loading work.p2g_engine
+# Loading work.fp_exec
+# Loading work.adder
+# Loading work.packet_fifo
+# Loading work.grid_accumulator
+# Loading work.multiplier
+# Loading work.float_to_int
+# Loading work.int_to_float
+# CLEAR lanes=1 stall=0 cycles=250001 nodes=125000
+# PASS P2G lanes=1 stall=0 particles=24 packets=648 grid_values=972 total_cycles=970815 min=29509 max=44618 memory_wait=0 accumulation=35508
+# ** Note: $finish    : tb_p2g.v(103)
+#    Time: 12228730 ns  Iteration: 1  Instance: /tb_p2g
+# End time: 19:15:20 on Oct 29,2026, Elapsed time: 0:00:26
+# Errors: 0, Warnings: 0

@@ -1,0 +1,47 @@
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE115F29C7
+set_global_assignment -name TOP_LEVEL_ENTITY p2g_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_parallel
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
+set_global_assignment -name SEED 1
+set_global_assignment -name OPTIMIZATION_MODE BALANCED
+set_global_assignment -name VERILOG_FILE ../rtl/fp_exec.v
+set_global_assignment -name VERILOG_FILE ../rtl/p2g_engine.v
+set_global_assignment -name VERILOG_FILE ../rtl/packet_fifo.v
+set_global_assignment -name VERILOG_FILE ../rtl/grid_accumulator.v
+set_global_assignment -name VERILOG_FILE ../rtl/p2g_top.v
+set_global_assignment -name VERILOG_FILE ../vendor/adder.v
+set_global_assignment -name VERILOG_FILE ../vendor/multiplier.v
+set_global_assignment -name VERILOG_FILE ../vendor/float_to_int.v
+set_global_assignment -name VERILOG_FILE ../vendor/int_to_float.v
+set_global_assignment -name SEARCH_PATH ../rtl
+set_global_assignment -name SDC_FILE core.sdc
+set_parameter -name ACC_LANES 4
+source virtual_pins.tcl
+set_instance_assignment -name VIRTUAL_PIN ON -to rst
+set_instance_assignment -name VIRTUAL_PIN ON -to cfg_we
+set_instance_assignment -name VIRTUAL_PIN ON -to cfg_addr[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to cfg_data[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to start
+set_instance_assignment -name VIRTUAL_PIN ON -to skip_particle
+set_instance_assignment -name VIRTUAL_PIN ON -to clear_start
+set_instance_assignment -name VIRTUAL_PIN ON -to busy
+set_instance_assignment -name VIRTUAL_PIN ON -to done
+set_instance_assignment -name VIRTUAL_PIN ON -to clear_done
+set_instance_assignment -name VIRTUAL_PIN ON -to error
+set_instance_assignment -name VIRTUAL_PIN ON -to error_code[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to particle_cycles[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to packet_count[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to write_count[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to memory_wait_cycles[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to accumulate_cycles[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_req_valid
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_req_ready
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_req_write
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_req_node[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_req_data[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_rsp_valid
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_rsp_ready
+set_instance_assignment -name VIRTUAL_PIN ON -to mem_rsp_data[*]
+
+set_global_assignment -name LAST_QUARTUS_VERSION "20.1.0 Lite Edition"
