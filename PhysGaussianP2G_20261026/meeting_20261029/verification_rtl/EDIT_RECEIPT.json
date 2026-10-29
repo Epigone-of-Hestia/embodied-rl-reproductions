@@ -1,0 +1,153 @@
+{
+  "sourceSha256": "9109a109861c0aee847bedb93532ee824cdab1527157497337a408b491442683",
+  "sourceSlides": 9,
+  "finalSlides": 11,
+  "mainSlides": 9,
+  "preservedSourceSlideIds": [
+    "sl/y90nupkv",
+    "sl/hwbqtkby",
+    "sl/ofy9wn61",
+    "sl/jyx0ra1s",
+    "sl/i107q5of",
+    "sl/x8f69ofe",
+    "sl/gnmp4jqx",
+    "sl/fu1gfa1s",
+    "sl/udsvah03"
+  ],
+  "hardwareSource": [
+    "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/results/RESULTS.json",
+    "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/P2G_RTL_%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88%E6%8A%A5%E5%91%8A.md",
+    "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/rtl/p2g_top.v"
+  ],
+  "hardwareEvidence": {
+    "status": "VERIFIED_SIM_AND_QUARTUS",
+    "functional_simulations_passed": true,
+    "timing_closed": false,
+    "qualified_gpu_acceleration": false,
+    "builds": {
+      "serial": {
+        "logic_elements": 11837,
+        "registers": 6505,
+        "memory_bits": 127520,
+        "mult9": 11,
+        "fmax_mhz_min": 50.42,
+        "restricted_fmax_mhz_min": 50.42,
+        "setup_slack_ns": 0.168,
+        "hold_slack_ns": -1.577,
+        "internal_hold_ns_min": 0.168,
+        "internal_slacks_ns": {
+          "slow_setup": 0.168,
+          "slow_hold": 0.395,
+          "fast_setup": 10.047,
+          "fast_hold": 0.168
+        },
+        "io_timing_closed": false,
+        "raw_fmax_rows": [
+          [
+            50.42,
+            50.42
+          ],
+          [
+            54.4,
+            54.4
+          ]
+        ],
+        "fit_summary": "Fitter Status : Successful - Thu Oct 29 19:27:50 2026\nQuartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Lite Edition\nRevision Name : p2g_serial\nTop-level Entity Name : p2g_top\nFamily : Cyclone IV E\nDevice : EP4CE115F29C7\nTiming Models : Final\nTotal logic elements : 11,837 / 114,480 ( 10 % )\n    Total combinational functions : 10,600 / 114,480 ( 9 % )\n    Dedicated logic registers : 6,505 / 114,480 ( 6 % )\nTotal registers : 6505\nTotal pins : 1 / 529 ( < 1 % )\nTotal virtual pins : 648\nTotal memory bits : 127,520 / 3,981,312 ( 3 % )\nEmbedded Multiplier 9-bit elements : 11 / 532 ( 2 % )\nTotal PLLs : 0 / 4 ( 0 % )\n"
+      },
+      "parallel": {
+        "logic_elements": 14334,
+        "registers": 7667,
+        "memory_bits": 127520,
+        "mult9": 11,
+        "fmax_mhz_min": 56.07,
+        "restricted_fmax_mhz_min": 56.07,
+        "setup_slack_ns": 2.164,
+        "hold_slack_ns": -1.935,
+        "internal_hold_ns_min": 0.18,
+        "internal_slacks_ns": {
+          "slow_setup": 2.164,
+          "slow_hold": 0.4,
+          "fast_setup": 10.826,
+          "fast_hold": 0.18
+        },
+        "io_timing_closed": false,
+        "raw_fmax_rows": [
+          [
+            56.07,
+            56.07
+          ],
+          [
+            60.56,
+            60.56
+          ]
+        ],
+        "fit_summary": "Fitter Status : Successful - Thu Oct 29 19:25:02 2026\nQuartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Lite Edition\nRevision Name : p2g_parallel\nTop-level Entity Name : p2g_top\nFamily : Cyclone IV E\nDevice : EP4CE115F29C7\nTiming Models : Final\nTotal logic elements : 14,334 / 114,480 ( 13 % )\n    Total combinational functions : 12,643 / 114,480 ( 11 % )\n    Dedicated logic registers : 7,667 / 114,480 ( 7 % )\nTotal registers : 7667\nTotal pins : 1 / 529 ( < 1 % )\nTotal virtual pins : 648\nTotal memory bits : 127,520 / 3,981,312 ( 3 % )\nEmbedded Multiplier 9-bit elements : 11 / 532 ( 2 % )\nTotal PLLs : 0 / 4 ( 0 % )\n"
+      }
+    },
+    "p2g_sim": {
+      "1_0": {
+        "total_cycles": 970815,
+        "min": 29509,
+        "max": 44618,
+        "memory_wait": 0,
+        "accumulation": 35508,
+        "clear_cycles": 250001
+      },
+      "1_1": {
+        "total_cycles": 971127,
+        "min": 29518,
+        "max": 44627,
+        "memory_wait": 633101,
+        "accumulation": 35508,
+        "clear_cycles": 875021
+      },
+      "4_0": {
+        "total_cycles": 970095,
+        "min": 29479,
+        "max": 44588,
+        "memory_wait": 0,
+        "accumulation": 9320,
+        "clear_cycles": 250001
+      },
+      "4_1": {
+        "total_cycles": 970389,
+        "min": 29493,
+        "max": 44601,
+        "memory_wait": 633244,
+        "accumulation": 9320,
+        "clear_cycles": 875021
+      }
+    },
+    "stream_sim": {
+      "1": {
+        "cycles": 15036,
+        "source_stalls": 11422,
+        "wait_cycles": 705,
+        "accumulation": 13656
+      },
+      "4": {
+        "cycles": 4910,
+        "source_stalls": 3536,
+        "wait_cycles": 821,
+        "accumulation": 3414
+      }
+    },
+    "reference": {
+      "seed": 20261029,
+      "particles": 24,
+      "packets": 648,
+      "active_grid_nodes": 243,
+      "grid_nodes": 125000,
+      "fp32_vs_fp64_relative_l2": 0.0000012212265318938616,
+      "mass_conservation_relative_error": 6.150100914597639e-9,
+      "reference": "independent scalar formula; per-operation FP32 RNE, no FMA"
+    },
+    "stream_cycle_speedup": 3.0623217922606925,
+    "p2g_cycle_speedup": 1.0007421953520017,
+    "logic_cost_percent": 21.094872011489407,
+    "target_mhz": 50,
+    "board_tested": false,
+    "gate_level_timing_simulated": false,
+    "power_measured": false
+  }
+}

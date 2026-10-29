@@ -1,0 +1,128 @@
+[
+  {
+    "slide": 1,
+    "title": "PhysGaussian 的 P2G 加速研究",
+    "spoken": "这次汇报包含两条相连的工作线。第一条是在GPU上跑通PhysGaussian并分析热点，验证软件候选的速度与长期状态。第二条是根据P2G规格写出FP32硬件原型，做功能仿真和Quartus资源、时序分析。输入仍是已重建的Gaussian集合和物理参数，图中是原版同一固定相机的第1、65、125帧。软件候选仍未通过全部长期状态门槛。硬件原型通过了合成小样本功能测试，但外部接口Hold还没闭合，也没有上板或功耗结果。两条工作线的验收范围会分别说明。",
+    "transition": "先看每个物理小步中，粒子通过网格怎样互相影响。",
+    "sources": [
+      "10/26实测报告：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/PhysGaussian_P2G%E4%BC%98%E5%8C%96%E5%AE%9E%E6%B5%8B%E6%8A%A5%E5%91%8A_20261026.md",
+      "10/27验收总结：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/P2G%E8%BF%9E%E7%BB%AD%E4%BC%98%E5%8C%96%E4%B8%8E%E6%AD%A3%E5%BC%8F%E9%AA%8C%E6%94%B6%E6%80%BB%E7%BB%93_20261027.md",
+      "论文：https://arxiv.org/pdf/2311.12198",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/results/RESULTS.json",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/P2G_RTL_%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88%E6%8A%A5%E5%91%8A.md",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/rtl/p2g_top.v"
+    ]
+  },
+  {
+    "slide": 2,
+    "title": "MPM 通过网格连接粒子的运动",
+    "spoken": "先沿着图看一个小步。材料计算根据形变求出内部应力。P2G全称Particle-to-Grid，粒子到网格，每个粒子把质量和动量贡献给周围27个节点。网格把动量除以质量得到速度，再处理外力和边界。G2P全称Grid-to-Particle，网格到粒子，粒子从节点取回速度，更新位置、局部速度变化C和后续形变。相邻粒子会写到共同的节点，所以能通过网格互相影响。在本场景中，171553个粒子使用50乘50乘50网格，每帧重复400个小步，最后更新高斯几何并渲染800乘800的图片。CPU负责提交和保存，主要数值计算以及状态驻留都在GPU。",
+    "transition": "这种粒子到网格的汇总在运行中占多少时间，需要看实测。",
+    "sources": [
+      "报告A与原机制图（已存档组会资料包）：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026",
+      "10/26实测报告：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/PhysGaussian_P2G%E4%BC%98%E5%8C%96%E5%AE%9E%E6%B5%8B%E6%8A%A5%E5%91%8A_20261026.md",
+      "报告A与原机制图（已存档组会资料包）：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026"
+    ]
+  },
+  {
+    "slide": 3,
+    "title": "P2G 是当前场景的主要 GPU 热点",
+    "spoken": "这里用10月26日3080Ti的新卡采集数据，不混用此前2080Ti的数据。第65帧P2G活动约254.43毫秒，占GPU活动时长之和81.40%；材料和应力约7.06%，G2P约6.63%。这能支持把P2G作为优先研究对象，但不能直接证明原子冲突是主要硬件原因，也不能和完整帧时间拼成同一张百分比饼图。按171553乘27计算，每个小步有4631931个粒子与节点的逻辑贡献。减少重复的全局累加有潜力，不过排序、组织贡献以及数据传输也要付成本。",
+    "transition": "为此，需要把P2G拆成明确的数据接口、计算单元和写回规则。",
+    "sources": [
+      "10/26实测报告：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/PhysGaussian_P2G%E4%BC%98%E5%8C%96%E5%AE%9E%E6%B5%8B%E6%8A%A5%E5%91%8A_20261026.md",
+      "报告A与原机制图（已存档组会资料包）：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026"
+    ]
+  },
+  {
+    "slide": 4,
+    "title": "P2G 的 FP32 RTL 已实现并通过功能仿真",
+    "spoken": "RTL是Register Transfer Level，寄存器传输级，描述寄存器与运算单元怎样在时钟推动下工作。本轮已经实现位置换算、27邻域、权重与梯度、C与应力贡献、FIFO、网格累加、清零、排空和错误恢复。粒子记录含26个FP32数，另外配置h、1/h、时间步和旋转阻尼。FP32仍是32位浮点数，没有换成定点。贡献引擎用微程序复用一套浮点单元，2317条指令，尚不是每周期接收一个粒子的流水线。FIFO是先进先出队列，满时让上游等待。多个粒子写同一节点时，一次只保留一笔未完成事务，先确认上一笔写入可见，再读下一笔。图中的外存只是接口，测试台提供存储行为，不包含真实DDR控制器。done表示当前粒子的贡献全部写完，不代表整帧或整个MPM完成。",
+    "transition": "先回顾GPU软件对照，再看RTL测试发现的瓶颈。",
+    "sources": [
+      "报告A与原机制图（已存档组会资料包）：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/results/RESULTS.json",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/P2G_RTL_%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88%E6%8A%A5%E5%91%8A.md",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/rtl/p2g_top.v"
+    ]
+  },
+  {
+    "slide": 5,
+    "title": "局部合并的收益取决于组织数据的成本",
+    "spoken": "这里是10月26日的完整帧对照，不是某个内核的单步时间。B0是原版。S1只排序编号，完整流程更慢。C0使用CUDA直接累加作为同后端对照，也包含排序。G1每步排序并局部合并动量，基本抵消了排序成本，但没有净收益。G2每16步更新编号顺序，每步仍根据当前邻域重新分段，没有缓存旧物理权重。它把完整帧中位时间从约327.69毫秒降到288.77毫秒，五轮配对速度比约1.134，95%区间为1.121到1.138。速度比是配对统计，不是简单用表中两项中位数相除。然而G1和G2都没有通过全部应力与C的长期门槛，因此这个数字只能作为未合格候选的性能观测。每个粒子仍计算自己的权重和应力，没有用一个粒子替代一组。",
+    "transition": "这也解释了为什么后续要追加长期状态验证和数值诊断。",
+    "sources": [
+      "10/26实测报告：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/PhysGaussian_P2G%E4%BC%98%E5%8C%96%E5%AE%9E%E6%B5%8B%E6%8A%A5%E5%91%8A_20261026.md"
+    ]
+  },
+  {
+    "slide": 6,
+    "title": "长期验收暴露了内部状态差异",
+    "spoken": "这张表来自10月27日独立的补充批次，不能和上一页的G2速度混成同一个候选。直接调度保持逐粒子FP32计算，使用原粒子顺序和每块128线程。一致归约把每组最多2个粒子的质量与动量一起汇总。网格FP64分支每组上限为8粒，使用64位局部与全局累加及除法，再生成32位后续状态。后两者不只差精度，不能把表中差值单独归因给FP64。三个候选各5条125帧，另有5条B0质量和5条独立B0参考，共25条。主检查均通过，但应力或C的额外差异上界超过预设0.001。这里扣除了原版自身重跑波动。该工程门槛衡量与原版的一致性，不能等同于真实世界物理精度。质量未全通过，所以按协议没有给这三个候选追加正式速度测试。",
+    "transition": "GPU长期一致性问题仍保留。接下来单独看RTL合成小样本的功能和周期结果。",
+    "sources": [
+      "10/27验收总结：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/P2G%E8%BF%9E%E7%BB%AD%E4%BC%98%E5%8C%96%E4%B8%8E%E6%AD%A3%E5%BC%8F%E9%AA%8C%E6%94%B6%E6%80%BB%E7%BB%93_20261027.md",
+      "冻结统计：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/continuous_preparation_20261027/%E8%BF%9E%E7%BB%AD%E9%AA%8C%E6%94%B6_20261027/formal-v1/analysis.json",
+      "冻结统计：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/continuous_preparation_20261027/%E8%BF%9E%E7%BB%AD%E9%AA%8C%E6%94%B6_20261027/global-precision-v2/analysis.json"
+    ]
+  },
+  {
+    "title": "局部累加变快，完整核仍受上游限制",
+    "spoken": "我们用独立Python公式生成合成输入，验证24个粒子产生的648份贡献和243个相关节点的最终结果。Icarus的1路与4路、有等待与无等待四种组合均通过，ModelSim也重复通过1路无等待测试。另有11392组浮点运算、满队列同地址冲突和溢出恢复测试。这里比较两个不同范围的周期数：独立累加压力测试的160份贡献，从15036周期降到4910周期，同频约3.062倍；完整24粒子的贡献计算及写回，从970815降到970095周期，只少约0.074%。完整核计时不含配置和网格清零，清零单独需要250001个无额外等待周期。上游贡献引擎复用浮点单元，来不及连续提供贡献，新增累加器多数时间在等待。这里的同频周期收益不能当成GPU完整帧加速，也不证明125帧数值一致性。",
+    "transition": "局部收益有限，还需要看新增硬件资源与时序是否合算。",
+    "sources": [
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/results/RESULTS.json",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/P2G_RTL_%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88%E6%8A%A5%E5%91%8A.md",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/rtl/p2g_top.v"
+    ],
+    "slide": 7
+  },
+  {
+    "title": "Quartus 给出资源规模，也暴露接口时序问题",
+    "spoken": "LE是Logic Element，FPGA逻辑单元。这是布局布线之后的真实工具报告，不是按代码估资源。1路占11837个LE，4路14334个，多约21.1%；寄存器分别6505和7667。两版片上存储都是127520bit，9位乘法资源计数都是11。增加浮点加法器没有增加乘法器数量。网格本身约2MB在外部接口后面，DDR控制器、外存、主机传输不计入这些资源。Fmax是静态时序给出的频率上限，最差分析角分别50.42与56.07MHz，不是上板测得的频率。Setup要求数据在采样前到达，两个设计在50MHz均通过。Hold要求采样后继续稳定一小段时间，当前配置输入到寄存器的路径分别有负1.577和负1.935纳秒裕量，尚未通过。我们另查核心寄存器之间的slow和fast模型，内部Hold均为正，但不能据此掩盖外部接口失败。该工程用虚拟引脚作核心评估，需要建立实际接口约束并修复短路径后才能谈板级可靠运行。降频不一定能解决Hold问题。尚未做门级时序仿真、上板或功耗，FPGA资源数也不能换算成ASIC面积。",
+    "transition": "因此下一步应同时处理吞吐、接口时序和长期数值验收。",
+    "sources": [
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/results/RESULTS.json",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/P2G_RTL_%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88%E6%8A%A5%E5%91%8A.md",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/rtl/p2g_top.v"
+    ],
+    "slide": 8
+  },
+  {
+    "slide": 9,
+    "title": "下一阶段优先提高吞吐并完成验收",
+    "spoken": "下一阶段有三项具体工作。第一，GPU候选仍需在第65到96帧附近用更细输入重放定位数值差异，原来的长期门槛保持不变。第二，当前RTL的主要吞吐限制是贡献计算复用浮点单元，应把权重、矩阵乘向量和标量处理拆成流水阶段，记录启动间隔II，也就是隔几个周期能接收下一项工作。4路版本的关键Setup路径穿过微程序ROM到寄存器选择与写入，控制译码也需要分级，不能只盯乘法器。第三，根据真实主机和外存接口建立约束并修复Hold，统计存储等待与传输，再做上板和活动率功耗。完成RTL与工具综合只是当前进展，系统收益仍需完整流程计时和长期质量共同确认。当前GPU保持关机，这份报告不依赖现场开机。",
+    "transition": "",
+    "sources": [
+      "10/27验收总结：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/P2G%E8%BF%9E%E7%BB%AD%E4%BC%98%E5%8C%96%E4%B8%8E%E6%AD%A3%E5%BC%8F%E9%AA%8C%E6%94%B6%E6%80%BB%E7%BB%93_20261027.md",
+      "10/26实测报告：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/PhysGaussian_P2G%E4%BC%98%E5%8C%96%E5%AE%9E%E6%B5%8B%E6%8A%A5%E5%91%8A_20261026.md",
+      "报告A与原机制图（已存档组会资料包）：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/results/RESULTS.json",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/P2G_RTL_%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88%E6%8A%A5%E5%91%8A.md",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/rtl/p2g_top.v"
+    ]
+  },
+  {
+    "slide": 10,
+    "title": "验收曲线与原门槛",
+    "spoken": "这页供追问时使用。横轴是真实帧编号，间距保持数值比例，不把第1、6和32帧画成相同时间间隔。纵轴把原来的0.001写成千分之一，也就是图中的1。统计使用五轮配对额外相对L2，10000次bootstrap重采样，同时考虑六个时点的应力与C，共12个检查。直接调度的应力全过，只有第96帧C未过，最后一帧又回落。云端CPU逐粒复算与正式统计一致，但还没有定位到具体的放大运算。",
+    "transition": "",
+    "sources": [
+      "10/27验收总结：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/reports/P2G%E8%BF%9E%E7%BB%AD%E4%BC%98%E5%8C%96%E4%B8%8E%E6%AD%A3%E5%BC%8F%E9%AA%8C%E6%94%B6%E6%80%BB%E7%BB%93_20261027.md",
+      "冻结统计：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/continuous_preparation_20261027/%E8%BF%9E%E7%BB%AD%E9%AA%8C%E6%94%B6_20261027/formal-v1/analysis.json",
+      "冻结统计：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/c1dfcab1c89292e16141e7c237409e778303f4dc/PhysGaussianP2G_20261026/continuous_preparation_20261027/%E8%BF%9E%E7%BB%AD%E9%AA%8C%E6%94%B6_20261027/global-precision-v2/analysis.json"
+    ]
+  },
+  {
+    "slide": 11,
+    "title": "RTL 的接口与存储边界",
+    "spoken": "本次把SPEC的32位节点编号压缩成17位，足够表示125000个节点，未改变四个FP32数值分量。因此核内贡献包为145bit，32项FIFO载荷4640bit，即580字节。旧SPEC按32位编号给出20字节贡献包和640字节FIFO，这是不同编号位宽下的预算，不能混用。粒子仍是26个FP32，共104字节；另外4个参数配置h、1/h、dt和旋转阻尼。网格节点包含质量和三维动量，共16字节。50的三次方节点共200万字节，通过外部接口访问，并没有算进127520bit片上存储。这些不是实际DRAM事务数，硬件总线对齐、DDR控制器与主机传输还要另算。",
+    "transition": "",
+    "sources": [
+      "报告A与原机制图（已存档组会资料包）：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/releases/tag/physgaussian-p2g-tests-20261026",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/results/RESULTS.json",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/P2G_RTL_%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88%E6%8A%A5%E5%91%8A.md",
+      "https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/blob/acf975613ebb4ef6cce7d2458123df92d25320e6/PhysGaussianP2G_20261026/rtl_20261029/rtl/p2g_top.v"
+    ]
+  }
+]

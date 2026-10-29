@@ -1,11 +1,12 @@
 # Current status
 
-Updated: 2026-10-29 19:35 Asia/Shanghai
+Updated: 2026-10-29 20:06 Asia/Shanghai
 
 ## Current goal
-按用户新要求完成P2G Verilog原型、Icarus/ModelSim RTL仿真、Quartus 20.1 Lite综合/布局布线/STA。可交付源码、两个工程、独立参考和自然语言结果报告。接口Hold未闭合，不能宣称整机50MHz可用或GPU加速。此前GPU保持关机，无新云端操作。
+当前用户认为10/25的MPM20页版仍难懂，要求参考豆包对话的逐步数据流讲法重新解释。已读其分享页，先在聊天中以两张表与一次往返解释，不立即制作新版PDF。此前P2G RTL/ModelSim/Quartus评估已完成但接口Hold未闭合，不宣称板级50MHz可用；GPU用户确认关机，无新云端操作。
 
 ## Completed
+- 20:06组会RTL更新版已交付：9页主报告+2页隐藏备查，5原生图表/5工作簿/4表格，旧4图XML和XLSX原字节保留。PPT原位更新，SHA d981578b1d40694363d813d943da3bd5366efe3aefd772bacaede9a0c9ad89e1。原PDF不可写入，新增RTL更新.pdf，11页像素与已审PPT全同，SHA ca1acfe23aa4fc170aad6d0d4d980d7abb4f130b6b742deb1cf0070f7c88f97a。讲稿、问答、说明同步。没有新GPU/硬件实验；.build_rtl保存编辑与核验证据，归档核验.json记录Git回读。
 - 10/29硬件原型：复现与代码/P2G_RTL_20261029/。内部完成FP32位置换算、27邻域权重/梯度、C/应力贡献、32深FIFO、外部网格读改写/清零/排空及错误恢复。微程序复用浮点单元，2317指令；不是II=1粒子流水线，不含DDR/PCIe/材料/G2P/渲染。
 - 11392组FPU测试、4组24粒子/648包/243节点P2G、1/4路各160包满队列冲突测试、集成溢出清零恢复均过；ModelSim相同1路测试0错误警告。合成小样本，不是171553粒子或125帧验收；FP32参考独立计算，±0按相等。
 - Quartus目标EP4CE115F29C7，1/4累加器布局后LE11837/14334、寄存器6505/7667、RAM127520bit、9位乘法资源11/11。最差Fmax50.42/56.07MHz；50MHz setup+.168/+2.164ns，但全接口hold-1.577/-1.935ns。内部寄存器slow/fast hold复查正，不得掩盖cfg_data接口失败。
@@ -32,6 +33,7 @@ Updated: 2026-10-29 19:35 Asia/Shanghai
 - 中文总结MD/PDF及ZIP已交付、Git回读与本机清理均完成；最终收尾增量提交01b9166fb5c0cb7ecdb112f426ac38010d5ed497核验通过。
 
 ## Current conclusions
+- 10/29理解反馈优先于旧QA：MPM20页文档算术/排版通过不代表用户理解。参考https://www.doubao.com/thread/xqdQLtJXd904mxnaA，采用“数据是什么→谁读→怎样算→写回何处→下一步用途”的口述拆解，少量术语就地解释；该页GWM/HBM/FPS/扩散等技术断言不直接沿用。当前只聊天讲解，未重制PDF。
 - 没有合格的新加速方案；图片接近、单步快、原子次数减少或高精度均不等于长期状态一致或物理真值。有限GPU计划结束，不无限扩展研究任务。
 - 全局高精度仍未修复长期偏差。后续需更细时间窗口重放与独立物理参考；硬件规格先约定精度/归约/容差和维护成本。
 - ncu缺失，未测实际DRAM/原子停顿/PPA；Warp0.10.1公开launch无block调参接口。不能虚构硬件收益。
@@ -43,7 +45,7 @@ Updated: 2026-10-29 19:35 Asia/Shanghai
 
 ## Key files
 - 最新RTL：复现与代码/P2G_RTL_20261029/P2G_RTL_仿真与综合报告.md、README.md、rtl/p2g_top.v、quartus/p2g_serial.qpf、p2g_parallel.qpf、P2G_RTL_源码工程与测试报告_20261029.zip。results/RESULTS.json、QUARTUS_*_RECEIPT.json、SIM_*_RECEIPT.json和internal_*原始证据保留。
-- 最新展示：会议与计划/20261029_MPM组会实测汇报/交付/PhysGaussian_P2G_组会汇报_20261029.pptx、同名.pdf、逐页讲稿与问答_20261029.md、00_使用说明.md。
+- 最新展示：会议与计划/20261029_MPM组会实测汇报/交付/PhysGaussian_P2G_组会汇报_20261029.pptx、PhysGaussian_P2G_组会汇报_20261029_RTL更新.pdf、逐页讲稿与问答_20261029.md、00_使用说明.md。原无RTL后缀PDF仍是9页旧快照，当前无法写入，投屏请选择新版11页PDF。
 - 复现与代码/PhysGaussian_P2G优化_20261026/P2G连续优化与正式验收总结_20261027.md/.pdf，计划新P2G连续优化汇报资料包_20261027.zip。
 - 同目录数值修复准备_20261027/：实现/运行/分析/报告/备份/安全关机源码；连续验收_20261027/：formal/global统计、图表/真实帧、metadata/VERIFICATION与RELEASE_PUBLICATION、HOSTED_VERIFICATION_ADOPTION、shutdown/POWER_STATE_EVIDENCE、SHUTDOWN_INTENT。
 - 旧PhysGaussian_P2G优化实测报告_20261026.pdf/.md、旧资料包、P2G数值偏差分析与6图保持；旧Release physgaussian-p2g-tests-20261026 ID424506868已另存6320文件19.1GB，不能与本轮混为一份。
