@@ -1,0 +1,188 @@
+{
+  "status": "MEASURED_LOCAL_RTL_AND_QUARTUS",
+  "cases": [
+    {
+      "name": "混合分布",
+      "strict": {
+        "core": 190697,
+        "configured": 192137,
+        "reorders": 0
+      },
+      "candidate": {
+        "core": 166736,
+        "configured": 168176,
+        "reorders": 631
+      },
+      "core_reduction_pct": 12.564959071196713
+    },
+    {
+      "name": "全密集",
+      "strict": {
+        "core": 189285,
+        "configured": 190725,
+        "reorders": 0
+      },
+      "candidate": {
+        "core": 161465,
+        "configured": 162905,
+        "reorders": 633
+      },
+      "core_reduction_pct": 14.697413952505478
+    },
+    {
+      "name": "全分离",
+      "strict": {
+        "core": 195552,
+        "configured": 196992,
+        "reorders": 0
+      },
+      "candidate": {
+        "core": 177838,
+        "configured": 179278,
+        "reorders": 632
+      },
+      "core_reduction_pct": 9.05846015382098
+    },
+    {
+      "name": "外存等待",
+      "strict": {
+        "core": 195999,
+        "configured": 197439,
+        "reorders": 0
+      },
+      "candidate": {
+        "core": 166895,
+        "configured": 168335,
+        "reorders": 631
+      },
+      "core_reduction_pct": 14.849055352323226
+    },
+    {
+      "name": "23粒尾批",
+      "strict": {
+        "core": 194422,
+        "configured": 195802,
+        "reorders": 0
+      },
+      "candidate": {
+        "core": 166904,
+        "configured": 168284,
+        "reorders": 605
+      },
+      "core_reduction_pct": 14.153748032630054
+    }
+  ],
+  "strict": {
+    "LE": 52546,
+    "regs": 22442,
+    "RAM": 510080,
+    "mult9": 44,
+    "slack": {
+      "setup": 2.095,
+      "hold": 0.124,
+      "pulse": 9.371
+    },
+    "Fmax_MHz": 55.85,
+    "power_mW": 544.33,
+    "power_confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "candidate": {
+    "LE": 53473,
+    "regs": 22553,
+    "RAM": 510080,
+    "mult9": 44,
+    "slack": {
+      "setup": 1.994,
+      "hold": 0.125,
+      "pulse": 9.37
+    },
+    "Fmax_MHz": 55.54,
+    "power_mW": 545.83,
+    "power_confidence": "Low: user provided insufficient toggle rate data"
+  },
+  "rejected_v1": {
+    "status": "AUDITED",
+    "rows": [
+      {
+        "status": "RTL_FROZEN_QSF_TOOL_VERSION_ONLY",
+        "engines": 2,
+        "lookahead": 0,
+        "source_receipt": "QUARTUS_BATCH_2_0.json",
+        "tool_version_annotations": [
+          "quartus\\batch_2_0.qsf"
+        ],
+        "LE": 27190,
+        "registers": 11706,
+        "RAM_bits": 255040,
+        "multipliers9": 22,
+        "minimum_slack_ns": {
+          "setup": 1.734,
+          "hold": 0.152,
+          "pulse": 9.371
+        }
+      },
+      {
+        "status": "RTL_FROZEN_QSF_TOOL_VERSION_ONLY",
+        "engines": 2,
+        "lookahead": 1,
+        "source_receipt": "QUARTUS_BATCH_2_1.json",
+        "tool_version_annotations": [
+          "quartus\\batch_2_1.qsf"
+        ],
+        "LE": 27668,
+        "registers": 11728,
+        "RAM_bits": 255040,
+        "multipliers9": 22,
+        "minimum_slack_ns": {
+          "setup": -33.025,
+          "hold": 0.139,
+          "pulse": 9.37
+        }
+      },
+      {
+        "status": "RTL_FROZEN_QSF_TOOL_VERSION_ONLY",
+        "engines": 4,
+        "lookahead": 0,
+        "source_receipt": "QUARTUS_BATCH_4_0.json",
+        "tool_version_annotations": [
+          "quartus\\batch_4_0.qsf"
+        ],
+        "LE": 52629,
+        "registers": 22442,
+        "RAM_bits": 510080,
+        "multipliers9": 44,
+        "minimum_slack_ns": {
+          "setup": 1.888,
+          "hold": 0.132,
+          "pulse": 9.371
+        }
+      }
+    ],
+    "excluded": [
+      "QUARTUS_BATCH_1.json: early non-frozen and zero-virtual-pin compile"
+    ],
+    "no_board_measurement": true
+  },
+  "clear_cycles": 250001,
+  "new_training": false,
+  "gpu_full_trajectory_verified": false,
+  "board_measured": false,
+  "full_job": {
+    "strict": 442138,
+    "candidate": 418177,
+    "reduction_pct": 5.4193487101312225
+  },
+  "resource_growth_pct": 1.764168538042865,
+  "both_50MHz_timing_pass": true,
+  "generic_address_table": {
+    "LE": 54741,
+    "regs": 23839,
+    "RAM": 510080,
+    "Fmax_MHz": 44.72,
+    "setup": -2.359,
+    "core": 166736,
+    "LE_saving_pct": 2.316362507078784,
+    "register_saving_pct": 5.394521582281131,
+    "scope": "Own explicit address table baseline, same register stages; not an official implementation or an optimally pipelined generic CAM"
+  }
+}
