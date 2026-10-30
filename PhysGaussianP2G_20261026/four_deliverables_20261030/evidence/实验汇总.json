@@ -1,0 +1,359 @@
+{
+  "status": "VERIFIED_LOCAL_SIM_COMPILE_WITH_LIMITATIONS",
+  "target": "EP4CE115F29C7",
+  "quartus": "20.1.0 Lite",
+  "clock_mhz_model": 50,
+  "seed": 1,
+  "variants": {
+    "M0": {
+      "instructions": 2317,
+      "reports": [
+        {
+          "file": "M0_fit.summary",
+          "bytes": 638,
+          "sha256": "21527a66f94498a758471c9bce0fbfb6d5eeff38a425549996f866a9832f6b3c"
+        },
+        {
+          "file": "M0_fit.rpt",
+          "bytes": 608457,
+          "sha256": "b95a70424d987dbc7d8e4568ed506a5da8768f69a75e886a8ff283b05f68a4f7"
+        },
+        {
+          "file": "M0_sta.summary",
+          "bytes": 975,
+          "sha256": "632566cd10daa152aeee8461f943ee7fd160c23dbaaf08dfed57b56f5a325fa5"
+        },
+        {
+          "file": "M0_sta.rpt",
+          "bytes": 197651,
+          "sha256": "3df51570efb6e81994db5e735699e61f678e7c4050b14e6726647c89a3ee5cb8"
+        },
+        {
+          "file": "M0_pow.summary",
+          "bytes": 530,
+          "sha256": "149e189dc69fc9dc0f7decdb2ddfcc3ab412af1422013297669055b8c61d8a4e"
+        },
+        {
+          "file": "M0_pow.rpt",
+          "bytes": 45278,
+          "sha256": "1e4f8d58dccac1490f330b0a146555dc34924b559010de04b9fb1bb8e34727cd"
+        }
+      ],
+      "resources": {
+        "logic_elements": 11837,
+        "registers": 6505,
+        "memory_bits": 127520,
+        "mult9": 11
+      },
+      "setup_slack_ns": 0.168,
+      "hold_slack_ns": -1.577,
+      "fmax_mhz_min": 50.42,
+      "program_sha256": "d40f4372abe83ce84039e6a95fbe8b2860999e3f79ba75b816b618975628de74",
+      "sof_sha256": "01bcf7240c13238830a093d335a7a17d4a61c93b6d28b66eaef87bb67f32ebc1",
+      "compile_receipt": {
+        "file": "M0_QUARTUS_serial_RECEIPT.json",
+        "bytes": 1924,
+        "sha256": "faa46ef284f7b07fec250b93b1e25f51cb0f921da5738c1391eb969430aeb9b7"
+      },
+      "source_hashes": {
+        "rtl/fp_exec.v": "7860599e186fe0a0a268f19c4d2129c2306e7c194be37efaf9a750798d05aafa",
+        "rtl/grid_accumulator.v": "61c88c015a596ae1ba6a31a45b3acbe273f38c82acd23524245aabbaa5c927a7",
+        "rtl/p2g_engine.v": "fb79137783463e0ec253895de70e51f4497d89134ad1e6f4f1d7be5199151faa",
+        "rtl/p2g_top.v": "33be384aa8bf06ad1bd6f1ee723e498e7735de2e3c93270e5f259e3fd4ee06db",
+        "rtl/packet_fifo.v": "e69353daa5ce334909d2db473f0f9e24ba30cd967fbe84873ff8ebfdc0eea0d1",
+        "rtl/program.hex": "d40f4372abe83ce84039e6a95fbe8b2860999e3f79ba75b816b618975628de74",
+        "vendor/adder.v": "0cd444cd873fda6068e2b91a92574679d61303aa75c025971a6d2ecb72c7980f",
+        "vendor/float_to_int.v": "cc06c2ccc8d59b5979691b8823f40255fb58e86312ca581207f1a9ecd2b727de",
+        "vendor/int_to_float.v": "124655b681903ae363766aefcf3fe5a23412a2fff3939bebcb9bee635f4363b1",
+        "vendor/multiplier.v": "6b97e8b50cfe76193584d24a084de8683ad341d205e2c6a70d4d2b1e7215a4a0",
+        "scripts/assemble.py": "100f99ea33c422829d3643139f3aea82ef47c844c73cc7dca4b00d7a2cf31a05",
+        "scripts/fetch_vendor.py": "c58210d86bc6e357566e3e24c09c4b7046d9fbed51ff6e73cc30045d82f2dc59",
+        "scripts/make_vectors.py": "f7c445798e062ac903466ae4b28cb6c7c7815e230d33d07a60c08759e98df0c7",
+        "scripts/package.py": "0f253b8c53383404bea5ec20039bf778593e9e99c1987f579e746334f5099617",
+        "scripts/plot_results.py": "70f790e7b27ff4b0d3d43f581c4c03b2bd56abdc1afe36c3288d80f9d65a0ec9",
+        "scripts/run_quartus.py": "e8d887e9ae24f04a03570fb90f25070385add2ec9604922600a188adcb2e5e45",
+        "scripts/run_sim.py": "e8b0d124a76a4cf360febfe57f513978cd793ef6bdc1f5c4763d725904258ac1",
+        "scripts/summarize.py": "ecb13b3b0dcdd75bc6bd420d920ea75a06c8e023590ec7e5d768022063c83d93",
+        "sim/arithmetic.hex": "eb6edf43738440ce22f136cd9e8dd032776ec992d632dc60e6a3bc2c23402b9b",
+        "sim/arithmetic_count.vh": "270070d53eef66bf1073264cdd03e5d7ed34baca55638480d5aaa127a7aef5ac",
+        "sim/counts.vh": "ebc62328e2494627fa4edadea0054cd43571b0ee869e08875fe478ef6576ffe1",
+        "sim/grid.hex": "108572ebc1703395000185a05b65da2c3a299aa700c5bc68469a7d349b264b2f",
+        "sim/packets.hex": "cc774ec18fc8dcb666076c10de815c0489156195a5bf67b88f683d088d9444c5",
+        "sim/particles.hex": "644ed6374413231bd159d7ae9832439968c3f419aef9d7553e8a07ecce19f2a7",
+        "sim/tb_abort.v": "1b4e83adb186d713e2b933459eee1ae6083e62a9ab206880c1038a934b92e301",
+        "sim/tb_arithmetic.v": "c9a37650a5f808e00f4e3755b58ae9eea524ac8110e3928d322b2e7adca96d35",
+        "sim/tb_p2g.v": "3a85abefd8b9e3d3d60f6b5c699ff6c9f65e7ff8cbd065a9ac470cec84b64e17",
+        "sim/tb_stream.v": "bf1bc75e32b75b8402f16e8ecabd38ffa093bbd629cce5d7e7cd200f2d412dfb"
+      },
+      "p2g": {
+        "1_0": 970815,
+        "1_1": 971127,
+        "4_0": 970095,
+        "4_1": 970389
+      },
+      "full_job_cycles": 1222304,
+      "power_mw": {
+        "total": 196.08,
+        "dynamic_core": 65.54,
+        "static_core": 99.85,
+        "io": 30.69
+      },
+      "power_confidence": "Low: user provided insufficient toggle rate data",
+      "simulation_toggle_coverage": "5117 (25.8%)",
+      "vectorless_toggle_coverage": "14721 (74.2%)",
+      "activity": {
+        "variant": "M0",
+        "period_ns": 20,
+        "particle_one_based": 2,
+        "start_ps": 5591600000,
+        "end_ps": 6430940000,
+        "window_cycles": 41967,
+        "particle_cycles": 41905,
+        "includes_config": true,
+        "includes_clear": false,
+        "vcd_bytes": 6693783,
+        "vcd_sha256": "7eee0f0fd721efd9253bd04ff1e297bf680b9f8229798c78ab57003f0b14fffd",
+        "scope": "p2g_top",
+        "method": "Full RTL DUT dump, trim first-particle/clear idle span, rebase time, remove testbench outer scope; no stimulus invented"
+      },
+      "vcd_archive": {
+        "file": "M0_power_activity.vcd.gz",
+        "bytes": 918770,
+        "sha256": "1a35ad769416ea9fbf3e7766383da2fa9b6155328c85c15dbd11cb9473fb674d"
+      },
+      "window_ms_at_model_clock": 0.83934,
+      "energy_uj_model_only": 164.57778720000002
+    },
+    "P1": {
+      "instructions": 1849,
+      "reports": [
+        {
+          "file": "P1_fit.summary",
+          "bytes": 638,
+          "sha256": "373e0e4242011804a0c4f7659dcbb6c3a20a1cda24c0836a2faec3e40996e979"
+        },
+        {
+          "file": "P1_fit.rpt",
+          "bytes": 597207,
+          "sha256": "d477a74c7e29551f1e8b0e07cabf829bcb47b2c075da060cebe9583136e6ec08"
+        },
+        {
+          "file": "P1_sta.summary",
+          "bytes": 975,
+          "sha256": "632566cd10daa152aeee8461f943ee7fd160c23dbaaf08dfed57b56f5a325fa5"
+        },
+        {
+          "file": "P1_sta.rpt",
+          "bytes": 197651,
+          "sha256": "690b48ca56dbc57f80b8f797cd88ba80594235cb13fe55798e40c3133fe31d6b"
+        }
+      ],
+      "resources": {
+        "logic_elements": 11837,
+        "registers": 6505,
+        "memory_bits": 127520,
+        "mult9": 11
+      },
+      "setup_slack_ns": 0.168,
+      "hold_slack_ns": -1.577,
+      "fmax_mhz_min": 50.42,
+      "program_sha256": "41806a283dd4eeb3983f7112c709d9fad2e079feb55b3b19c5458fea941a25ac",
+      "sof_sha256": "fb6367b4660cd9c7c98af9fe41e6bcc3ba04ef44289c60ff8246ffe27aaab1e9",
+      "compile_receipt": {
+        "file": "P1_QUARTUS_serial_RECEIPT.json",
+        "bytes": 1924,
+        "sha256": "e60999d68d813b001e6b099be7a1efa5ca1332044b357ee17af8900a7ef2e6c7"
+      },
+      "source_hashes": {
+        "rtl/fp_exec.v": "7860599e186fe0a0a268f19c4d2129c2306e7c194be37efaf9a750798d05aafa",
+        "rtl/grid_accumulator.v": "61c88c015a596ae1ba6a31a45b3acbe273f38c82acd23524245aabbaa5c927a7",
+        "rtl/p2g_engine.v": "fb79137783463e0ec253895de70e51f4497d89134ad1e6f4f1d7be5199151faa",
+        "rtl/p2g_top.v": "33be384aa8bf06ad1bd6f1ee723e498e7735de2e3c93270e5f259e3fd4ee06db",
+        "rtl/packet_fifo.v": "e69353daa5ce334909d2db473f0f9e24ba30cd967fbe84873ff8ebfdc0eea0d1",
+        "rtl/program.hex": "41806a283dd4eeb3983f7112c709d9fad2e079feb55b3b19c5458fea941a25ac",
+        "vendor/adder.v": "0cd444cd873fda6068e2b91a92574679d61303aa75c025971a6d2ecb72c7980f",
+        "vendor/float_to_int.v": "cc06c2ccc8d59b5979691b8823f40255fb58e86312ca581207f1a9ecd2b727de",
+        "vendor/int_to_float.v": "124655b681903ae363766aefcf3fe5a23412a2fff3939bebcb9bee635f4363b1",
+        "vendor/multiplier.v": "6b97e8b50cfe76193584d24a084de8683ad341d205e2c6a70d4d2b1e7215a4a0",
+        "scripts/assemble.py": "76add4425885e2dc8c8e0a2ac7c45360f16a13909a34e52b4acab6b97802b328",
+        "scripts/make_vectors.py": "f7c445798e062ac903466ae4b28cb6c7c7815e230d33d07a60c08759e98df0c7",
+        "scripts/run_quartus.py": "e8d887e9ae24f04a03570fb90f25070385add2ec9604922600a188adcb2e5e45",
+        "scripts/run_sim.py": "e8b0d124a76a4cf360febfe57f513978cd793ef6bdc1f5c4763d725904258ac1",
+        "sim/arithmetic.hex": "eb6edf43738440ce22f136cd9e8dd032776ec992d632dc60e6a3bc2c23402b9b",
+        "sim/arithmetic_count.vh": "270070d53eef66bf1073264cdd03e5d7ed34baca55638480d5aaa127a7aef5ac",
+        "sim/counts.vh": "ebc62328e2494627fa4edadea0054cd43571b0ee869e08875fe478ef6576ffe1",
+        "sim/grid.hex": "108572ebc1703395000185a05b65da2c3a299aa700c5bc68469a7d349b264b2f",
+        "sim/packets.hex": "cc774ec18fc8dcb666076c10de815c0489156195a5bf67b88f683d088d9444c5",
+        "sim/particles.hex": "644ed6374413231bd159d7ae9832439968c3f419aef9d7553e8a07ecce19f2a7",
+        "sim/tb_abort.v": "1b4e83adb186d713e2b933459eee1ae6083e62a9ab206880c1038a934b92e301",
+        "sim/tb_arithmetic.v": "c9a37650a5f808e00f4e3755b58ae9eea524ac8110e3928d322b2e7adca96d35",
+        "sim/tb_p2g.v": "3a85abefd8b9e3d3d60f6b5c699ff6c9f65e7ff8cbd065a9ac470cec84b64e17",
+        "sim/tb_stream.v": "bf1bc75e32b75b8402f16e8ecabd38ffa093bbd629cce5d7e7cd200f2d412dfb"
+      },
+      "simulation_receipt": {
+        "file": "P1_SIM_RECEIPT.json",
+        "bytes": 5585,
+        "sha256": "913818cdf2c97b7eef50d638dba9d19de647bcae807a49b6ef789ee527e3722f"
+      },
+      "p2g": {
+        "1_0": 800723,
+        "1_1": 801024,
+        "4_0": 800003,
+        "4_1": 800294
+      },
+      "hdl_and_fixtures_unchanged_vs_M0": true,
+      "core_cycle_reduction_percent": 17.520536868507385,
+      "core_cycle_speedup": 1.212423022693241
+    },
+    "P2": {
+      "instructions": 1444,
+      "reports": [
+        {
+          "file": "P2_fit.summary",
+          "bytes": 638,
+          "sha256": "d7d5bb90bce99b9c75fe4d981b9950d09297de540b4654929c15342446b29b3b"
+        },
+        {
+          "file": "P2_fit.rpt",
+          "bytes": 587274,
+          "sha256": "cea3f34a5d84a6d3e5449011ef68b8d57e6a83eaf5916ae9438b3eba089fb10c"
+        },
+        {
+          "file": "P2_sta.summary",
+          "bytes": 975,
+          "sha256": "632566cd10daa152aeee8461f943ee7fd160c23dbaaf08dfed57b56f5a325fa5"
+        },
+        {
+          "file": "P2_sta.rpt",
+          "bytes": 197651,
+          "sha256": "99b24bf5b4b67bd5ecb36754f040e20fdf2006843c43b3d4972485637a1fc137"
+        },
+        {
+          "file": "P2_pow.summary",
+          "bytes": 530,
+          "sha256": "a3e1da0e354c3495885b8a20a87c744ffa8552635043acff41ab6593ee35148d"
+        },
+        {
+          "file": "P2_pow.rpt",
+          "bytes": 45278,
+          "sha256": "a1312508e70d7367c8123c8d159bab1e9c5f0a379670bd8e6847232bae94de10"
+        }
+      ],
+      "resources": {
+        "logic_elements": 11837,
+        "registers": 6505,
+        "memory_bits": 127520,
+        "mult9": 11
+      },
+      "setup_slack_ns": 0.168,
+      "hold_slack_ns": -1.577,
+      "fmax_mhz_min": 50.42,
+      "program_sha256": "c90b13195dbb025bed35eaa38bb7101841a3af74fc6d5a271db0e8cc8e9636c8",
+      "sof_sha256": "33d15b661f67d4ea9d287cca99f573ddaab9f6d700993522af291bf67fc5acde",
+      "compile_receipt": {
+        "file": "P2_QUARTUS_serial_RECEIPT.json",
+        "bytes": 1924,
+        "sha256": "1a3f5a7cff412353eae7645930c935f7bfd5d9dc207561cf775307f404c6e535"
+      },
+      "source_hashes": {
+        "rtl/fp_exec.v": "7860599e186fe0a0a268f19c4d2129c2306e7c194be37efaf9a750798d05aafa",
+        "rtl/grid_accumulator.v": "61c88c015a596ae1ba6a31a45b3acbe273f38c82acd23524245aabbaa5c927a7",
+        "rtl/p2g_engine.v": "fb79137783463e0ec253895de70e51f4497d89134ad1e6f4f1d7be5199151faa",
+        "rtl/p2g_top.v": "33be384aa8bf06ad1bd6f1ee723e498e7735de2e3c93270e5f259e3fd4ee06db",
+        "rtl/packet_fifo.v": "e69353daa5ce334909d2db473f0f9e24ba30cd967fbe84873ff8ebfdc0eea0d1",
+        "rtl/program.hex": "c90b13195dbb025bed35eaa38bb7101841a3af74fc6d5a271db0e8cc8e9636c8",
+        "vendor/adder.v": "0cd444cd873fda6068e2b91a92574679d61303aa75c025971a6d2ecb72c7980f",
+        "vendor/float_to_int.v": "cc06c2ccc8d59b5979691b8823f40255fb58e86312ca581207f1a9ecd2b727de",
+        "vendor/int_to_float.v": "124655b681903ae363766aefcf3fe5a23412a2fff3939bebcb9bee635f4363b1",
+        "vendor/multiplier.v": "6b97e8b50cfe76193584d24a084de8683ad341d205e2c6a70d4d2b1e7215a4a0",
+        "scripts/assemble.py": "fc503b9622623e15babdb86551c8645fd27a0b1c342ec7b4b746029dd3f97255",
+        "scripts/make_vectors.py": "f7c445798e062ac903466ae4b28cb6c7c7815e230d33d07a60c08759e98df0c7",
+        "scripts/run_quartus.py": "e8d887e9ae24f04a03570fb90f25070385add2ec9604922600a188adcb2e5e45",
+        "scripts/run_quartus_q.py": "bb9eb918ef72f65e6802523c29dcc9e12ffb1a504e373f86f3c6953968cfdf5d",
+        "scripts/run_sim.py": "e8b0d124a76a4cf360febfe57f513978cd793ef6bdc1f5c4763d725904258ac1",
+        "sim/arithmetic.hex": "eb6edf43738440ce22f136cd9e8dd032776ec992d632dc60e6a3bc2c23402b9b",
+        "sim/arithmetic_count.vh": "270070d53eef66bf1073264cdd03e5d7ed34baca55638480d5aaa127a7aef5ac",
+        "sim/counts.vh": "ebc62328e2494627fa4edadea0054cd43571b0ee869e08875fe478ef6576ffe1",
+        "sim/grid.hex": "108572ebc1703395000185a05b65da2c3a299aa700c5bc68469a7d349b264b2f",
+        "sim/packets.hex": "cc774ec18fc8dcb666076c10de815c0489156195a5bf67b88f683d088d9444c5",
+        "sim/particles.hex": "644ed6374413231bd159d7ae9832439968c3f419aef9d7553e8a07ecce19f2a7",
+        "sim/tb_abort.v": "1b4e83adb186d713e2b933459eee1ae6083e62a9ab206880c1038a934b92e301",
+        "sim/tb_arithmetic.v": "c9a37650a5f808e00f4e3755b58ae9eea524ac8110e3928d322b2e7adca96d35",
+        "sim/tb_p2g.v": "3a85abefd8b9e3d3d60f6b5c699ff6c9f65e7ff8cbd065a9ac470cec84b64e17",
+        "sim/tb_stream.v": "bf1bc75e32b75b8402f16e8ecabd38ffa093bbd629cce5d7e7cd200f2d412dfb"
+      },
+      "simulation_receipt": {
+        "file": "P2_SIM_RECEIPT.json",
+        "bytes": 5613,
+        "sha256": "cde8fd9314ee2d8c72b39bff7880c5ed8be333ee796b0de64dcb9b4c849a2b65"
+      },
+      "p2g": {
+        "1_0": 630164,
+        "1_1": 630461,
+        "4_0": 629444,
+        "4_1": 629729
+      },
+      "full_job_cycles": 881653,
+      "power_mw": {
+        "total": 191.05,
+        "dynamic_core": 60.51,
+        "static_core": 99.84,
+        "io": 30.69
+      },
+      "power_confidence": "Low: user provided insufficient toggle rate data",
+      "simulation_toggle_coverage": "6173 (31.1%)",
+      "vectorless_toggle_coverage": "13665 (68.9%)",
+      "activity": {
+        "variant": "P2",
+        "period_ns": 20,
+        "particle_one_based": 2,
+        "start_ps": 5369400000,
+        "end_ps": 5910020000,
+        "window_cycles": 27031,
+        "particle_cycles": 26969,
+        "includes_config": true,
+        "includes_clear": false,
+        "vcd_bytes": 4236785,
+        "vcd_sha256": "badee20fb1753e764aa53ce80e26923d074818a5d1800d62f755f96a8177f899",
+        "scope": "p2g_top",
+        "method": "Full RTL DUT dump, trim first-particle/clear idle span, rebase time, remove testbench outer scope; no stimulus invented"
+      },
+      "vcd_archive": {
+        "file": "P2_power_activity.vcd.gz",
+        "bytes": 595594,
+        "sha256": "71ddb6c0a8f5fdbaa3cb7ef98d972f836f138696b90eba2ad5fab744dcb8edae"
+      },
+      "window_ms_at_model_clock": 0.54062,
+      "energy_uj_model_only": 103.28545100000001,
+      "hdl_and_fixtures_unchanged_vs_M0": true,
+      "core_cycle_reduction_percent": 35.08917764970669,
+      "core_cycle_speedup": 1.5405751518652286
+    }
+  },
+  "timing_closed": false,
+  "board_tested": false,
+  "power_measured": false,
+  "gpu_speedup_qualified": false,
+  "neural_retraining_applicable": false,
+  "reference": {
+    "seed": 20261029,
+    "particles": 24,
+    "packets": 648,
+    "active_grid_nodes": 243,
+    "grid_nodes": 125000,
+    "fp32_vs_fp64_relative_l2": 1.2212265318938616e-06,
+    "mass_conservation_relative_error": 6.150100914597639e-09,
+    "reference": "independent scalar formula; per-operation FP32 RNE, no FMA"
+  },
+  "full_job_reduction_percent": 27.869580726235043,
+  "full_job_speedup": 1.386377633830997,
+  "energy_reduction_percent_model_only": 37.242168121701425,
+  "limits": [
+    "24 synthetic particles, not full ficus trajectory",
+    "One adder throughout M0/P1/P2 primary resource comparison",
+    "Physical external memory, DDR/controller/host/board not included",
+    "50MHz model only: interface hold fails; not board throughput",
+    "Power: one nonzero particle2 window incl config, no clear; low confidence; vectorless on uncovered nodes",
+    "No GPU rerun, no new neural training, no proven novel accelerator"
+  ]
+}
