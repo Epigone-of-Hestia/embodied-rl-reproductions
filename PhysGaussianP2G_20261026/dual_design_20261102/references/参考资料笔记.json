@@ -1,0 +1,101 @@
+[
+  {
+    "title": "PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics / CVPR 2024",
+    "url": "https://github.com/XPandora/PhysGaussian",
+    "what": "将高斯外观与MPM物理形变耦合；本项目固定提交8339ed6的P2G算术。",
+    "boundary": "原GPU原子调度不提供逐节点固定顺序。",
+    "meaning": "冻结单粒贡献与原始ID序，不改变核、材料、FP32或时间步。",
+    "transfer": "共同软件参考；直接迁移公式与状态，不能将一次GPU调度作为稳定顺序合同。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "GPU Optimization of Material Point Methods / 2018",
+    "url": "https://kuiwuchn.github.io/GPU_MPM/GPU_MPM.pdf",
+    "what": "稀疏分块、映射、warp归约和分层写回。",
+    "boundary": "预归约改变逐次FP32求和组织。",
+    "meaning": "成熟空间局部性思想与软硬件数据布局基线。",
+    "transfer": "A可借局部缓存；本任务禁止直接迁移归约树。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Principles towards Real-Time Simulation of Material Point Method on Modern GPUs / 2021",
+    "url": "https://arxiv.org/abs/2111.00699",
+    "what": "减少映射重建/全排序，融合内核，控制寄存器压力。",
+    "boundary": "结论依赖GPU架构；寄存器多不一定更快。",
+    "meaning": "必须把维护、清零、搬运纳入系统分母。",
+    "transfer": "A/B都要计入元数据与维护成本；不能移用论文速度比。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Accelerating electrostatic particle-in-cell simulation: A novel FPGA-based approach for efficient plasma investigations / 2024",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0302578",
+    "what": "局部网格行缓冲、奇偶调度、流水。",
+    "boundary": "二维PIC，不是三维27邻域MPM；奇偶顺序不保证本项目原序。",
+    "meaning": "粒子网格硬件已有成熟工作，局部缓冲不是首创。",
+    "transfer": "A可迁移存储驻留；不直接迁移重排。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Fully Integrated FPGA Molecular Dynamics Simulations / SC19",
+    "url": "https://www.bu.edu/caadlab/SC20A.pdf",
+    "what": "64邻域电荷映射、交错BRAM、完整模拟驻留。",
+    "boundary": "PDF文件名SC20但首页SC19；电荷模型不同。",
+    "meaning": "ASIC/FPGA之外的系统边界不能只看单核。",
+    "transfer": "借鉴分bank与驻留，不能拿速度或64点参数移作本项目。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "The Specialized High-Performance Network on Anton 3 / HPCA 2022",
+    "url": "https://arxiv.org/abs/2201.08357",
+    "what": "ASIC细粒度通信、计算通信紧耦合、network fence。",
+    "boundary": "分子动力学专用网络，摘要不证明FP32原序MPM。",
+    "meaning": "硬件系统收益受接口/同步约束，专用ASIC案例。",
+    "transfer": "可迁移明确完成可见性的接口思想；不迁移其压缩或速度结论。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Improving Direct-Mapped Cache Performance by the Addition of a Small Fully-Associative Cache and Prefetch Buffers / Jouppi 1990",
+    "url": "https://acg.cis.upenn.edu/milom/cis501-Fall09/papers/jouppi-victim.pdf",
+    "what": "以小全相联victim cache减少直接映射冲突。",
+    "boundary": "通用缓存思想，任何小victim优化都不是本项目首创。",
+    "meaning": "设计A的成熟技术来源；要把额外容量与比较器对价。",
+    "transfer": "直接迁移到保序写回节点缓存，但保存的是当前累计值而非部分和。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Deterministic Atomic Buffering / MICRO 2020",
+    "url": "https://microarch.org/micro53/papers/738300a981.pdf",
+    "what": "缓冲并确定性调度原子操作，使结果按约定顺序可见。",
+    "boundary": "确定性不是自动等于本任务的原始ID序；论文还有融合选项。",
+    "meaning": "B必须对照的最近先例，不能把保序缓冲命名为新机制。",
+    "transfer": "借鉴执行/可见分离；融合和不同序列不能直接迁移。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Using DSP Slices as Content-Addressable Update Queues / 2020",
+    "url": "https://arxiv.org/abs/2004.11080",
+    "what": "用DSP实现tag/data/匹配与更新队列，隐藏RMW延迟。",
+    "boundary": "器件DSP能力相关；不能自动提供逐次FP32合同。",
+    "meaning": "CAM、转发、更新队列已存在，限制B新颖性表述。",
+    "transfer": "可借鉴危害检查，不能直接把DSP整数更新换作FP32。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Floating-Point Sparse Matrix-Vector Multiply for FPGAs / 2005",
+    "url": "https://ic.ese.upenn.edu/pdf/smvm_fpga2005.pdf",
+    "what": "以compute memory脚本和队列安排稀疏浮点运算。",
+    "boundary": "SpMV行脚本不是MPM，但脚本化执行和gather是明确先例。",
+    "meaning": "B的节点脚本执行必须承认该先例；当前只能探索MPM严格原序实例化。",
+    "transfer": "迁移预编排数据依赖；保持每节点原先加法链，计入建脚本/读取代价。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  },
+  {
+    "title": "Accurate Parallel Floating-Point Accumulation / ARITH 2013",
+    "url": "https://ic.ese.upenn.edu/pdf/parallel_fpaccum_arith2013.pdf",
+    "what": "归约与残差迭代得到正确舍入的总和。",
+    "boundary": "正确舍入总和不等于逐次FP32舍入的原序结果。",
+    "meaning": "排除看似更精确但违反合同的路径。",
+    "transfer": "本任务不可直接迁移其求和树。",
+    "read_scope": "官网全文或本轮已读取原文关键段；Anton为摘要"
+  }
+]
