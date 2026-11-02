@@ -1,0 +1,67 @@
+OmniPhysGS加速设计：参考资料笔记（2026-11-02，核级探索交付）
+
+1. OmniPhysGS: 3D Constitutive Gaussians for General Physics-Based Dynamics Generation，ICLR2025
+原文：https://arxiv.org/abs/2501.18982
+官方实现：https://github.com/wgsxm/omniphysgs
+本轮固定commit：5ab915b014467b911581b0c6df351713d3114a08。
+做了什么：以可学习本构Gaussians及物理专家表示异质材料；MPM与渲染、视频扩散指导共同组成优化链路。
+边界：论文的12种组合不能直接当某配置的运行量。bear_rubber配置启用2种弹性、2种塑性；官方Gumbel实现先计算全部启用专家，再作hard_softmax加权，不等于只计算被选专家。
+意义：本任务必须从该实现建立热点证据，不能套用PhysGaussian时间占比或微程序。
+迁移：源码作为算法参考；不替换材料、核函数、clamp或减少专家。推理与训练反向分别界定。
+
+2. GPU Optimization of Material Point Methods，2018
+原文：https://kuiwuchn.github.io/GPU_MPM/GPU_MPM.pdf
+做了什么：稀疏分块、映射组织、warp级与分层归约，减轻P2G散射冲突。
+边界：部分和归约不是逐次原序FP32加法。论文GPU与本任务器件、模型和时步不同，不移植速度数字。
+意义：分块、映射和内存局部性是成熟技术，不可包装成设计B首创。
+迁移：借鉴布局/工作量统计；严格合同下不直接迁移改变加法树的归约。
+
+3. Principles towards Real-Time Simulation of Material Point Method on Modern GPUs，2021
+原文：https://arxiv.org/html/2111.00699v1
+做了什么：减少不必要映射重建/重排，融合内核，考虑寄存器压力和数据布局，以消融比较整体成本。
+边界：具体GPU原子指令结论属于论文当时架构；重排和fast math需重新检查本任务数值合同。
+意义：必须把清零、配置、迁移与接口加回总时间；缓存流量下降不能直接叫加速比。
+迁移：成本分解、强基线和消融方法；不改本构和精度。
+
+4. Accelerating electrostatic particle-in-cell simulation: A novel FPGA-based approach for efficient plasma investigations，2024
+原文：https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0302578
+做了什么：网格行局部缓冲、奇偶安排和流水重叠处理相邻依赖（Fig.3–4）。
+边界：二维PIC，不是本任务三维27邻域；相邻行重排不自动保留每节点原始FP32顺序。
+意义：局部缓冲、流水和空间分区已有硬件先例。
+迁移：借鉴局部存储与回压组织；不直接复用其调度正确性结论。
+
+5. Fully Integrated FPGA Molecular Dynamics Simulations，SC'19
+原文：https://www.bu.edu/caadlab/SC20A.pdf
+做了什么：长程粒子到64节点映射、累加和交错BRAM，并与完整分子动力学系统集成（§3.3）。
+边界：文件名SC20A不表示会议年份；原文首页为2019。电荷、FFT和64邻域不等于MPM质量/动量27邻域。
+意义：粒子网格FPGA、多管线与bank存储不是空白。
+迁移：存储端口/跨阶段数据驻留评估；不能拿其性能当OmniPhysGS结果。
+
+6. Sextans: A Streaming Accelerator for General-Purpose Sparse-Matrix Dense-Matrix Multiplication，FPGA2022
+原文：https://arxiv.org/abs/2109.11081
+做了什么：面向不规则访存和负载不均衡的流式SpMM，作者有U280 HBM原型。
+边界：本轮补读作者HTML §1和§3.3：明确采用类Tomasulo的无序调度，在此前D周期避免相同行RAW冲突。原序逐次FP32等价不由这一条自动推出。
+意义：散射、依赖等待、流式并行在稀疏矩阵硬件已有密切工作。
+迁移：作为设计B相近工作排查对象；不直接移植其归约或性能数字。
+
+7. Revealing Floating-Point Accumulation Orders in Software/Hardware Implementations（FPRev），USENIX ATC2025
+原文：https://www.usenix.org/conference/atc25/presentation/xie
+代码：https://github.com/peichenxie/FPRev
+做了什么：通过专门数值输入揭示库/硬件未公开的累加顺序，辅助比较实现等价性。
+边界：这是测试方法，不是本轮已经完成的GPU顺序证明；本轮未运行FPRev。
+意义：CUDA index_add的数学和一致并不意味着逐操作顺序一致，必须冻结参考合同。
+迁移：用作后续独立累加顺序核验；另保留显式节点票据检查，不能只看终值。
+
+8. SpArch: Efficient Architecture for Sparse Matrix Multiplication，HPCA2020
+原文：https://arxiv.org/abs/2002.08947
+做了什么：面向稀疏矩阵乘的专用架构，以流式merger、压缩表示、Huffman调度及预取联合改善输入/输出局部性。
+边界：本轮补读作者HTML §II-A/II-E及§III：分层比较器/流式merge，ASIC评估用TSMC40nm、1GHz与双精度；其矩阵合并不能自动满足本任务逐次FP32合同，不把其模型PPA与本轮FPGA混算。
+意义：同类专用架构中已有数据流合并、前瞻调度和近似最优缓存替换，设计B不能宣称这些概念空白。
+迁移：借鉴流量与维护成本的联合评估；严格合同下不迁移改变加法树的部分和合并。
+
+成熟技术与可能空白：
+缓存、bank、流水、多上下文、记分板、票据队列、epoch清零、稀疏归约均不能单独称新颖。
+候选研究对象是：官方展平后clamp产生重复地址时，如何以低代价保存“带重数的节点依赖”并穿插执行。
+有限检索无法证明“完全区别于现有任何方案”；设计B目前仅是待查证的创新假设，尚未满足绝对新颖性要求。
+
+资料来源覆盖已有MPM软件、FPGA粒子网格、同类稀疏硬件和浮点等价验证；补读SpArch原文ASIC设置与Sextans依赖调度后，已覆盖本任务要求的四类资料；更广泛现有技术排查仍需继续，不能由8篇资料证明设计B绝对新颖。

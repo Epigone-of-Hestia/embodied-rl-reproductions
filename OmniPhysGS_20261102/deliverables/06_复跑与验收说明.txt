@@ -1,0 +1,18 @@
+本轮是核级探索交付，五步标准未全部验收通过。
+已完成：资料覆盖与五问分析、两个核设计说明、云端独立baseline/候选性能模型运行、新RTL功能/周期仿真、Quartus布局布线/PPA与展示文件。
+未通过/未完成项：B绝对机制新颖性未证；完整OmniPhysGS端到端热点/加速与训练质量未测；0.001长轨迹未验收；原A2在50MHz未收敛，分拍A2已通过；其它PPA结论见正式表；未上板/测真实DDR/功耗。
+
+复跑顺序（先检查路径，禁止盲目自动租多台）：
+1 sources/MANIFEST.json固定官方源；prepare_sources.py只用于重新取得同commit。
+2 server_experiment.py --selftest：12本机功能核对，不是云端测速。
+3 已授权专用云机中放server_experiment.py及sources/official/src/mpm_core/mpm_model.py，Python3.8+、NumPy、PyTorch2.0.0+cu118，运行server_experiment.py。需CUDA卡。9组官方MPM前向、108模型运行和数值断言，输出SERVER_RESULTS.json。
+4 run_hardware_tests.py：需要Icarus，生成/编译50组RTL测试。别拿步骤3模型周期当此处RTL周期。
+5 run_quartus.py：需要Quartus20.1 Lite与EP4CE115F29C7支持，W盘必须空闲。脚本核对冻结RTL SHA后编译5变体；另一项目V盘禁止触碰。
+6 collect_results.py重新解析原始结果/报告；write_documents.py生成说明；build_report.py生成PDF；build_slides.mjs制作并独立校验PPTX；verify_delivery.py从ZIP与PDF/PPTX结构回读。
+绝对工具路径只在工程执行脚本里，文档引用原文均为官网HTTPS链接。
+
+解读数据：latency=1/50/200是每次外存模型事务的假设拍数；14拍算术和命中2拍也是假设。RESULTS_SUMMARY对旧system_cycles_model作透明重算，旧字段不再作系统收益引用。串行代理只含清零、假设接口和命令，未含完整计算系统。流量是逻辑16B有效载荷，无突发放大。
+独立路径核验：服务器sha256sum对本机下载SHA；RTL独立numpy顺序参考/原序事件检查；Quartus冻结源SHA；归档逐成员字节回读；最终展示逐页渲染和内容回读。
+实例归属：57091/2080Ti分给MPM，Omni不使用。Omni专用c767458fb7-973d8618 RTX3090，单卡原价1.66元/小时，不超过2元上限；测试已完成。已按用户明确授权关机，未释放数据盘；不能为了清理本机而删除归属/交易记录或自动关闭实例。
+
+分拍修正工程分别在revision_pipeline和revision_grant。两者先各跑run_hardware_tests.py，再跑各自run_quartus.py。临时盘符分别U/T，原版W；都必须事先空闲，不动其它项目的V。collect_results.py --revision/--grant独立解析。build_hardware.py只是历史引导器，已禁用，禁止用它覆盖最终冻结RTL。
