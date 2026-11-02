@@ -8,6 +8,9 @@ def api(e,d=None,method='POST'):
  r=subprocess.run(a,input=json.dumps(d).encode() if d is not None else None,capture_output=True,timeout=180)
  if r.returncode:raise RuntimeError(r.stderr.decode(errors='replace')[:1200])
  return json.loads(r.stdout)
+def own_entry(text,marker):
+ at=text.rindex(marker);begin=text.rfind('\n## ',0,at)+1
+ return text[begin:].split('\n## ',1)[0]
 def publish(files,tag):
  blobs={}
  for n,b in files.items():
@@ -35,10 +38,10 @@ if '--cleanup-proof' not in sys.argv:
  receipt=json.loads((W/'归档核验.json').read_text());assert receipt['status']=='VERIFIED_REMOTE_ALL_BLOBS_AND_ZIP_MEMBERS'
  inv=json.loads((H/'云端监控/runtime/inventory.json').read_text());own=next(x for x in inv['instances'] if x['uuid']=='7c04469055-843e232f')
  cloud=dict(read_only_time=inv['time'],user_assigned_instance={k:own.get(k) for k in ['uuid','name','status','snapshot_gpu_alias_name']},job_id='7ccb698eb2ec',ambiguous_candidate_currently_matched=any(x.get('machine_id')=='47aew94xy8' or x.get('name')=='MPM-AB-20261102-7ccb698eb2ec' for x in inv['instances']),transaction_not_retried=True,power_operations_performed=False,raw_account_response_archived=False)
- log=(P/'WORK_LOG.md').read_text();log=log[log.rindex('## 2026-11-02 18:05 - MPM双设计'):]
+ log=own_entry((P/'WORK_LOG.md').read_text(),'18:05 - MPM双设计')
  snap='MPM本轮内容归档已核验。B全球机制创新未通过；无板级/功耗/物理长轨迹0.001或完整前端集成。展示文件保留，临时清理待执行。实例保持运行。\n'
  publish({'verification/内容归档核验.json':(W/'归档核验.json').read_bytes(),'verification/云端最终状态.json':json.dumps(cloud,ensure_ascii=False,indent=2).encode(),'verification/收尾脚本.py':Path(__file__).read_bytes(),'verification/执行记录_18点05.txt':log.encode(),'verification/任务状态_18点05.txt':snap.encode()},'proof')
 else:
  receipt=json.loads((W/'清理记录.json').read_text());assert receipt['status']=='COMPLETED_SCOPED_CLEANUP' and not H.exists()
- log=(P/'WORK_LOG.md').read_text();log=log[log.rindex('## 2026-11-02 18:'):]
- publish({'verification/清理记录.json':(W/'清理记录.json').read_bytes(),'verification/收尾记录_最终.txt':log.encode(),'verification/清理脚本.ps1':(W/'cleanup.ps1').read_bytes()},'cleanup')
+ log=own_entry((P/'WORK_LOG.md').read_text(),' - MPM双设计归档清理完成')
+ publish({'verification/清理记录.json':(W/'清理记录.json').read_bytes(),'verification/收尾记录_最终.txt':log.encode(),'verification/清理脚本.ps1':(W/'cleanup.ps1').read_bytes(),'verification/删除前检查.py':(W/'check_before_cleanup.py').read_bytes(),'verification/收尾脚本.py':Path(__file__).read_bytes()},'cleanup')
