@@ -7,7 +7,7 @@ def api(method,path,body=None):
  with urllib.request.urlopen(req,timeout=90) as f:return json.load(f)
 def sha(b):return hashlib.sha256(b).hexdigest()
 main=json.loads((R/'archive_local/LOCAL_GITHUB_READBACK.json').read_text());assert main['status']=='VERIFIED_FULL_READBACK'
-payload={BASE+'/display/'+p.name:p.read_bytes() for p in O.iterdir() if p.is_file()}
+payload={BASE+'/display/'+p.name:p.read_bytes() for p in O.iterdir() if p.is_file() and not p.name.startswith(('08_','09_'))}
 evidence=['ACCEPTANCE.json','DELIVERY_QA.json','DERIVED_RESULTS.json','FINAL_CLOUD_STATUS.json','SMALL_READBACK_VERIFIED.json','CLOUD_GITHUB_READBACK.json','pack_local_results.py','upload_local_github.py','publish_deliverables.py','cleanup_verified.ps1','deck_build/FINAL_VALIDATION_v4.json']
 for name in evidence:payload[BASE+'/verification/'+name.replace('/','__')]=(R/name).read_bytes()
 payload[BASE+'/README.txt']=('Gaussian Fluids 2026-11-05\nScientific acceptance: INCOMPLETE. B novelty, global native FP32 retirement, full FP32/DDR system PPA and long trajectory remain open.\nDisplay files: ./display/\nFull local source/RTL/PPA and historical bundles: '+main['url']+'\nDirect server raw-data archive: '+main['cloud_archive']['url']+'\nDo not replay old rent/launch intents. All server work ended and instance is shutdown; retained data, no release.\n').encode()

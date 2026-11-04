@@ -8,7 +8,7 @@ $proof=Get-Content -LiteralPath (Join-Path $out '08_交付归档核验.json') -R
 if ($proof.status -ne 'VERIFIED_DISPLAY_AND_EVIDENCE' -or -not $proof.all_bytes_read_back) {throw 'No verified archive'}
 $preflight=Get-Content -LiteralPath (Join-Path $target '五步闭环_20261105\CLEANUP_PREFLIGHT.json') -Raw | ConvertFrom-Json
 if ($preflight.status -ne 'ALL_LOCAL_FILES_ACCOUNTED_FOR') {throw 'File coverage not checked'}
-$owned=Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" | Where-Object { $_.CommandLine -like ('*'+$target+'*cloud_worker.py*') -or $_.CommandLine -like ('*'+$target+'*archive_bridge.py*') }
+$owned=Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Replace('/','\') -match '\\GaussianFluids_源码审计_20261104\\(?:五步闭环_20261105\\)?(?:cloud_worker|archive_bridge)\.py(?:\s|"|$)' }
 foreach($p in $owned) {Stop-Process -Id $p.ProcessId -ErrorAction Stop}
 $junction=Join-Path $target '五步闭环_20261105\node_modules'
 if(Test-Path -LiteralPath $junction) {
@@ -17,11 +17,12 @@ if(Test-Path -LiteralPath $junction) {
  if([System.IO.Path]::GetFullPath([string]$j.Target) -ne 'C:\Users\Aroma\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules') {throw 'Unexpected junction target'}
  Remove-Item -LiteralPath $junction -Force
 }
-$mapping=& subst.exe
-$v=$mapping | Where-Object {$_ -match '^V:\\:'}
-if($v) {
+Add-Type -TypeDefinition 'using System; using System.Text; using System.Runtime.InteropServices; public static class GFCleanupDevice { [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)] public static extern uint QueryDosDevice(string name, StringBuilder target, int max); }'
+$device=[System.Text.StringBuilder]::new(4096)
+$mapped=[GFCleanupDevice]::QueryDosDevice('V:',$device,$device.Capacity)
+if($mapped -ne 0) {
  $expected=Join-Path $target '五步闭环_20261105'
- if(-not $v.EndsWith($expected,[System.StringComparison]::OrdinalIgnoreCase)) {throw 'V mapping owned by another task'}
+ if($device.ToString() -ne ('\??\'+$expected)) {throw 'V mapping owned by another task'}
  & subst.exe V: /D
  if($LASTEXITCODE -ne 0){throw 'Failed to remove own V alias'}
 }
