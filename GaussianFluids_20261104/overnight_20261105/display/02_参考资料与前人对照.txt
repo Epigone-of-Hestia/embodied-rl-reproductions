@@ -1,0 +1,110 @@
+Gaussian Fluids 参考资料与前人对照
+说明：全文、代码、摘要分开；已有技术不包装成新机制。
+
+1. Gaussian Fluids / 官方源码
+做了什么：连续高斯速度场、解析空间导数及参数优化；非MPM/SPH。
+阅读范围/边界：全文和17个源码文件已核对；本轮基线身份。
+对本任务的意义与可迁移性：直接使用；只改硬件组织与缓存。
+来源：https://github.com/xjr01/Gaussian-Fluids-Code
+
+2. Gaussian Fluids / 论文
+做了什么：说明用高斯表示速度场的物理模拟流程。
+阅读范围/边界：公式与实现需交叉核对，不能用论文名推测SPH。
+对本任务的意义与可迁移性：原文依据。
+来源：https://xjr01.github.io/files/GaussianFluids.pdf
+
+3. 原始3DGS可微光栅器
+做了什么：前向保留透射率/贡献边界，反向利用信息并重计算。
+阅读范围/边界：渲染的透明度混合不同于本项目速度场导数。
+对本任务的意义与可迁移性：前反向元数据复用是成熟思想，不算B创新。
+来源：https://github.com/graphdeco-inria/diff-gaussian-rasterization
+
+4. GSCore / ASPLOS 2024
+做了什么：面向3DGS渲染的专用数据流、交点与排序处理。
+阅读范围/边界：已读作者PDF；不提供本项目物理梯度时延。
+对本任务的意义与可迁移性：可借数据局部性，不能搬用性能倍数。
+来源：https://jaewoong.org/pubs/asplos24-gscore.pdf
+
+5. REACT3D / MICRO 2025
+做了什么：渲染前反向融合、筛选与梯度处理。
+阅读范围/边界：已读相关机制章节；归约合并未必保持原浮点序列。
+对本任务的意义与可迁移性：筛选/融合已成熟；严格保序要另外证明。
+来源：https://nicsefc.ee.tsinghua.edu.cn/nics_file/pdf/c46a52fd-7d4d-4d08-96ed-6435ec5688dd.pdf
+
+6. GauRast / NVIDIA
+做了什么：利用GPU光栅硬件加速3DGS。
+阅读范围/边界：本轮核实官方项目说明，未复现其实现。
+对本任务的意义与可迁移性：说明共用已有硬件路径；不是流体求解器。
+来源：https://research.nvidia.com/publication/2025-06_gaurast-enhancing-gpu-triangle-rasterizers-accelerate-3d-gaussian-splatting
+
+7. gsplat
+做了什么：成熟CUDA可微高斯光栅化软件。
+阅读范围/边界：官方文档已核对；不同算子。
+对本任务的意义与可迁移性：软件工程/批处理参考，不能直接当流体baseline。
+来源：https://docs.gsplat.studio/main/index.html
+
+8. Local-GS / 2026
+做了什么：tile局部多项式提取和一致性处理减少渲染工作。
+阅读范围/边界：已读方法；重新组织浮点表达式不保证按位相同；与DAC2025同名工作不同。
+对本任务的意义与可迁移性：本项目不能直接采用表达式重排。
+来源：https://arxiv.org/html/2606.16566v1
+
+9. Local-GS / DAC 2025
+做了什么：局部性导向的3DGS渲染架构。
+阅读范围/边界：仅官方机构摘要，未拿到完整实现。
+对本任务的意义与可迁移性：仅作候选前人，不对照未读细节。
+来源：https://ir.pku.edu.cn/handle/20.500.11897/771500
+
+10. GSArch / HPCA 2025
+做了什么：3DGS专用硬件相关工作。
+阅读范围/边界：作者出版列表和IEEE编号已核实；全文未取得。
+对本任务的意义与可迁移性：待补全文；不能声称已排除其所有重合机制。
+来源：https://ieeexplore.ieee.org/document/10946749/
+
+11. FPGA 3DGS / ICTA 2025
+做了什么：摘要描述AABB剔除、排序与混合精度计算阵列。
+阅读范围/边界：仅官方会议摘要；混合精度不符合本项目合同。
+对本任务的意义与可迁移性：可参考流水组织，不能采用其精度换速度路线。
+来源：https://epapers2.org/icta2025/ESR/paper_details.php?paper_id=9019
+
+12. FPGA RBF / 2021
+做了什么：用FPGA实现含高斯的径向基网络。
+阅读范围/边界：公开全文；16位定点和误差界不等价FP32导数。
+对本任务的意义与可迁移性：可参考函数流水线，不能直接搬其精度/PPA。
+来源：https://link.springer.com/article/10.1007/s00521-021-05706-3
+
+13. PyTorch activation checkpointing
+做了什么：存中间量或在反向重算，交换计算与内存。
+阅读范围/边界：官方技术文；通用成熟机制。
+对本任务的意义与可迁移性：B的存储/重算取舍有明确前例。
+来源：https://pytorch.org/blog/activation-checkpointing-techniques/
+
+14. NVIDIA Warp FAQ
+做了什么：可微执行与重放/覆写的约束。
+阅读范围/边界：官方文档；不是本项目逐地址保序证明。
+对本任务的意义与可迁移性：借鉴中间状态生存期。
+来源：https://github.com/NVIDIA/warp/blob/main/docs/user_guide/faq.rst
+
+15. Roaring bitmap
+做了什么：按密度选择位图、数组等容器。
+阅读范围/边界：官方机制说明；非浮点计算。
+对本任务的意义与可迁移性：位图/稀疏列表自适应本身不能算新机制。
+来源：https://roaringbitmap.org/about/
+
+16. FlashAttention
+做了什么：通过IO感知组织减少内存搬运。
+阅读范围/边界：本轮只核对论文摘要；并非高斯物理核。
+对本任务的意义与可迁移性：只借驻留和流量核算方法，不声称实现迁移。
+来源：https://arxiv.org/abs/2205.14135
+
+17. CUDA浮点 / PTX
+做了什么：FMA、近似指数/倒根及原子加的实际语义。
+阅读范围/边界：官方文档；global atom.add.f32为RNE且刷新非规格化数。
+对本任务的意义与可迁移性：硬件保真必须匹配真实执行语义，不只写FP32。
+来源：https://docs.nvidia.com/cuda/archive/12.5.0/parallel-thread-execution/index.html
+
+18. Intel Quartus Standard指南
+做了什么：虚拟引脚、项目配置与时序分析。
+阅读范围/边界：已按Tcl逐端口导出校验；时钟保留实体脚。
+对本任务的意义与可迁移性：前端PPA可复跑，虚拟IO不等于板级DDR。
+来源：https://www.intel.com/programmable/technical-pdfs/qps-ugs.pdf

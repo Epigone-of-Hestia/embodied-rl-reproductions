@@ -1,0 +1,41 @@
+Gaussian Fluids 任务执行日志与验收状态
+更新：2026-11-05T02:48:26+08:00
+
+总状态：实验批次和汇报文件已形成；完整五步任务尚未通过验收。
+不能写成“所有任务完成”：B只是成熟重放思路的探索实例；跨查询逐地址FP32保序、完整浮点/DDR硬件以及长轨迹还没有闭环。
+
+实际执行
+1. 固定官方提交1aaa0e9656d95f1d34730c12fb46f2b72df66e65，核实高斯场/导数求解，不再做MPM通用P2G。
+2. 继续使用本任务849b4f85da-06c8c36f的3090，未新建或接管其它聊天实例，原单价1.66元/小时。
+3. 从同一第0帧检查点，独立执行baseline/A/B两次单步与各一条3步轨迹；共9进程15物理步。原停止条件与验证输出均保留。
+4. 额外执行一个完整插桩诊断步，5600轮，记录16,976次场/RK4调用与Torch操作张量足迹。诊断时间不作速度基线。
+5. 两状态各4096查询，核对163,602个接受候选、6,380,478个原子事件的贡献身份/位串；存在可兼容累加路径，不等于唯一原生顺序。
+6. 阈值相等、上下各1ULP和零阈值下溢4种用例通过。阈值相等时值为0而J非0，不能改判定。
+7. 前端1152组随机/边界查询、120组服务周期样本、384组真实记录RTL查询通过；真实流来自64条查询、13,846候选。
+8. Quartus20.1 Lite在EP4CE115F29C7完成6组布局布线；只含新增重放前端，未集成共同FP32/DDR。
+
+实测结论
+三步baseline/A/B墙钟：882.506646 / 946.460611 / 844.050874秒。单步基线重复327.068/274.446秒，有明显收敛轮数波动。不能挑最快一次称整体加速。
+同一完整诊断调用流中，RK4占总高斯求值次数73.03%；A/B只减少总求值10.65%/11.54%，接受项导数与原子更新不变。次数不是耗时。
+CAP64导致83.40%活跃查询回退；本诊断流CAP1024没有超限。逻辑字节不等于DDR事务。
+
+修复和负结果
+预计算形状的旧原型改变浮点结果，已淘汰。重放A/B多查询的最终梯度不按位一致，仍未满足全局累加保序。
+16位版本标签存在高位别名风险，已修成32位，并补高位差异测试；32位回绕仍须排空屏障。
+Quartus手写带花括号的引脚名被当作字面名，旧配置失效；正式结果使用Tcl逐端口导出，1实体时钟+529虚拟数据脚。
+贡献路径核验一度反复解压同一NPZ数组；只中止明确归属的三个后处理进程，缓存目标数组后续跑。未重跑九组正式计时。
+演示稿作者进程完成导出/14页渲染后返回1；不据此判通过。独立固定SHA回读、结构、布局、7张原生表、1张原生图和14页导入验证均有回执。
+
+五步验收
+1. MATERIALS_PROVIDED_WITH_READING_BOUNDARIES：18 source entries; some abstract-only/full text unavailable
+2. ANALYSIS_PROVIDED：Five questions, original source identity, unique compute path, measured full timing and call workload; logical rather than physical DDR
+3. NOT_ACCEPTED：Independent A and exploratory B implemented; B mechanism novelty not established, strict global order not certified
+4. EXECUTED_NOT_ACCEPTED：9 full-run comparisons/15 physical steps; 3-step trajectories only, no approved GF tolerance, multi-query atomics differ, no complete FPGA performance model
+5. PARTIAL_HARDWARE_SCOPE：Report/SPEC/PPT/notes exist; random and real-vector RTL plus six P&R results cover replay front-end only; common FP32/DDR/global retirement/power not implemented
+
+最小后续工作
+先冻结可执行的逐地址参考序列，并实现完整FP32数据通路及全局保序退休；之后做同工作量消融、真实DDR和长轨迹。不能用再跑一批不保序GPU结果替代这些缺口。
+
+云端当前状态：shutdown；不自动释放或删除实例/数据盘。
+原始服务器数据归档：https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/tree/289e23b2c3910094ca53be1d0fc8f8c84c1bb51e/GaussianFluids_20261104/overnight_20261105/cloud
+全量核验：224文件，归档SHA256 f5228aa401a49cedca145ee1c87e1865d23bd30764d296d6a3c59629e71cba88。大数据未落本机磁盘。

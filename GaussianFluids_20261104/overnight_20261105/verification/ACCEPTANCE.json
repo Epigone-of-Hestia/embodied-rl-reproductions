@@ -1,0 +1,57 @@
+{
+  "status": "INCOMPLETE_RESEARCH_ACCEPTANCE",
+  "updated": "2026-11-05T02:48:26+08:00",
+  "scope": "Complete experiment batch and report package, NOT fully accepted dual-accelerator task",
+  "comparison_processes": 9,
+  "comparison_physical_steps": 15,
+  "diagnostic_extra_steps": 1,
+  "checks": {
+    "random_RTL": "PASSED",
+    "real_RTL": "PASSED",
+    "service_model": "PASSED",
+    "PPA": "COMPLETE",
+    "edges": "COMPLETE",
+    "quality": "COMPLETE"
+  },
+  "derived": {
+    "baseline_gaussian_evaluations": 706186632793,
+    "rk4_fraction_of_evaluation_count": 0.7302517661817058,
+    "A_evaluation_count_reduction": 0.10646541748410344,
+    "B_evaluation_count_reduction": 0.1154170889692999,
+    "cap64_fallback_query_fraction": 0.8339680222778939
+  },
+  "steps": [
+    {
+      "step": 1,
+      "status": "MATERIALS_PROVIDED_WITH_READING_BOUNDARIES",
+      "deliverable": "18 source entries; some abstract-only/full text unavailable"
+    },
+    {
+      "step": 2,
+      "status": "ANALYSIS_PROVIDED",
+      "deliverable": "Five questions, original source identity, unique compute path, measured full timing and call workload; logical rather than physical DDR"
+    },
+    {
+      "step": 3,
+      "status": "NOT_ACCEPTED",
+      "deliverable": "Independent A and exploratory B implemented; B mechanism novelty not established, strict global order not certified"
+    },
+    {
+      "step": 4,
+      "status": "EXECUTED_NOT_ACCEPTED",
+      "deliverable": "9 full-run comparisons/15 physical steps; 3-step trajectories only, no approved GF tolerance, multi-query atomics differ, no complete FPGA performance model"
+    },
+    {
+      "step": 5,
+      "status": "PARTIAL_HARDWARE_SCOPE",
+      "deliverable": "Report/SPEC/PPT/notes exist; random and real-vector RTL plus six P&R results cover replay front-end only; common FP32/DDR/global retirement/power not implemented"
+    }
+  ],
+  "hard_gates": {
+    "B_mechanism_innovation": false,
+    "per_address_native_order_certified": false,
+    "full_FP32_DDR_RTL_PPA": false,
+    "long_trajectory_physical_acceptance": false,
+    "stable_overall_acceleration": false
+  }
+}
