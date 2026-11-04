@@ -1,0 +1,3 @@
+Gaussian Fluids complete-run experiment and replay-front-end hardware archive, 2026-11-05. NOT full research acceptance: B novelty, global FP32 retirement, full FP32/DDR hardware and long trajectory remain open.
+Server raw data: https://github.com/Epigone-of-Hestia/embodied-rl-reproductions/tree/289e23b2c3910094ca53be1d0fc8f8c84c1bb51e/GaussianFluids_20261104/overnight_20261105/cloud
+Concatenate local_reproduction.partNNN in numeric order. Verify PACKAGE.json SHA; open ZIP, verify every MANIFEST.json member. Deduplicated historical files restore from the included prior packages by the indicated exact member/SHA. Do not extract unsafe paths or overwrite an active project.
