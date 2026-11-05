@@ -1,0 +1,639 @@
+{
+  "status": "COMPLETE_ORIGINAL_ALGORITHM_TIMING",
+  "scope": "Five complete original physical steps: two uninstrumented baselines, one kernel-event run, two synchronized attribution diagnostics. Original math/stopping/validation/output retained; initialization fitting reused checkpoint0.",
+  "runs": [
+    {
+      "name": "baseline_rep0",
+      "mode": "wall",
+      "wall_s": 311.17145163938403,
+      "projection_epochs": 6200,
+      "complete_physical_steps": 1,
+      "steady_100_epoch_median_s": 4.8620418310165405,
+      "checkpoint0_sha256": "fe660f1659bf1cee193ed9011576f560d5bfa8d374e87be83c42515f0f26655e",
+      "receipt_sha256": "2dd144b5eba11364982f478e3f97fdf9b2f2770e8cfee44fddda25e811427c1c",
+      "steady_100_epoch_time_ratio_to_baseline_mean": 0.9976389408826759
+    },
+    {
+      "name": "kernel_rep0",
+      "mode": "kernel",
+      "wall_s": 366.37777522951365,
+      "projection_epochs": 6900,
+      "complete_physical_steps": 1,
+      "steady_100_epoch_median_s": 4.971659898757935,
+      "checkpoint0_sha256": "fe660f1659bf1cee193ed9011576f560d5bfa8d374e87be83c42515f0f26655e",
+      "receipt_sha256": "c29de334ffebcb123ece1414515fa889f2eaacf1329101ba59daca3ec99c9945",
+      "steady_100_epoch_time_ratio_to_baseline_mean": 1.020131395041645
+    },
+    {
+      "name": "attribution_rep0",
+      "mode": "attribution",
+      "wall_s": 334.4089908413589,
+      "projection_epochs": 6300,
+      "complete_physical_steps": 1,
+      "steady_100_epoch_median_s": 5.157296180725098,
+      "checkpoint0_sha256": "fe660f1659bf1cee193ed9011576f560d5bfa8d374e87be83c42515f0f26655e",
+      "receipt_sha256": "0fb46ffb0d8be92b685e2cd0b404c1334ec496248937aaffb2aa9d6ee735370f",
+      "steady_100_epoch_time_ratio_to_baseline_mean": 1.0582219730678726
+    },
+    {
+      "name": "baseline_rep1",
+      "mode": "wall",
+      "wall_s": 317.23985681310296,
+      "projection_epochs": 6300,
+      "complete_physical_steps": 1,
+      "steady_100_epoch_median_s": 4.885055303573608,
+      "checkpoint0_sha256": "fe660f1659bf1cee193ed9011576f560d5bfa8d374e87be83c42515f0f26655e",
+      "receipt_sha256": "94ca4373e46033235ad7375cf04aa0748d6977bd07ff55c194cfd48c33173b20",
+      "steady_100_epoch_time_ratio_to_baseline_mean": 1.0023610591173242
+    },
+    {
+      "name": "attribution_rep1",
+      "mode": "attribution",
+      "wall_s": 287.2638814933598,
+      "projection_epochs": 5400,
+      "complete_physical_steps": 1,
+      "steady_100_epoch_median_s": 5.138544321060181,
+      "checkpoint0_sha256": "fe660f1659bf1cee193ed9011576f560d5bfa8d374e87be83c42515f0f26655e",
+      "receipt_sha256": "735d980ed416587cb3670078c74cd1c00d7ab76ef357d794211322961ab11f26",
+      "steady_100_epoch_time_ratio_to_baseline_mean": 1.0543742921827872
+    }
+  ],
+  "low_overhead_GPU": {
+    "wall_s": 366.37777522951365,
+    "Taichi_GPU_seconds": 284.3701054093379,
+    "other_wall_time_not_pure_CPU": 82.00766982017575,
+    "ranking": [
+      {
+        "stage": "参数导数与原子累加",
+        "gpu_seconds": 131.4392734678113,
+        "percent_of_Taichi_GPU": 46.22119940442066,
+        "percent_of_kernel_profile_wall": 35.87534025104893,
+        "ideal_max_system_speedup": 1.5594624656333675,
+        "ideal_stage_2x_system_speedup": 1.2185859230777671,
+        "ideal_stage_4x_system_speedup": 1.3681108046290174
+      },
+      {
+        "stage": "RK4参考/位置推进",
+        "gpu_seconds": 118.5332019459121,
+        "percent_of_Taichi_GPU": 41.682722512371306,
+        "percent_of_kernel_profile_wall": 32.352727146633875,
+        "ideal_max_system_speedup": 1.4782561924818822,
+        "ideal_stage_2x_system_speedup": 1.1929809330983356,
+        "ideal_stage_4x_system_speedup": 1.3203855509326026
+      },
+      {
+        "stage": "场与空间导数J",
+        "gpu_seconds": 33.220216979041695,
+        "percent_of_Taichi_GPU": 11.682035610326443,
+        "percent_of_kernel_profile_wall": 9.067203096102439,
+        "ideal_max_system_speedup": 1.0997132322421044,
+        "ideal_stage_2x_system_speedup": 1.0474889764520983,
+        "ideal_stage_4x_system_speedup": 1.0729660051278063
+      },
+      {
+        "stage": "空间桶重建",
+        "gpu_seconds": 0.9788939440285322,
+        "percent_of_Taichi_GPU": 0.3442323666967239,
+        "percent_of_kernel_profile_wall": 0.2671815842037127,
+        "ideal_max_system_speedup": 1.0026789735660513,
+        "ideal_stage_2x_system_speedup": 1.0013376949583093,
+        "ideal_stage_4x_system_speedup": 1.0020078854065566
+      },
+      {
+        "stage": "查询核控制",
+        "gpu_seconds": 0.19615865654358638,
+        "percent_of_Taichi_GPU": 0.0689800555023971,
+        "percent_of_kernel_profile_wall": 0.053539998822446255,
+        "ideal_max_system_speedup": 1.0005356867949282,
+        "ideal_stage_2x_system_speedup": 1.0002677716765884,
+        "ideal_stage_4x_system_speedup": 1.0004017112983368
+      },
+      {
+        "stage": "其它Taichi核",
+        "gpu_seconds": 0.002360416000708938,
+        "percent_of_Taichi_GPU": 0.0008300506824763544,
+        "percent_of_kernel_profile_wall": 0.0006442574196074746,
+        "ideal_max_system_speedup": 1.0000064426157032,
+        "ideal_stage_2x_system_speedup": 1.0000032212974748,
+        "ideal_stage_4x_system_speedup": 1.0000048319539947
+      }
+    ]
+  },
+  "diagnostic_wall_partitions": {
+    "attribution_rep0": {
+      "rows": [
+        {
+          "stage": "参数导数与原子累加",
+          "seconds": 120.00458766733111,
+          "percent_of_diagnostic_wall": 35.88557453715722
+        },
+        {
+          "stage": "RK4参考/位置推进",
+          "seconds": 100.78363728445304,
+          "percent_of_diagnostic_wall": 30.137837212715382
+        },
+        {
+          "stage": "场与空间导数J",
+          "seconds": 28.987199125498535,
+          "percent_of_diagnostic_wall": 8.66818773399841
+        },
+        {
+          "stage": "核调用封装/缓冲创建/发射等待（混合）",
+          "seconds": 20.160877853443367,
+          "percent_of_diagnostic_wall": 6.028808556468368
+        },
+        {
+          "stage": "物理误差组装与控制",
+          "seconds": 14.691061925143003,
+          "percent_of_diagnostic_wall": 4.393142028921206
+        },
+        {
+          "stage": "验证",
+          "seconds": 13.783614877611399,
+          "percent_of_diagnostic_wall": 4.121783580917608
+        },
+        {
+          "stage": "正则项与残差（Torch/Autograd）",
+          "seconds": 10.17709431052208,
+          "percent_of_diagnostic_wall": 3.0433076230746487
+        },
+        {
+          "stage": "Adam参数更新",
+          "seconds": 5.81721780449152,
+          "percent_of_diagnostic_wall": 1.7395518553061764
+        },
+        {
+          "stage": "参考场旋度/螺度后处理",
+          "seconds": 3.390913788229227,
+          "percent_of_diagnostic_wall": 1.0140019799401419
+        },
+        {
+          "stage": "场导出/VTI",
+          "seconds": 3.0940312817692757,
+          "percent_of_diagnostic_wall": 0.92522371303021
+        },
+        {
+          "stage": "梯度冲突处理（Torch）",
+          "seconds": 2.908939938992262,
+          "percent_of_diagnostic_wall": 0.8698749192339272
+        },
+        {
+          "stage": "优化器调度与其它",
+          "seconds": 2.378642089664936,
+          "percent_of_diagnostic_wall": 0.7112972900879169
+        },
+        {
+          "stage": "投影循环控制/打印/绘图",
+          "seconds": 2.2948970571160316,
+          "percent_of_diagnostic_wall": 0.686254592420547
+        },
+        {
+          "stage": "显式计时器读数/清表开销",
+          "seconds": 1.8612782508134842,
+          "percent_of_diagnostic_wall": 0.5565873830516898
+        },
+        {
+          "stage": "梯度/中间缓冲分配清零",
+          "seconds": 1.2442301362752914,
+          "percent_of_diagnostic_wall": 0.3720683864225244
+        },
+        {
+          "stage": "空间桶重建",
+          "seconds": 0.8708931463316548,
+          "percent_of_diagnostic_wall": 0.2604275513467878
+        },
+        {
+          "stage": "查询点采样",
+          "seconds": 0.800753403455019,
+          "percent_of_diagnostic_wall": 0.239453311778597
+        },
+        {
+          "stage": "更新后参数约束/维护",
+          "seconds": 0.5470872223377228,
+          "percent_of_diagnostic_wall": 0.1635982396768922
+        },
+        {
+          "stage": "标签范围外初始化/收尾等",
+          "seconds": 0.43049420043826103,
+          "percent_of_diagnostic_wall": 0.12873284278486527
+        },
+        {
+          "stage": "查询核控制",
+          "seconds": 0.16426185670890844,
+          "percent_of_diagnostic_wall": 0.04912004796750009
+        },
+        {
+          "stage": "克隆/增粒准备",
+          "seconds": 0.01173558458685875,
+          "percent_of_diagnostic_wall": 0.003509350797456885
+        },
+        {
+          "stage": "步首推进与装配",
+          "seconds": 0.005542036145925522,
+          "percent_of_diagnostic_wall": 0.0016572629019279634
+        }
+      ],
+      "sum_s": 334.4089908413589,
+      "wall_s": 334.4089908413589,
+      "sum_error_s": 0.0,
+      "phase_s": {
+        "计算与维护": 315.2395722307265,
+        "场导出/VTI": 3.0940312817692757,
+        "验证": 13.783614877611399
+      },
+      "rounding_warnings": []
+    },
+    "attribution_rep1": {
+      "rows": [
+        {
+          "stage": "参数导数与原子累加",
+          "seconds": 102.53105566233397,
+          "percent_of_diagnostic_wall": 35.69228930881239
+        },
+        {
+          "stage": "RK4参考/位置推进",
+          "seconds": 86.12381047452008,
+          "percent_of_diagnostic_wall": 29.980730618412558
+        },
+        {
+          "stage": "场与空间导数J",
+          "seconds": 24.486423634260895,
+          "percent_of_diagnostic_wall": 8.524017536408213
+        },
+        {
+          "stage": "核调用封装/缓冲创建/发射等待（混合）",
+          "seconds": 17.56684383325068,
+          "percent_of_diagnostic_wall": 6.115228876644119
+        },
+        {
+          "stage": "物理误差组装与控制",
+          "seconds": 12.553126949816942,
+          "percent_of_diagnostic_wall": 4.369893940219251
+        },
+        {
+          "stage": "验证",
+          "seconds": 12.248055472970009,
+          "percent_of_diagnostic_wall": 4.263694902852981
+        },
+        {
+          "stage": "正则项与残差（Torch/Autograd）",
+          "seconds": 8.982859440147877,
+          "percent_of_diagnostic_wall": 3.1270410305151843
+        },
+        {
+          "stage": "Adam参数更新",
+          "seconds": 4.969128303229809,
+          "percent_of_diagnostic_wall": 1.7298131172625932
+        },
+        {
+          "stage": "场导出/VTI",
+          "seconds": 3.1302518360316753,
+          "percent_of_diagnostic_wall": 1.0896781801314037
+        },
+        {
+          "stage": "参考场旋度/螺度后处理",
+          "seconds": 2.9144140407443047,
+          "percent_of_diagnostic_wall": 1.0145424567799946
+        },
+        {
+          "stage": "梯度冲突处理（Torch）",
+          "seconds": 2.525623183697462,
+          "percent_of_diagnostic_wall": 0.8791996997909542
+        },
+        {
+          "stage": "投影循环控制/打印/绘图",
+          "seconds": 2.0661110505461693,
+          "percent_of_diagnostic_wall": 0.7192380189968045
+        },
+        {
+          "stage": "优化器调度与其它",
+          "seconds": 2.0219018645584583,
+          "percent_of_diagnostic_wall": 0.7038482715082283
+        },
+        {
+          "stage": "显式计时器读数/清表开销",
+          "seconds": 1.5884129516780376,
+          "percent_of_diagnostic_wall": 0.5529455855781696
+        },
+        {
+          "stage": "梯度/中间缓冲分配清零",
+          "seconds": 1.0755941160023212,
+          "percent_of_diagnostic_wall": 0.37442720275545116
+        },
+        {
+          "stage": "空间桶重建",
+          "seconds": 0.7422642832498532,
+          "percent_of_diagnostic_wall": 0.25839109302260505
+        },
+        {
+          "stage": "查询点采样",
+          "seconds": 0.681624174118042,
+          "percent_of_diagnostic_wall": 0.2372815442632658
+        },
+        {
+          "stage": "更新后参数约束/维护",
+          "seconds": 0.4667063094675541,
+          "percent_of_diagnostic_wall": 0.16246605979190676
+        },
+        {
+          "stage": "标签范围外初始化/收尾等",
+          "seconds": 0.4248991347849369,
+          "percent_of_diagnostic_wall": 0.1479124812266935
+        },
+        {
+          "stage": "查询核控制",
+          "seconds": 0.1429481605309993,
+          "percent_of_diagnostic_wall": 0.049761967911828686
+        },
+        {
+          "stage": "克隆/增粒准备",
+          "seconds": 0.01639821007847786,
+          "percent_of_diagnostic_wall": 0.005708413460554354
+        },
+        {
+          "stage": "步首推进与装配",
+          "seconds": 0.0054284073412418365,
+          "percent_of_diagnostic_wall": 0.0018896936548451239
+        }
+      ],
+      "sum_s": 287.2638814933598,
+      "wall_s": 287.2638814933598,
+      "sum_error_s": 0.0,
+      "phase_s": {
+        "计算与维护": 269.87226209789515,
+        "场导出/VTI": 3.1302518360316753,
+        "验证": 12.248055472970009
+      },
+      "rounding_warnings": []
+    }
+  },
+  "diagnostic_mean_ranking": [
+    {
+      "stage": "参数导数与原子累加",
+      "mean_seconds": 111.26782166483254,
+      "mean_percent": 35.7889319229848,
+      "min_percent": 35.69228930881239,
+      "max_percent": 35.88557453715722
+    },
+    {
+      "stage": "RK4参考/位置推进",
+      "mean_seconds": 93.45372387948656,
+      "mean_percent": 30.05928391556397,
+      "min_percent": 29.980730618412558,
+      "max_percent": 30.137837212715382
+    },
+    {
+      "stage": "场与空间导数J",
+      "mean_seconds": 26.736811379879715,
+      "mean_percent": 8.596102635203312,
+      "min_percent": 8.524017536408213,
+      "max_percent": 8.66818773399841
+    },
+    {
+      "stage": "核调用封装/缓冲创建/发射等待（混合）",
+      "mean_seconds": 18.863860843347023,
+      "mean_percent": 6.072018716556244,
+      "min_percent": 6.028808556468368,
+      "max_percent": 6.115228876644119
+    },
+    {
+      "stage": "物理误差组装与控制",
+      "mean_seconds": 13.622094437479973,
+      "mean_percent": 4.381517984570229,
+      "min_percent": 4.369893940219251,
+      "max_percent": 4.393142028921206
+    },
+    {
+      "stage": "验证",
+      "mean_seconds": 13.015835175290704,
+      "mean_percent": 4.1927392418852945,
+      "min_percent": 4.121783580917608,
+      "max_percent": 4.263694902852981
+    },
+    {
+      "stage": "正则项与残差（Torch/Autograd）",
+      "mean_seconds": 9.579976875334978,
+      "mean_percent": 3.0851743267949168,
+      "min_percent": 3.0433076230746487,
+      "max_percent": 3.1270410305151843
+    },
+    {
+      "stage": "Adam参数更新",
+      "mean_seconds": 5.393173053860664,
+      "mean_percent": 1.7346824862843848,
+      "min_percent": 1.7298131172625932,
+      "max_percent": 1.7395518553061764
+    },
+    {
+      "stage": "参考场旋度/螺度后处理",
+      "mean_seconds": 3.152663914486766,
+      "mean_percent": 1.0142722183600683,
+      "min_percent": 1.0140019799401419,
+      "max_percent": 1.0145424567799946
+    },
+    {
+      "stage": "场导出/VTI",
+      "mean_seconds": 3.1121415589004755,
+      "mean_percent": 1.0074509465808068,
+      "min_percent": 0.92522371303021,
+      "max_percent": 1.0896781801314037
+    },
+    {
+      "stage": "梯度冲突处理（Torch）",
+      "mean_seconds": 2.717281561344862,
+      "mean_percent": 0.8745373095124407,
+      "min_percent": 0.8698749192339272,
+      "max_percent": 0.8791996997909542
+    },
+    {
+      "stage": "优化器调度与其它",
+      "mean_seconds": 2.200271977111697,
+      "mean_percent": 0.7075727807980725,
+      "min_percent": 0.7038482715082283,
+      "max_percent": 0.7112972900879169
+    },
+    {
+      "stage": "投影循环控制/打印/绘图",
+      "mean_seconds": 2.1805040538311005,
+      "mean_percent": 0.7027463057086758,
+      "min_percent": 0.686254592420547,
+      "max_percent": 0.7192380189968045
+    },
+    {
+      "stage": "显式计时器读数/清表开销",
+      "mean_seconds": 1.724845601245761,
+      "mean_percent": 0.5547664843149297,
+      "min_percent": 0.5529455855781696,
+      "max_percent": 0.5565873830516898
+    },
+    {
+      "stage": "梯度/中间缓冲分配清零",
+      "mean_seconds": 1.1599121261388063,
+      "mean_percent": 0.37324779458898777,
+      "min_percent": 0.3720683864225244,
+      "max_percent": 0.37442720275545116
+    },
+    {
+      "stage": "空间桶重建",
+      "mean_seconds": 0.8065787147907539,
+      "mean_percent": 0.2594093221846964,
+      "min_percent": 0.25839109302260505,
+      "max_percent": 0.2604275513467878
+    },
+    {
+      "stage": "查询点采样",
+      "mean_seconds": 0.7411887887865305,
+      "mean_percent": 0.23836742802093142,
+      "min_percent": 0.2372815442632658,
+      "max_percent": 0.239453311778597
+    },
+    {
+      "stage": "更新后参数约束/维护",
+      "mean_seconds": 0.5068967659026384,
+      "mean_percent": 0.16303214973439947,
+      "min_percent": 0.16246605979190676,
+      "max_percent": 0.1635982396768922
+    },
+    {
+      "stage": "标签范围外初始化/收尾等",
+      "mean_seconds": 0.42769666761159897,
+      "mean_percent": 0.1383226620057794,
+      "min_percent": 0.12873284278486527,
+      "max_percent": 0.1479124812266935
+    },
+    {
+      "stage": "查询核控制",
+      "mean_seconds": 0.15360500861995385,
+      "mean_percent": 0.04944100793966438,
+      "min_percent": 0.04912004796750009,
+      "max_percent": 0.049761967911828686
+    },
+    {
+      "stage": "克隆/增粒准备",
+      "mean_seconds": 0.014066897332668304,
+      "mean_percent": 0.0046088821290056195,
+      "min_percent": 0.003509350797456885,
+      "max_percent": 0.005708413460554354
+    },
+    {
+      "stage": "步首推进与装配",
+      "mean_seconds": 0.005485221743583679,
+      "mean_percent": 0.0017734782783865436,
+      "min_percent": 0.0016572629019279634,
+      "max_percent": 0.0018896936548451239
+    }
+  ],
+  "concordance": [
+    {
+      "name": "attribution_rep0",
+      "Taichi_GPU_seconds": 260.43753305012615,
+      "role_percent": {
+        "其它Taichi核": 0.0009466776669646322,
+        "空间桶重建": 0.33439617405838157,
+        "查询核控制": 0.06386827534908915,
+        "场与空间导数J": 11.834558613892778,
+        "参数导数与原子累加": 46.07844222370236,
+        "RK4参考/位置推进": 41.687788035330435
+      },
+      "difference_from_low_overhead_pp": {
+        "其它Taichi核": 0.00011662698448827778,
+        "RK4参考/位置推进": 0.005065522959128543,
+        "场与空间导数J": 0.1525230035663352,
+        "查询核控制": -0.005111780153307946,
+        "空间桶重建": -0.009836192638342345,
+        "参数导数与原子累加": -0.14275718071829857
+      }
+    },
+    {
+      "name": "attribution_rep1",
+      "Taichi_GPU_seconds": 222.27831439845824,
+      "role_percent": {
+        "其它Taichi核": 0.0011189431655810338,
+        "空间桶重建": 0.3339346374200333,
+        "查询核控制": 0.06514257809386241,
+        "场与空间导数J": 11.729849146809695,
+        "参数导数与原子累加": 46.127716210113746,
+        "RK4参考/位置推进": 41.742238484397085
+      },
+      "difference_from_low_overhead_pp": {
+        "其它Taichi核": 0.0002888924831046793,
+        "RK4参考/位置推进": 0.059515972025778296,
+        "场与空间导数J": 0.04781353648325215,
+        "查询核控制": -0.003837477408534684,
+        "空间桶重建": -0.010297729276690593,
+        "参数导数与原子累加": -0.09348319430691276
+      }
+    }
+  ],
+  "training_batches": [
+    {
+      "run": "attribution_rep0",
+      "stage": "训练RK4主核",
+      "Q_per_batch": 64000,
+      "calls": 6300,
+      "mean_GPU_ms_per_batch": 15.988682240682936,
+      "queries_per_second": 4002831.442678438
+    },
+    {
+      "run": "attribution_rep0",
+      "stage": "训练场/J主核",
+      "Q_per_batch": 64000,
+      "calls": 6300,
+      "mean_GPU_ms_per_batch": 4.32333633884551,
+      "queries_per_second": 14803382.153027296
+    },
+    {
+      "run": "attribution_rep0",
+      "stage": "训练参数导数主核",
+      "Q_per_batch": 64000,
+      "calls": 6300,
+      "mean_GPU_ms_per_batch": 18.79720883596511,
+      "queries_per_second": 3404760.810953347
+    },
+    {
+      "run": "attribution_rep1",
+      "stage": "训练RK4主核",
+      "Q_per_batch": 64000,
+      "calls": 5400,
+      "mean_GPU_ms_per_batch": 15.939679012298583,
+      "queries_per_second": 4015137.3155393843
+    },
+    {
+      "run": "attribution_rep1",
+      "stage": "训练场/J主核",
+      "Q_per_batch": 64000,
+      "calls": 5400,
+      "mean_GPU_ms_per_batch": 4.2706880567691945,
+      "queries_per_second": 14985875.612843625
+    },
+    {
+      "run": "attribution_rep1",
+      "stage": "训练参数导数主核",
+      "Q_per_batch": 64000,
+      "calls": 5400,
+      "mean_GPU_ms_per_batch": 18.73308762938888,
+      "queries_per_second": 3416414.9160117838
+    }
+  ],
+  "interface_budget": {
+    "N": 64000,
+    "FP32_Gaussian_parameter_bytes": 3328000,
+    "RK4_query_payload_bytes": 768000,
+    "RK4_full_return_payload_bytes": 6144000,
+    "scope": "Source-derived logical interface payload, NOT measured PCIe/DDR bytes. Full pos_only=False return is preserved; GPU-host transit/cache misses/launch overhead additional."
+  },
+  "limitations": [
+    "Taichi GPU total excludes Torch CUDA kernels; its denominator is NOT all GPU time",
+    "GPU seconds are native event measurements, not Gaussian evaluation counts",
+    "Synchronized scope timings perturb CPU/GPU overlap; diagnostics are not the uninstrumented baseline",
+    "Explicit timer bookkeeping is only measured query/clear overhead, not total instrumentation perturbation",
+    "Parameter derivatives and atomic updates remain one native GPU kernel; no separate atomic time is claimed",
+    "Native GPU counter privilege is unavailable; no occupancy/stall/bandwidth diagnosis is invented",
+    "Ideal Amdahl bounds remove/accelerate a whole measured kernel group with zero extra costs; not FPGA achievable performance",
+    "Only one scenario/physical-step configuration is timed; no cross-scene generalization or long-trajectory acceptance"
+  ],
+  "not_implemented": [
+    "No new A/B accelerator design or RTL expansion",
+    "No global FP32 order acceptance or B novelty claim"
+  ]
+}
