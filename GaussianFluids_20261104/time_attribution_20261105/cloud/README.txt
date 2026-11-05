@@ -1,0 +1,1 @@
+Server results, Gaussian Fluids, 2026-11-05. Concatenate cloud_results.partNNN in numeric order; verify PACKAGE.json archive SHA, safely extract tar, then verify MANIFEST.json per-file SHA. Scientific status is NOT fully accepted: B novelty/global retirement/full FP32+DDR PPA remain incomplete. See the local deliverables archive for reports and RTL.
