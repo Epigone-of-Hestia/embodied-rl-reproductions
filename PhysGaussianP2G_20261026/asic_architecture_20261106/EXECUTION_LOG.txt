@@ -1,0 +1,56 @@
+2026-11-06 MPM ASIC local architecture study
+
+User scope: compare regular pipeline/direct grid cache D and block-sparse mapped
+architecture S. Run local performance models on actual preserved data. No rental.
+The current generic MPM scope is acknowledged; no Omni/PhysGaussian-specific claim.
+The standard's prior-art/five-question/data-contract requirements were applied.
+Its old server/FPGA workflow is superseded here by the user's explicit local ASIC
+model stage. ASIC RTL/PPA and complete five-step acceptance remain incomplete.
+
+Prior art: 8 paper notes; GPU-MPM2018, sparse encoding2025, sparse2026,
+FPGA Particle-Mesh2021(arXiv2025), FPGA PIC2024, DAB2020, PointAcc2021, SpArch2020.
+New PointAcc/SpArch PDFs and exact CACTI source are included. No global novelty claim.
+
+Data: selected tar members in authenticated Release425219548 asset681019492 read
+through RAM; every selected member bytes and SHA256 checked against the preserved
+immutable manifest. Two complete saved geometry snapshots,171553 particles each.
+The second is DIRECT candidate frame31, not a quality-qualified baseline rollout.
+Missing selection mask means unfiltered geometry/potential support replay.
+2,058,636 bytes of temporary position subset were written by the initial extractor
+prototype, compared with derived bases and deleted. Full NPZ/archive never on disk.
+The controlled first extraction was interrupted before initial snapshot to revise
+output policy; final rerun verified both complete members and emitted bases only.
+
+Actual local runs: final C++374+22=396 traffic configurations,368 feasible.
+19872 service parameter evaluations from trace counts, not independent ASIC runs.
+36 full-size ordered-port schedules +48 full-size bank mappings.53 Python numeric/
+boundary cases; separate Python1024-particle event oracle equals C++ for both bank
+schemes; full125000-node mapping bijective.18 CACTI45nm SRAM models.
+Recompiled/replayed after adding strong packed-map controls. Final file identities
+are in the package manifest. Changes use same original contribution order/FP32.
+
+Important corrections: all external requests cost >=64B even for16B node cache.
+Both sparse and dense lazy initialization require epoch-aware zero reads downstream;
+without the adapter dense output materialization/clear is extra. Cold metadata and
+first-touch initialization are included. Front/DDR are conditional service models,
+not a fully scheduled RTL implementation. Hardware MLP32 is not already supported
+by the old two-context prototype. No total ASIC area or GPU speedup is claimed.
+
+Findings: initial2983 active nodes/47728B; frame31 2975/47600B.4^3 allocation fills
+54.83%/50.53%, while8^3 fills29.13%/25.26%.Whole-block residency is poor under
+original order. Packed64B direct cache crosses capacity at80KiB total budget.
+Grid wire bytes at80KiB: direct843264, strong sparse1136000 (see final CSV exact).
+Bank=(node XOR(node>>5))&3 selected on initial, frozen for frame31. Update cycles
+5705816->4744264 and5705554->4747403. This is mature mapping instantiated here.
+Resource overhead beyond SRAM remains unsynthesized. Real-time throughput unmet.
+
+Tool issues retained: CACTI legacy compiler warnings; irrelevant default IO inf
+fields excluded from SRAM statistics. First PDF build rejected a wrong variant name;
+canonical CSV name fixed before final. First render attempted a nonexistent PDF;
+final rendering used an ASCII-named byte-identical copy for native path compatibility.
+Final13 pages inspected; after two wording fixes, changed pages06/13 reinspected,
+other11 PNGs byte-identical to inspected versions.10 distinct HTTPS references.
+
+Deliverable:13-page Chinese PDF and13 render PNGs. Detailed data/code/spec, notes,
+exact tool config/source and QA are archived together before scoped temporary cleanup.
+No operation on any cloud instance or existing project/other chat artifacts.
